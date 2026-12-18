@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-cream: #fff8f3;
+  --bg-peach: #ffede0;
+  --bg-obsidian: #0a0a0a;
+  --bg-obsidian-card: #161616;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --brand-orange: #fc5200;
+  --brand-orange-light: #fd7705;
+  --brand-orange-dark: #e64601;
+  --brand-link: #b53c00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), var(--font-bengali), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-jakarta), var(--font-bengali), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), monospace;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali), var(--font-dm-sans), sans-serif;
+}
+
+/* Architectural 48px Grid Backdrops matching backbencherslab.com */
+.grid-backdrop-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grid-backdrop-cream {
+  background-image:
+    linear-gradient(to right, rgba(252, 82, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(252, 82, 0, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grid-backdrop-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes bbl-marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes bbl-marquee-right {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: bbl-marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: bbl-marquee-right 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
