@@ -15,60 +15,42 @@ interface TechBadgeProps {
   size?: 'sm' | 'md';
 }
 
-const TECH_STYLE_MAP: Record<string, { short: string; bg: string; fg: string }> = {
-  React: { short: 'Re', bg: 'bg-[#E0F2FE]', fg: 'text-[#03649B]' },
-  'Next.js': { short: 'N', bg: 'bg-[#0F172A]', fg: 'text-white' },
-  'Node.js': { short: 'JS', bg: 'bg-[#DCFCE7]', fg: 'text-[#146631]' },
-  Go: { short: 'Go', bg: 'bg-[#CFFAFE]', fg: 'text-[#0E7490]' },
-  Laravel: { short: 'Lv', bg: 'bg-[#FEE2E2]', fg: 'text-[#B82020]' },
-  'Laravel (PHP)': { short: 'Lv', bg: 'bg-[#FEE2E2]', fg: 'text-[#B82020]' },
-  Flutter: { short: 'Fl', bg: 'bg-[#DBEAFE]', fg: 'text-[#1D4ED8]' },
-  TypeScript: { short: 'TS', bg: 'bg-[#DBEAFE]', fg: 'text-[#1E40AF]' },
-  Docker: { short: 'Dk', bg: 'bg-[#E0F2FE]', fg: 'text-[#0369A1]' },
-  'React Native': { short: 'RN', bg: 'bg-[#E0F2FE]', fg: 'text-[#03649B]' },
-  PostgreSQL: { short: 'Pg', bg: 'bg-[#E0E7FF]', fg: 'text-[#3730A3]' },
-  'PostgreSQL · MySQL': { short: 'DB', bg: 'bg-[#E0E7FF]', fg: 'text-[#3730A3]' },
-  MongoDB: { short: 'Mg', bg: 'bg-[#DCFCE7]', fg: 'text-[#166534]' },
-  AWS: { short: 'AWS', bg: 'bg-[#FFEDD5]', fg: 'text-[#9B380D]' },
-  'AWS · On-premise': { short: 'AWS', bg: 'bg-[#FFEDD5]', fg: 'text-[#9B380D]' },
-  OpenAI: { short: 'AI', bg: 'bg-[#0F172A]', fg: 'text-white' },
-  'OpenAI GPT': { short: 'GPT', bg: 'bg-[#0F172A]', fg: 'text-white' },
-  'Anthropic Claude': { short: 'Cl', bg: 'bg-[#FEF3C7]', fg: 'text-[#8D410F]' },
-  'Google Gemini': { short: 'Gm', bg: 'bg-[#DBEAFE]', fg: 'text-[#1D4ED8]' },
-  LangChain: { short: 'Lc', bg: 'bg-[#ECFDF5]', fg: 'text-[#047857]' },
-  Redis: { short: 'Rd', bg: 'bg-[#FEE2E2]', fg: 'text-[#B91C1C]' },
-  Firebase: { short: 'Fb', bg: 'bg-[#FEF3C7]', fg: 'text-[#8C4603]' },
-  PHP: { short: 'PHP', bg: 'bg-[#E0E7FF]', fg: 'text-[#4338CA]' },
-  MySQL: { short: 'SQL', bg: 'bg-[#E0F2FE]', fg: 'text-[#0369A1]' },
-  WooCommerce: { short: 'Woo', bg: 'bg-[#F3E8FF]', fg: 'text-[#7E22CE]' },
-  'Tailwind CSS': { short: 'Tw', bg: 'bg-[#CFFAFE]', fg: 'text-[#0F6477]' },
-  'Vue.js': { short: 'Vue', bg: 'bg-[#DCFCE7]', fg: 'text-[#146631]' },
-  Dart: { short: 'Dt', bg: 'bg-[#DBEAFE]', fg: 'text-[#0369A1]' },
+// Local Simple Icons 13.21.0 masks keep the two animated rails lightweight.
+const icons: Record<string, [string, string]> = {
+  'React': ['react', '#61dafb'],
+  'Next.js': ['nextdotjs', '#e0ebff'],
+  'Node.js': ['nodedotjs', '#7bd85b'],
+  'Go': ['go', '#23c6eb'],
+  'Laravel': ['laravel', '#ff645a'],
+  'Flutter': ['flutter', '#54c5ff'],
+  'TypeScript': ['typescript', '#499cff'],
+  'Docker': ['docker', '#38a2ff'],
+  'PostgreSQL': ['postgresql', '#79bbfb'],
+  'MongoDB': ['mongodb', '#51cb69'],
+  'AWS': ['amazonwebservices', '#ffad32'],
+  'OpenAI': ['openai', '#50e0bc'],
+  'Anthropic Claude': ['anthropic', '#f89a75'],
+  'Google Gemini': ['googlegemini', '#a796ff'],
+  'LangChain': ['langchain', '#81d8c0'],
+  'Redis': ['redis', '#ff5d53'],
+  'Firebase': ['firebase', '#ffa727'],
+  'PHP': ['php', '#a7aef9'],
+  'MySQL': ['mysql', '#66c2fa'],
+  'WooCommerce': ['woocommerce', '#c298ff'],
+  'Tailwind CSS': ['tailwindcss', '#41d6fa'],
+  'Vue.js': ['vuedotjs', '#4edfa8'],
+  'Dart': ['dart', '#42bafa'],
+  'React Native': ['react', '#61dafb'],
+  'Laravel (PHP)': ['laravel', '#ff645a'],
+  'AWS · On-premise': ['amazonwebservices', '#ffad32'],
+  'PostgreSQL · MySQL': ['postgresql', '#79bbfb'],
 };
 
 export function TechLogoBadge({ name, size = 'md' }: TechBadgeProps) {
-  const token = TECH_STYLE_MAP[name];
-  const dims = size === 'sm' ? 'h-8 w-8 text-[11px]' : 'h-9 w-9 text-[12px]';
-
-  if (token) {
-    return (
-      <span
-        className={`inline-flex items-center justify-center rounded-lg font-mono font-bold tracking-tight shrink-0 ${dims} ${token.bg} ${token.fg}`}
-        aria-hidden="true"
-      >
-        {token.short}
-      </span>
-    );
-  }
-
-  return (
-    <span
-      className={`inline-flex items-center justify-center rounded-lg bg-[#FFF0E5] text-[#FC5200] font-mono font-bold shrink-0 ${dims}`}
-      aria-hidden="true"
-    >
-      <Cpu className="h-4 w-4" />
-    </span>
-  );
+  const icon = icons[name];
+  if (!icon) return <Cpu size={24} aria-hidden />;
+  return <span className="tech-symbol" data-size={size} aria-hidden
+    style={{ '--logo': 'url(/tech/' + icon[0] + '.svg)', '--ink': icon[1] } as React.CSSProperties} />;
 }
 
 export function InsightCoverArt({

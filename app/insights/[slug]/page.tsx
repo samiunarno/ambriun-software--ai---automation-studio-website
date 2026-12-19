@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const article = findInsightBySlug(slug);
   if (!article) {
-    return { title: 'Article Not Found — Backbenchers Lab' };
+    return { title: 'Article Not Found — Ambriun' };
   }
   return {
-    title: `${article.title} — Backbenchers Lab`,
+    title: `${article.title} — Ambriun`,
     description: article.excerpt,
   };
 }

@@ -63,25 +63,29 @@
   perspective:1100px;
   isolation:isolate;
 }
-.hero-art {
-  width:132%;
-  aspect-ratio:1;
-  position:absolute;
-  left:-46%;
-  top:50%;
-  transform:translateY(-50%);
-  pointer-events:none;
-  z-index:-1;
+.hero-preview {aspect-ratio:1; pointer-events:none}
+.hero-art {position:absolute;inset:-11%;z-index:-1}
+.hero-float {position:absolute;inset:0}
+.hero-float::before,.hero-float::after {
+  content:"";position:absolute; inset:22% -5%; border:1px solid #689eff52;
+  border-radius:50%;transform:rotate(-32deg);
 }
-.hero-float {position:relative;transform-origin:center}
-.hero-float .demo-widget > div:last-child {
-  background:color-mix(in srgb,var(--bg-navy) 86%,transparent);
-  border-color:color-mix(in srgb,var(--blue-glow) 45%,transparent);
-  box-shadow:0 32px 75px #01050d6b,0 0 60px #205ddd24,inset 0 1px #b2d7ff40;
-  backdrop-filter:blur(18px);
+.hero-float::after {transform:rotate(42deg);border-color:#568dff30}
+.hero-float span {
+  position:absolute;display:grid;place-items:center;
+  width:clamp(44px,4.4vw,68px);aspect-ratio:1;border-radius:30%;
+  color:#c4deff;background:linear-gradient(145deg,#183a77ee,#081634ed);
+  border:1px solid #73a7ff82;box-shadow:inset 0 1px #a8d5ff47,0 0 32px #216eff40;z-index:1
 }
-.hero-float .demo-widget {box-shadow:none}
-.hero-float .demo-widget button {min-height:44px}
+.hero-float svg {width:52%;height:52%;stroke-width:1.6}
+.hero-float span:first-child {left:6%;top:20%}
+.hero-float span:nth-child(2) {right:1%;top:25%}
+.hero-float span:last-child {left:21%;bottom:6%}
+.product-preview {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:7%;align-items:center}
+.product-preview .home-heading {margin:0}
+.product-preview .home-description {margin:20px 0 28px}
+.product-preview .demo-widget {box-shadow:0 0 90px #1353e629}
+.product-preview .demo-widget button {min-height:44px}
 .hero-scroll {
   display:grid;
   place-items:center;
@@ -167,15 +171,8 @@
   .hero-intro { max-width:none; font-size:16px; line-height:1.55 }
   .hero-actions {gap:10px; margin-top:24px}
   .hero-badges {flex-wrap:wrap; gap:7px 15px; margin-top:20px}
-  .hero-preview { width:100%; margin-block:clamp(96px,31vw,148px) 46px }
-  .hero-art {
-    width:100%;
-    left:0;
-    top:0;
-    mask-image:linear-gradient(transparent 17%, #000 26%);
-  }
-  .hero-art .particle-poster {inset:15% 0 auto; height:35%}
-  .hero-float .demo-widget > div:last-child {background:#081228;backdrop-filter:none}
+  .hero-preview {width:92%;margin:32px auto}
+  .product-preview {grid-template-columns:minmax(0,1fr); gap:36px}
   .hero-scroll { display:none }
   .trust-channels:not(:has([data-active])) { mask-image:none }
   .client-belt li, .client-belt li:first-child { font-size:clamp(15px,4.5vw,20px) }
@@ -199,16 +196,6 @@ html[data-theme=light] :is(.hero-intro,.hero-badges,.client-belt p,.hero-scroll)
 html[data-theme=light] .hero-badges svg {color:#1f55bd}
 html[data-theme=light] .hero-line:last-child > span {
   background-image:linear-gradient(108deg,#1556cb,#2540af);
-}
-html[data-theme=light] .hero-float .demo-widget > div:last-child {
-  background:#071126f8;
-  box-shadow:0 30px 70px #3168b733, inset 0 1px #fff;
-  border-color:#b6cffc;
-}
-html[data-theme=light] .client-belt {background:linear-gradient(180deg,#eaf2ff,#fff)}
-@media(min-width:960px) {
-  .hero-float {transform:rotateY(-4deg) rotateX(2deg)}
-  .hero-float:focus-within {transform:none}
 }
 @media(max-width:680px) {
   .hero-text {text-shadow:0 2px 12px #03050f88}

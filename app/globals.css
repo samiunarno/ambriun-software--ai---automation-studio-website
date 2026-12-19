@@ -122,3 +122,9 @@ html[data-theme=light] .lab-nav a:has(>span>svg) .font-display { color:#14223b; 
   animation:loading-pass var(--motion-section) var(--motion-ease) 4 both;
 }
 @keyframes loading-pass { from { transform:translateX(-100%) } to {transform:translateX(100%)} }
+.tech-symbol {
+  display:inline-block; width:34px; aspect-ratio:1; flex:none;
+  background:var(--ink); mask:var(--logo) center/contain no-repeat;
+}
+.tech-symbol[data-size=sm] {width:26px}
+html[data-theme=light] .tech-symbol {background:color-mix(in srgb,var(--ink) 64%,#082044)}

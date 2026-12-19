@@ -47,11 +47,7 @@ export function HeroScene() {
 
   return (
     <div ref={host} className="particle-stage" aria-hidden="true">
-      <picture>
-        {/* The dashboard obscures the lower half on narrow screens. */}
-        <source media="(max-width: 959px)" srcSet="/images/particles-small.webp" width={576} height={202} />
-        <img src="/images/particles.webp" fetchPriority="high" alt="" className="particle-poster" width={960} height={960} />
-      </picture>
+      <img src="/images/particles.webp" fetchPriority="high" alt="" className="particle-poster" width={960} height={960} />
       {level && <Stage><Suspense fallback={null}>
         <Scene level={level} proxy={proxy.current} active={active}/>
       </Suspense></Stage>}

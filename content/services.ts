@@ -293,7 +293,7 @@ export const SERVICES: ServiceOffering[] = [
       {
         question: 'Does it connect to our website, POS or HRM?',
         answer:
-          'Yes. We connect your online store (WooCommerce, Shopify or custom Next.js), retail POS counters and Backbenchers Lab HRM over clean REST APIs.',
+          'Yes. We connect your online store (WooCommerce, Shopify or custom Next.js), retail POS counters and Ambriun HRM over clean REST APIs.',
       },
     ],
     finalCtaHeading: 'See your ERP in action',
@@ -868,7 +868,7 @@ export const SERVICES: ServiceOffering[] = [
         sublabel: 'The hands',
         heading: 'Business Tool Integrations',
         description:
-          'Connect agents straight into Gmail, WhatsApp, Slack, Google Sheets, CRM and Backbenchers Lab ERP/HRM.',
+          'Connect agents straight into Gmail, WhatsApp, Slack, Google Sheets, CRM and Ambriun ERP/HRM.',
         highlights: ['Two-way ERP sync', 'Email & PDF ingestion', 'Slack / WhatsApp alerts'],
         ctaLabel: 'Get an Integration quote',
         technologies: [

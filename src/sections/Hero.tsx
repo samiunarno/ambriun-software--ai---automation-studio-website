@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, ShieldCheck, MessageSquareText,
+  CodeXml, Bot, Layers3, ArrowDown, ArrowRight, ArrowUpRight, ShieldCheck, MessageSquareText,
   CircleCheck, Diamond, Flower2, HeartPulse, Sun, Leaf, Shirt,
 } from 'lucide-react';
 import { HeroProductCollage } from '@/components/InteractiveWidgets';
@@ -36,7 +36,7 @@ export function Hero() {
       });
       timeline
         .from('.hero-line > span', { yPercent: H.hero.enter, stagger: M.stagger.relaxed }, 0)
-        .from('.hero-float > .demo-widget', { opacity: H.step.fade, scale: H.hero.scale, duration: M.duration.section }, 0)
+        .from('.hero-art', { opacity: H.step.fade, scale: H.hero.scale, duration: M.duration.section }, 0)
         .from('.hero-intro', { y: M.distance.parallaxSlow, opacity: H.step.fade }, H.hero.introDelay)
         .from('.hero-actions > div', { y: M.distance.parallaxSlow, opacity: 0, stagger: M.stagger.normal }, H.hero.buttonsDelay)
         .from('.hero-badges > li', { y: M.distance.magneticPx, opacity: 0, stagger: M.stagger.normal }, H.hero.badgesDelay);
@@ -67,7 +67,9 @@ export function Hero() {
           </div>
           <div className="hero-preview">
             <div className="hero-art" aria-hidden="true"><HeroScene/></div>
-            <div className="hero-float"><HeroProductCollage/></div>
+            <div className="hero-float" aria-hidden="true">
+              <span><CodeXml/></span><span><Layers3/></span><span><Bot/></span>
+            </div>
           </div>
           <a href="#clients" className="hero-scroll" aria-label={data.scroll}><ArrowDown strokeWidth={1.5} size={20}/></a>
         </div>
@@ -93,4 +95,16 @@ export function Hero() {
       </div>
     </>
   );
+}
+
+export function ProductPreview() {
+  return <section className="wrap home-block product-preview" aria-labelledby="demo-title">
+    <div className="home-heading">
+      <p className="eyebrow">{HOME.preview.label}</p>
+      <h2 className="home-title" id="demo-title">{HOME.preview.title}</h2>
+      <p className="home-description">{HOME.preview.intro}</p>
+      <MagneticLink href="/contact">{HOME.demo}<ArrowRight/></MagneticLink>
+    </div>
+    <div data-batch><HeroProductCollage/></div>
+  </section>;
 }

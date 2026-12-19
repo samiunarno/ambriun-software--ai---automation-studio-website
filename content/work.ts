@@ -63,7 +63,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     scope:
       'UI/UX design, custom frontend and backend development, inventory system, theme system, payments, WhatsApp',
     users: 'Seitanwatch’s staff and online watch shoppers, on mobile and desktop',
-    team: 'Backbenchers Lab team',
+    team: 'Ambriun team',
     challengeHeading: 'Premium watches, a growing catalogue, and no tool to keep it all in sync',
     challengeParagraphs: [
       'Buying a watch online is a big decision. Shoppers want to see clear photos, check the price, and feel sure the brand is real before they order. The store had to feel premium from the very first screen.',
@@ -151,7 +151,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     goal: 'Launch Fitout’s online store, easy for the team to manage daily',
     scope: 'Design, WordPress development, product catalog setup, cart and ordering, team handover',
     users: 'Fitout’s staff and online fashion shoppers, mostly on mobile',
-    team: 'Backbenchers Lab team',
+    team: 'Ambriun team',
     challengeHeading: 'A new brand, a busy team, and customers who can’t try the clothes on',
     challengeParagraphs: [
       'For shoppers, buying a Panjabi online is a trust question. They can’t touch the fabric or try the fit, so the page has to answer everything: what it’s made of, how to wash it, which size to pick.',
@@ -202,12 +202,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     summaryHeading: 'One system for fabric stock, purchases and vendor payments',
     summaryParagraphs: [
       'Zyverra Textile trades in fabrics like twill, canvas, ripstop, poplin, voile, and chambray. Every day, the team buys from mills, issues fabric to buyers, and keeps track of what is owed to vendors.',
-      'Backbenchers Lab built Zyverra Textile ERP from scratch with Next.js on the frontend and Go on the backend, giving the team live stock visibility, purchase/sales entry, vendor dues tracking, and one-click reports.',
+      'Ambriun built Zyverra Textile ERP from scratch with Next.js on the frontend and Go on the backend, giving the team live stock visibility, purchase/sales entry, vendor dues tracking, and one-click reports.',
     ],
     goal: 'Replace manual records with one reliable ERP for stock, purchases and payments',
     scope: 'UI/UX design, custom frontend and backend development, inventory and payment modules, reports, user access',
     users: 'Zyverra Textile’s team of 3, working on desktop and laptop only',
-    team: 'Backbenchers Lab team',
+    team: 'Ambriun team',
     challengeHeading: 'Too many fabrics, too many vendors, and no single source of truth',
     challengeParagraphs: [
       'Each fabric carries its own code, colour, GSM and width. Purchases are frequently on credit, making overdue mill invoices easy to miss in spreadsheets.',

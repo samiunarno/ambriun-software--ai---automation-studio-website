@@ -12,9 +12,9 @@ import {
 } from '@/content/site';
 
 export const metadata: Metadata = {
-  title: 'About Us — Backbenchers Lab',
+  title: 'About Us — Ambriun',
   description:
-    'Meet the engineering team behind Backbenchers Lab in Dhaka, Bangladesh—founded in April 2025 with 54+ delivered projects.',
+    'Meet the engineering team behind Ambriun in Dhaka, Bangladesh—founded in April 2025 with 54+ delivered projects.',
 };
 
 export default function AboutPage() {
@@ -24,13 +24,13 @@ export default function AboutPage() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6">
             <p className="eyebrow">
-              About Backbenchers Lab
+              About Ambriun
             </p>
             <h1 className="detail-title">
               Started at the back of the class. Built for businesses that move.
             </h1>
             <p className="lead">
-              Founded in April 2025 with a single PC in Dhaka, Backbenchers Lab grew out of a
+              Founded in April 2025 with a single PC in Dhaka, Ambriun grew out of a
               simple frustration: growing businesses were either stuck on broken spreadsheets or
               locked into overpriced generic tools.
             </p>
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <div data-image-reveal className="overflow-hidden rounded-2xl border border-[var(--line)] page-surface aspect-square md:aspect-[4/3] lg:aspect-square">
               <StudioImage
                 src="/images/about-team.jpg"
-                alt="Backbenchers Lab engineering and product studio team in Dhaka"
+                alt="Ambriun engineering and product studio team in Dhaka"
                 className="h-full w-full object-cover"
               />
             </div>

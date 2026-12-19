@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = findServiceBySlug(slug);
   if (!service) {
-    return { title: 'Service Not Found — Backbenchers Lab' };
+    return { title: 'Service Not Found — Ambriun' };
   }
   return {
-    title: `${service.title} — Backbenchers Lab`,
+    title: `${service.title} — Ambriun`,
     description: service.heroSubheading,
   };
 }

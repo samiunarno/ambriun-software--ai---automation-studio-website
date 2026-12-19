@@ -28,20 +28,20 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Backbenchers Lab — Software, AI and automation for growing businesses',
+  title: 'Ambriun — Software, AI and automation for growing businesses',
   description:
-    'Backbenchers Lab is a Bangladesh-based software company building powerful ERP, HRM, POS, custom web apps, mobile apps, and bilingual AI solutions.',
+    'Ambriun is a Bangladesh-based software company building powerful ERP, HRM, POS, custom web apps, mobile apps, and bilingual AI solutions.',
   openGraph: {
-    title: 'Backbenchers Lab — Software, AI and automation for growing businesses',
+    title: 'Ambriun — Software, AI and automation for growing businesses',
     description:
-      'Backbenchers Lab builds ERP, HRM, POS, custom web and mobile software, and 24/7 Bangla/English AI solutions.',
+      'Ambriun builds ERP, HRM, POS, custom web and mobile software, and 24/7 Bangla/English AI solutions.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Backbenchers Lab — Software, AI and automation for growing businesses',
+    title: 'Ambriun — Software, AI and automation for growing businesses',
     description:
-      'Backbenchers Lab builds ERP, HRM, POS, custom web and mobile software, and 24/7 Bangla/English AI solutions.',
+      'Ambriun builds ERP, HRM, POS, custom web and mobile software, and 24/7 Bangla/English AI solutions.',
   },
 };
 

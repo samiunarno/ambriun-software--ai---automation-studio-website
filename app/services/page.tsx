@@ -7,7 +7,7 @@ import { servicesPage as copy } from '@/content/pages';
 import '@/layouts/interior.css';
 
 export const metadata: Metadata = {
-  title: 'Services — Backbenchers Lab',
+  title: 'Services — Ambriun',
   description:
     'Websites, custom web applications, mobile apps, ERP, HRM, AI agents and 24/7 Bangla & English AI chatbots tailored to your workflow.',
 };

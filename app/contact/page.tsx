@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { ContactClient } from '@/components/ContactClient';
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Backbenchers Lab',
+  title: 'Contact Us — Ambriun',
   description:
-    'Book a free 30-minute consultation with Backbenchers Lab. Reply within 1 business hour and itemised written quote within 48 hours.',
+    'Book a free 30-minute consultation with Ambriun. Reply within 1 business hour and itemised written quote within 48 hours.',
 };
 
 interface ContactPageProps {

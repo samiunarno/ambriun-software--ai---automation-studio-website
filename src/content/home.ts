@@ -58,22 +58,23 @@ export const HOME = {
   },
   industries: {
     label: 'Solutions by industry', title: 'The right stack for how your industry works',
-    tabs: 'Industry stack explorer', stack: 'Recommended Backbenchers Lab stack',
+    tabs: 'Industry stack explorer', stack: 'Recommended Ambriun stack',
   },
   erp: {
-    label: 'Backbenchers Lab ERP', title: 'Run every branch from one source of truth',
+    label: 'Ambriun ERP', title: 'Run every branch from one source of truth',
     intro: 'Inventory, sales, purchase and accounting connected in real time, tailored to your workflow, not the other way round.',
     features: ['Multi-branch inventory', 'Sales & POS', 'Purchase & suppliers', 'Accounting & VAT reports', 'Barcode & batch tracking', 'Role-based access'],
     action: 'Explore ERP Software', href: '/services/erp-software', demo: '/contact?need=ERP',
   },
   hrm: {
-    label: 'Backbenchers Lab HRM', title: 'Payroll in an afternoon, not a week',
+    label: 'Ambriun HRM', title: 'Payroll in an afternoon, not a week',
     intro: 'Attendance, leave, payroll and an employee self-service portal, for offices, factories and field teams alike.',
     features: ['Biometric & GPS attendance', 'One-click payroll', 'Leave & approvals', 'Employee self-service app', 'Overtime & shift rules', 'Payslips & tax reports'],
     action: 'Explore HRM Software', href: '/services/hrm-software', demo: '/contact?need=HRM',
   },
+  preview: { label: 'Product preview', title: 'Your business at a glance', intro: 'Switch branches to compare stock, check today’s attendance and see how AI handles a new lead.' },
   demo: 'Request a Demo',
-  why: { label: 'Why Backbenchers Lab', title: 'Backbenchers by name. Front-row by results.' },
+  why: { label: 'Why Ambriun', title: 'What you can expect from our team' },
   process: {
     label: 'How we work', title: 'From first call to live product in six clear steps',
     intro: 'You’ll always know where things stand: clear updates, a shared board, and one project manager who takes responsibility for your timeline.',

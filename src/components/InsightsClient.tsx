@@ -44,7 +44,7 @@ export function InsightsClient() {
               </h1>
               <p className="lead">
                 Practical writing on AI, ERP, SaaS architecture, and building software that actually
-                works, from the Backbenchers Lab team.
+                works, from the Ambriun team.
               </p>
             </div>
 

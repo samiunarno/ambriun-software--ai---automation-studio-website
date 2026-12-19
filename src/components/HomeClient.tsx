@@ -8,7 +8,7 @@ import { HOMEPAGE_FAQS } from '@/content/site';
 import { CtaBanner } from './CtaBanner';
 import { FaqAccordion } from './FaqAccordion';
 import { WorkGrid } from './WorkGrid';
-import { Hero } from '@/sections/Hero';
+import { Hero, ProductPreview } from '@/sections/Hero';
 import { Heading, Services, Solutions, Products } from '@/sections/Solutions';
 import { Showcase, Process, Technologies } from '@/sections/Expertise';
 import { ClientStories, Engagement, Insights } from '@/sections/Stories';
@@ -23,6 +23,7 @@ export function HomeClient() {
       <Hero />
       <Services />
       <Solutions />
+      <ProductPreview />
       <Products />
       <Showcase />
       <Process />

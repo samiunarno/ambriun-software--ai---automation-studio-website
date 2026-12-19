@@ -25,14 +25,17 @@ function belt(record: HTMLElement, i: number) {
   const sync = () => {
     loop.paused(!visible || document.hidden || channel.matches(':hover, :focus-within'));
   };
-  ScrollTrigger.create({
-    trigger: channel, start: 'top bottom', end: 'bottom top',
-    onToggle(self) { visible = self.isActive; sync(); },
+  // Observe actual visibility even when pin spacers change the page height.
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
   });
+  observer.observe(channel);
   channel.addEventListener('pointerenter', sync);
   channel.addEventListener('pointerleave', sync);
   document.addEventListener('visibilitychange', sync);
   return () => {
+    observer.disconnect();
     channel.removeEventListener('pointerenter', sync);
     channel.removeEventListener('pointerleave', sync);
     document.removeEventListener('visibilitychange', sync);

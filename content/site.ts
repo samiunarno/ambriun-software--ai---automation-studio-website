@@ -1,9 +1,9 @@
 export const SITE_INFO = {
-  brandName: 'Backbenchers Lab',
-  shortMark: 'backbenchersLab',
+  brandName: 'Ambriun',
+  shortMark: 'Ambriun',
   tagline: 'Engineering Better Ways to Work',
   subtitle:
-    'Backbenchers Lab is a Bangladesh-based software company. We build custom websites, mobile apps, ERP and HRM systems, and AI solutions that help businesses grow faster.',
+    'Ambriun is a Bangladesh-based software company. We build custom websites, mobile apps, ERP and HRM systems, and AI solutions that help businesses grow faster.',
   phoneDisplay: '+88 01352578932',
   phoneCardDisplay: '+880 1352578932',
   phoneHref: 'tel:+8801352578932',

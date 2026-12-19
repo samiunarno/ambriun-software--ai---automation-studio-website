@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const study = findCaseStudyBySlug(slug);
   if (!study) {
-    return { title: 'Case Study Not Found — Backbenchers Lab' };
+    return { title: 'Case Study Not Found — Ambriun' };
   }
   return {
-    title: `${study.shortTitle} — Backbenchers Lab`,
+    title: `${study.shortTitle} — Ambriun`,
     description: study.summaryParagraphs[0],
   };
 }

@@ -213,7 +213,7 @@ export function HeroProductCollage() {
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-mono font-semibold text-[#96baff]">Backbenchers Lab AI</p>
+            <p className="text-[11px] font-mono font-semibold text-[#96baff]">Ambriun AI</p>
             <p className="mt-0.5 text-xs text-white/90 leading-snug">
               New lead from WhatsApp, 3 laptops, Dhaka delivery. Added to CRM.
             </p>
