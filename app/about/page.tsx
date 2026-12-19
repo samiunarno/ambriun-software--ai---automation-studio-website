@@ -1,4 +1,7 @@
+import { StudioImage } from '@/components/StudioImage';
+import '@/layouts/interior.css';
 import type { Metadata } from 'next';
+import { AboutStory, ValueCard } from '@/components/AboutStory';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
 import { CtaBanner } from '@/components/CtaBanner';
 import {
@@ -16,31 +19,31 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-[#0F172A]">
-      <section className="border-b border-black/5 bg-white grid-backdrop-light py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FC5200]">
+    <div className="interior">
+      <section className="mast">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-6">
+            <p className="eyebrow">
               About Backbenchers Lab
             </p>
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.08] text-[#0F172A]">
+            <h1 className="detail-title">
               Started at the back of the class. Built for businesses that move.
             </h1>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#475569]">
+            <p className="lead">
               Founded in April 2025 with a single PC in Dhaka, Backbenchers Lab grew out of a
               simple frustration: growing businesses were either stuck on broken spreadsheets or
               locked into overpriced generic tools.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#475569]">
+            <p className="mt-4 text-base leading-relaxed ink">
               Today our 11+ member engineering and design team ships custom websites, mobile apps,
               tailored ERP and HRM suites, and Bangla + English AI assistants for ambitious teams
               across Bangladesh and internationally.
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#0F172A] aspect-[4/3] shadow-[0_18px_40px_rgba(15,23,42,0.08)]">
-              <img
+          <div className="min-w-0 lg:col-span-6">
+            <div data-image-reveal className="overflow-hidden rounded-2xl border border-[var(--line)] page-surface aspect-square md:aspect-[4/3] lg:aspect-square">
+              <StudioImage
                 src="/images/about-team.jpg"
                 alt="Backbenchers Lab engineering and product studio team in Dhaka"
                 className="h-full w-full object-cover"
@@ -50,47 +53,44 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-[#FFF8F3] border-b border-black/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {HOME_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-black/10 bg-white px-5 py-6 text-center shadow-xs"
-              >
-                <p className="font-display text-3xl sm:text-4xl font-bold text-[#0F172A]">
-                  <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#475569]">{stat.label}</p>
+      <section className="band tint">
+        <div className="wrap">
+          <dl className="numbers">
+            {HOME_STATS.map(stat => (
+              <div key={stat.label}>
+                <dt><AnimatedCounter value={stat.value} suffix={stat.suffix} /></dt>
+                <dd>{stat.label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-white border-b border-black/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-black/10 bg-[#FFFDFB] p-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FC5200]">
+      <AboutStory>
+      <section data-about-story className="band relative">
+        <span aria-hidden data-story-progress className="absolute inset-x-0 top-0 h-px bg-blue-400" />
+        <div className="wrap grid gap-6 md:grid-cols-2">
+          <div data-story-panel className="py-4 md:pr-12">
+            <p className="eyebrow">
               Our Mission
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-[#0F172A]">
+            <h2 className="mt-6 text-3xl sm:text-4xl font-medium tracking-tight text-balance">
               Give growing companies software that matches how they actually operate
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#475569]">
+            <p className="mt-3 text-base leading-relaxed ink">
               Instead of forcing local manufacturers, apparel brands and service teams into rigid
               foreign SaaS subscriptions, we build fast, transparent systems you own outright.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-black/10 bg-[#0A0A0A] p-8 text-white">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FD7705]">
+          <div data-story-panel className="py-4 lg:border-l lg:border-[var(--line)] lg:pl-16">
+            <p className="eyebrow">
               Our Vision
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-white">
+            <h2 className="mt-6 text-3xl sm:text-4xl font-medium tracking-tight text-balance">
               Engineering better ways to work across Bangladesh &amp; beyond
             </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A3A3A3]">
+            <p className="mt-3 text-base leading-relaxed ink">
               Pair rock-solid backend engineering (Go, Next.js, Laravel, Flutter) with practical
               bilingual AI automation so teams spend energy on growth instead of repetitive data
               entry.
@@ -99,27 +99,30 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-[#FFFDFB] border-b border-black/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FC5200]">
+      <section className="band tint">
+        <div className="wrap">
+          <div className="max-w-3xl">
+            <p className="eyebrow">
               Our Journey
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0F172A]">
+            <h2 data-reveal className="mt-4 title">
               Milestones along the way
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 timeline" data-journey>
             {COMPANY_MILESTONES.map((m) => (
               <div
                 key={m.date}
-                className="rounded-2xl border border-black/10 bg-white p-6 flex flex-col justify-between"
+                className="flex flex-col justify-between"
               >
+                <svg aria-hidden preserveAspectRatio="none" viewBox="0 0 100 2" className="absolute -top-0.5 left-0 h-0.5 w-full">
+                  <path data-track d="M0,1 H100" stroke="var(--blue-glow)" strokeWidth="1" />
+                </svg>
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#FC5200]">{m.date}</span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">{m.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">{m.detail}</p>
+                  <span className="font-mono text-xs font-semibold accent">{m.date}</span>
+                  <h3 className="mt-2 font-display text-lg font-semibold page-ink">{m.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed ink">{m.detail}</p>
                 </div>
               </div>
             ))}
@@ -127,39 +130,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-white border-b border-black/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FC5200]">
+      </AboutStory>
+      <section className="band">
+        <div className="wrap">
+          <div className="max-w-3xl">
+            <p className="eyebrow">
               What Guides Us
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0F172A]">
+            <h2 data-reveal className="mt-4 title">
               How we work with every client
             </h2>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {COMPANY_VALUES.map((val) => (
-              <div
-                key={val.num}
-                className="rounded-2xl border border-black/10 bg-[#FFF8F3] p-6"
-              >
-                <span className="font-mono text-xs font-bold text-[#FC5200]">{val.num}</span>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{val.detail}</p>
-              </div>
+              <ValueCard key={val.num} value={val}/>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-[#FFFDFB]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FC5200]">
+      <section className="band tint">
+        <div className="wrap">
+          <div className="max-w-3xl">
+            <p className="eyebrow">
               Leadership &amp; Engineering
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#0F172A]">
+            <h2 data-reveal className="mt-4 title">
               The people behind the work
             </h2>
           </div>
@@ -168,14 +165,14 @@ export default function AboutPage() {
             {TEAM_MEMBERS.map((member) => (
               <div
                 key={member.name}
-                className="rounded-2xl border border-black/10 bg-white p-6 flex items-center gap-4"
+                className="py-5 border-t border-[var(--line)] flex items-center gap-4"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] font-display text-sm font-bold text-white">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl page-surface font-display text-sm font-semibold page-ink">
                   {member.initials}
                 </span>
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#0F172A]">{member.name}</h3>
-                  <p className="mt-0.5 text-xs font-medium text-[#475569]">{member.role}</p>
+                  <h3 className="font-display text-base font-semibold page-ink">{member.name}</h3>
+                  <p className="mt-0.5 text-xs font-medium ink">{member.role}</p>
                 </div>
               </div>
             ))}

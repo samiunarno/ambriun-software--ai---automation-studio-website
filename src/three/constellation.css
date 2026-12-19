@@ -1,0 +1,38 @@
+.orbital-map {
+  --trace:#68a2ff;
+  position:relative;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  aspect-ratio:1.64;
+  min-height:280px;
+  margin:auto;
+  background:radial-gradient(ellipse,#236dff1c,transparent 70%);
+}
+@media(max-width:700px) {
+  .orbital-map {aspect-ratio:auto;height:280px}
+  .orbital-node {overflow-wrap:anywhere}
+}
+.orbital-map svg {width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.orbital-map line {stroke:var(--trace);stroke-width:1}
+.orbital-node {
+  position:absolute;translate:-50% -13px;
+  display:flex;align-items:center;flex-direction:column;
+  width:min(33%,142px);min-height:44px;
+  color:var(--text);font-weight:500;font-size:clamp(12px,1vw,14px);
+  line-height:1.26;text-align:center;gap:7px;border-radius:8px;
+  text-shadow:0 1px 5px var(--bg-void),0 0 6px var(--bg-void);
+}
+.orbital-bead {
+  position:relative;
+  display:block;
+  height:22px;width:22px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#e7ffff,#86c3ff 18%,#2672ff 42%,#1532ab 72%,#78beff);
+  box-shadow:0 0 0 5px #397aff1c,0 0 18px #2761fc98;
+}
+.orbital-pulse {position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--trace)}
+.orbital-node[data-selected=true] {color:var(--accent)}
+.orbital-node[data-selected=true] .orbital-bead {box-shadow:0 0 0 3px #62bcff8c,0 0 20px #2174ff99}
+.offering[data-highlighted=true] {box-shadow:0 0 0 1px var(--blue-glow),0 0 36px #2f6bff36}
+html[data-theme=light] .orbital-map {--trace:#2356cf}
+html[data-theme=light] .orbital-node {text-shadow:0 0 4px white}

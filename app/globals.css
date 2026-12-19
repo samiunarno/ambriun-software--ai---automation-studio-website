@@ -1,93 +1,124 @@
 @import "tailwindcss";
+@import "../src/sections/base.css";
 
+@font-face {
+  font-family:'Noto Sans Bengali Variable';
+  src:url('../node_modules/@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1;
+}
 :root {
-  --bg-page: #ffffff;
-  --bg-cream: #fff8f3;
-  --bg-peach: #ffede0;
-  --bg-obsidian: #0a0a0a;
-  --bg-obsidian-card: #161616;
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --brand-orange: #fc5200;
-  --brand-orange-light: #fd7705;
-  --brand-orange-dark: #e64601;
-  --brand-link: #b53c00;
+  color-scheme: dark;
+  --bg-void: #03060f;
+  --bg-navy: #070d1f;
+  --bg-navy-2: #0b1530;
+  --line: rgba(120,150,255,.14);
+  --blue: #2f6bff;
+  --blue-glow: #5b8cff;
+  --cyan: #22d3ee;
+  --text: #f2f6ff;
+  --text-dim: #8e9bb8;
+  --font-bengali: 'Noto Sans Bengali Variable';
+  --font-sans: var(--font-inter), var(--font-bengali), Arial, sans-serif;
+  --font-display: var(--font-space), var(--font-bengali), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), var(--font-bengali), ui-monospace, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+html { scroll-padding-top: 6rem; background: var(--bg-void); }
+body { font-family: var(--font-sans); color: var(--text); }
+:is(h1,h2,h3,h4,.font-display) { font-family: var(--font-display); }
+/* The fixed demo messages and currency symbol need only a small subset.
+   User-entered text and other pages retain the full Bengali font. */
+@font-face {
+  font-family:'Noto Demo';
+  src:url('../src/assets/fonts/demo-bengali.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0980-09FF;
 }
-
-body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font-dm-sans), var(--font-bengali), sans-serif;
-  -webkit-font-smoothing: antialiased;
+.demo-widget {
+  --font-bengali:'Noto Demo','Noto Sans Bengali Variable';
+  --font-display:var(--font-space),var(--font-bengali),var(--font-inter),sans-serif;
+  --font-sans:var(--font-inter),var(--font-bengali),Arial,sans-serif;
+  --font-mono:var(--font-jetbrains),var(--font-bengali),monospace;
+  font-family:var(--font-sans);
 }
-
-.font-display {
-  font-family: var(--font-jakarta), var(--font-bengali), sans-serif;
+.font-bengali { font-family: var(--font-bengali), var(--font-sans); }
+.font-mono { font-family: var(--font-mono); }
+::selection { background: #244fc2; color: white; }
+:where(button,summary,label[for],select):not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid #8ac5ff !important; outline-offset: 4px; }
+:focus-visible:not(:disabled) { scroll-margin-block: 1.5rem; }
+main:focus { outline: none !important; }
+:is([data-motion="paused"],[data-motion="reduced"]) :is(*, *::before, *::after) {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
 }
-
-.font-mono {
-  font-family: var(--font-jetbrains), monospace;
-}
-
-.font-bengali {
-  font-family: var(--font-bengali), var(--font-dm-sans), sans-serif;
-}
-
-/* Architectural 48px Grid Backdrops matching backbencherslab.com */
-.grid-backdrop-light {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.grid-backdrop-cream {
-  background-image:
-    linear-gradient(to right, rgba(252, 82, 0, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(252, 82, 0, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.grid-backdrop-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@keyframes bbl-marquee-left {
-  0% {
-    transform: translateX(0);
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0s !important;
   }
-  100% {
-    transform: translateX(-100%);
-  }
+  .motion-toggle { display:none; }
 }
 
-@keyframes bbl-marquee-right {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+/* Bengali conjuncts need full line boxes, even in display type. */
+:lang(bn), .font-bengali {
+  font-family: var(--font-bengali), var(--font-sans);
+  letter-spacing: normal !important;
+  line-height: 1.55 !important;
 }
-
-.animate-marquee-left {
-  animation: bbl-marquee-left 34s linear infinite;
+.theme-toggle {
+  display:inline-grid; place-items:center; width:44px; height:44px; flex:none;
+  color:var(--text); border-radius:50%;
 }
-
-.animate-marquee-right {
-  animation: bbl-marquee-right 34s linear infinite;
+.theme-toggle:hover {background-color:var(--line)}
+.motion-toggle {min-width:44px; min-height:44px;}
+:where(button, [role=button], .btn-primary,.btn-secondary):active {filter: brightness(.92);}
+@media (pointer:coarse) {
+  :is(button:not(.sr-only),input:not([type=checkbox], [type=radio]),select) { min-height:44px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-left,
-  .animate-marquee-right {
-    animation: none;
-  }
+html[data-theme=light] {
+  color-scheme:light;
+  --bg-void:#f7f9ff;
+  --bg-navy:#fff;
+  --bg-navy-2:#eaf1ff;
+  --text:#101e38;
+  --text-dim:#405374;
+  --line:#c8d5ef;
+  --blue-glow:#2059d8;
 }
+html[data-theme=light] .lab-home { --copy:#36486b; --accent:#184ebc; }
+html[data-theme=light] .panel {
+  background:linear-gradient(155deg,#fff,#f2f6ff);
+  box-shadow:inset 0 1px #fff,0 16px 56px #0b369009;
+  border-color:#c4d2e8;
+}
+html[data-theme=light] .home-tint {background:linear-gradient(125deg,#ecf2ff,#f1f5ff)}
+html[data-theme=light] :is(.eyebrow,.inline-action:hover,.home-checks svg,.offering-icon>svg,.ai-stats b,.stat-row dd,.industry-stack a svg,.process-track li.is-current :is(span,h3),.lab-accordion button span) {color:#1a51bf}
+html[data-theme=light] :is(.home-checks,.offering-row span:last-child,.offer-tags,.industry-stack h4,.industry-tabs button:not([aria-selected=true]),.tech-track li,.story-nav button:not(:hover),.engagement-models p,.lab-accordion p) {color:#3d5276}
+html[data-theme=light] .lab-accordion button:is(:hover,[aria-expanded=true]) {color:#194bb3}
+html[data-theme=light] .product-slot:nth-child(2) .product,
+html[data-theme=light] .engagement-models article.recommended {background:linear-gradient(135deg,#e3ecff,#fff)}
+html[data-theme=light] .process-track li.is-current span {background:#dbe7ff}
+html[data-theme=light] .lab-home .btn-secondary {color:#152855;background:#fff;border-color:#adbfde}
+html[data-theme=light] .story-nav button {border-color:#aec2df}
+html[data-theme=light] :focus-visible {outline-color:#2256be!important}
+html[data-theme=light] .motion-toggle {background:#f5f9ffdf; color:#153895; border-color:#aec2df}
+html[data-theme=light] .lab-nav a:has(>span>svg) .font-display { color:#14223b; }
+.loading-bar {
+  background:var(--line);
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+}
+.loading-bar::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent,#659aff2b,transparent);
+  animation:loading-pass var(--motion-section) var(--motion-ease) 4 both;
+}
+@keyframes loading-pass { from { transform:translateX(-100%) } to {transform:translateX(100%)} }
