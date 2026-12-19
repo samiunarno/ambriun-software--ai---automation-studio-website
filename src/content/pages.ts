@@ -28,3 +28,10 @@ export const servicesPage = {
   explore: 'Explore details',
   from: 'From',
 } as const;
+
+export const aboutControls = {
+  team: 'Meet the team', journey: 'Our journey', grid: 'Card view', list: 'List view',
+  previous: 'Previous member', next: 'Next member', close: 'Close profile',
+  copy: 'Copy name and role', copied: 'Copied', failed: 'Copy unavailable',
+  view: 'View profile', people: 'Leadership & Engineering',
+} as const;

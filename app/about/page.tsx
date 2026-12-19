@@ -1,5 +1,9 @@
 import { StudioImage } from '@/components/StudioImage';
 import '@/layouts/interior.css';
+import '@/layouts/about.css';
+import { MemberDirectory } from '@/components/MemberDirectory';
+import { ArrowDown, ArrowDownRight, Aperture, Compass, MapPin } from 'lucide-react';
+import { aboutControls } from '@/content/pages';
 import type { Metadata } from 'next';
 import { AboutStory, ValueCard } from '@/components/AboutStory';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
@@ -8,7 +12,6 @@ import {
   COMPANY_MILESTONES,
   COMPANY_VALUES,
   HOME_STATS,
-  TEAM_MEMBERS,
 } from '@/content/site';
 
 export const metadata: Metadata = {
@@ -19,42 +22,34 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="interior">
-      <section className="mast">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-6">
-            <p className="eyebrow">
-              About Ambriun
-            </p>
-            <h1 className="detail-title">
-              Started at the back of the class. Built for businesses that move.
-            </h1>
+    <div className="interior about-page">
+      <section className="about-intro">
+        <div className="wrap">
+          <p className="eyebrow">About Ambriun</p>
+          <h1>Started at the back of the class.{' '}
+            <span>Built for businesses that move.</span>
+          </h1>
+          <div className="about-links">
+            <a href="#team" className="btn-primary">{aboutControls.team}<ArrowDownRight size={18}/></a>
+            <a href="#journey" className="btn-secondary">{aboutControls.journey}<ArrowDown size={18}/></a>
+          </div>
+          <figure data-image-reveal className="studio-photo">
+            <StudioImage src="/images/about-team.jpg" alt="Ambriun engineering and product studio team in Dhaka"
+              fetchPriority="high" className="h-full w-full object-cover" />
+            <figcaption><MapPin size={16}/>Dhaka, Bangladesh</figcaption>
+          </figure>
+          <div className="studio-intro">
             <p className="lead">
               Founded in April 2025 with a single PC in Dhaka, Ambriun grew out of a
               simple frustration: growing businesses were either stuck on broken spreadsheets or
               locked into overpriced generic tools.
             </p>
-            <p className="mt-4 text-base leading-relaxed ink">
+            <p className="lead">
               Today our 11+ member engineering and design team ships custom websites, mobile apps,
               tailored ERP and HRM suites, and Bangla + English AI assistants for ambitious teams
               across Bangladesh and internationally.
             </p>
           </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <div data-image-reveal className="overflow-hidden rounded-2xl border border-[var(--line)] page-surface aspect-square md:aspect-[4/3] lg:aspect-square">
-              <StudioImage
-                src="/images/about-team.jpg"
-                alt="Ambriun engineering and product studio team in Dhaka"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="band tint">
-        <div className="wrap">
           <dl className="numbers">
             {HOME_STATS.map(stat => (
               <div key={stat.label}>
@@ -67,10 +62,11 @@ export default function AboutPage() {
       </section>
 
       <AboutStory>
-      <section data-about-story className="band relative">
+      <section data-about-story className="band relative about-purpose">
         <span aria-hidden data-story-progress className="absolute inset-x-0 top-0 h-px bg-blue-400" />
         <div className="wrap grid gap-6 md:grid-cols-2">
-          <div data-story-panel className="py-4 md:pr-12">
+          <div data-story-panel className="purpose-panel">
+            <Compass aria-hidden/>
             <p className="eyebrow">
               Our Mission
             </p>
@@ -83,7 +79,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div data-story-panel className="py-4 lg:border-l lg:border-[var(--line)] lg:pl-16">
+          <div data-story-panel className="purpose-panel">
+            <Aperture aria-hidden/>
             <p className="eyebrow">
               Our Vision
             </p>
@@ -99,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="band tint">
+      <section id="journey" className="band tint">
         <div className="wrap">
           <div className="max-w-3xl">
             <p className="eyebrow">
@@ -110,14 +107,14 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-12 timeline" data-journey>
+          <div className="milestones" data-journey>
             {COMPANY_MILESTONES.map((m) => (
               <div
                 key={m.date}
-                className="flex flex-col justify-between"
+                className="milestone"
               >
-                <svg aria-hidden preserveAspectRatio="none" viewBox="0 0 100 2" className="absolute -top-0.5 left-0 h-0.5 w-full">
-                  <path data-track d="M0,1 H100" stroke="var(--blue-glow)" strokeWidth="1" />
+                <svg aria-hidden preserveAspectRatio="none" viewBox="0 0 2 100">
+                  <path data-track d="M1,0 V100" stroke="var(--blue-glow)" strokeWidth="1" />
                 </svg>
                 <div>
                   <span className="font-mono text-xs font-semibold accent">{m.date}</span>
@@ -131,7 +128,7 @@ export default function AboutPage() {
       </section>
 
       </AboutStory>
-      <section className="band">
+      <section className="band principles">
         <div className="wrap">
           <div className="max-w-3xl">
             <p className="eyebrow">
@@ -150,35 +147,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="band tint">
-        <div className="wrap">
-          <div className="max-w-3xl">
-            <p className="eyebrow">
-              Leadership &amp; Engineering
-            </p>
-            <h2 data-reveal className="mt-4 title">
-              The people behind the work
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.name}
-                className="py-5 border-t border-[var(--line)] flex items-center gap-4"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl page-surface font-display text-sm font-semibold page-ink">
-                  {member.initials}
-                </span>
-                <div>
-                  <h3 className="font-display text-base font-semibold page-ink">{member.name}</h3>
-                  <p className="mt-0.5 text-xs font-medium ink">{member.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MemberDirectory/>
 
       <CtaBanner
         heading="Meet us in Dhaka or hop on a call"
