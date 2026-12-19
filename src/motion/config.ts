@@ -46,6 +46,8 @@ export function prefersReducedMotion(): boolean {
 }
 
 export const SCENE_MOTION = {
+  homeStart:'clamp(center 55%)', homeEnd:'center 18%', travel:3.5,
+  orbitOffset:15, orbitScale:.8,
   cameraDolly: 0.18, cameraOrbit: 0.35, parallax: 0.085, drift: 0.045,
   float: 0.055, phaseSpeed: 0.6, recoil: 0.15, spread: 0.38, repel: 0.13, rotation: 0.24,
 } as const;

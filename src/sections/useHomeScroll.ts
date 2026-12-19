@@ -1,7 +1,7 @@
 'use client';
 
 import { useGSAP, gsap, ScrollTrigger, SplitText } from '@/motion/gsapSetup';
-import { HOME_MOTION as H, MOTION_CONFIG as M, media } from '@/motion/config';
+import { HOME_MOTION as H, MOTION_CONFIG as M, SCENE_MOTION as S, media } from '@/motion/config';
 import { useScrollDeferred } from '@/motion/preferences';
 
 function belt(record: HTMLElement, i: number) {
@@ -93,9 +93,9 @@ export function useHomeScroll(scope: React.RefObject<HTMLDivElement | null>) {
       if (desktop) {
         const remove = processStory(el.querySelector<HTMLElement>('.process-frame')!);
         if (remove) cleanup.push(remove);
-        gsap.to('.hero-float', {
-          y: -M.distance.parallaxFast, ease: 'none', scrollTrigger: {
-            trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: H.channel.scrub,
+        gsap.to('.hero-orbit', {
+          yPercent: S.orbitOffset, scale:S.orbitScale, ease:'none', scrollTrigger: {
+            trigger: '.hero-preview', start:S.homeStart, end:S.homeEnd, scrub:true,
           },
         });
       }

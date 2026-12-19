@@ -3,12 +3,12 @@ import { SCENE_MOTION } from '@/motion/config';
 export const motion = {
   ...SCENE_MOTION,
   poses: 4, hold: .11, phaseStep: .17,
-  homeEnd: 'bottom 18%',
   ambientGain: .65,
   idlePointer: 3,
 } as const;
 
 export interface Driver {
+  wake?: () => void;
   progress: number;
   x: number;
   y: number;

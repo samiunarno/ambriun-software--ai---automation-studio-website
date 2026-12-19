@@ -64,6 +64,7 @@
   isolation:isolate;
 }
 .hero-preview {aspect-ratio:1; pointer-events:none}
+.hero-orbit {position:absolute;inset:0;isolation:isolate}
 .hero-art {position:absolute;inset:-11%;z-index:-1}
 .hero-float {position:absolute;inset:0}
 .hero-float::before,.hero-float::after {
@@ -201,3 +202,4 @@ html[data-theme=light] .hero-line:last-child > span {
   .hero-text {text-shadow:0 2px 12px #03050f88}
   html[data-theme=light] .hero-text {text-shadow:none}
 }
+html:not([data-theme=light]) .hero-preview {mix-blend-mode:screen}

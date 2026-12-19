@@ -25,7 +25,12 @@ function ParticleCloud({ proxy, level, active, compact }: SceneProps) {
   const count = levels[level].particles;
   const field = useMemo(() => createField(count), [count]);
   useEffect(() => () => field.dispose(), [field]);
-  useEffect(() => { if (active) invalidate(); }, [active, invalidate]);
+  useEffect(() => {
+    if (!active) return;
+    proxy.wake = () => { if (!document.hidden) invalidate(); };
+    invalidate();
+    return () => { delete proxy.wake; };
+  }, [active, invalidate, proxy]);
   useEffect(() => {
     const canvas = gl.domElement;
     canvas.setAttribute('aria-hidden','true');
@@ -55,11 +60,14 @@ function ParticleCloud({ proxy, level, active, compact }: SceneProps) {
     if (!(camera instanceof OrthographicCamera)) return;
     const s = state.current;
     const dt = Math.min(delta, motion.drift);
+    let moving = false;
     if (active) {
-      s.t += dt * motion.phaseSpeed * (compact ? motion.ambientGain : 1);
-      damp(s, 'x', proxy.x, motion.recoil, dt);
-      damp(s, 'y', proxy.y, motion.recoil, dt);
-      damp(s, 'position', proxy.progress, motion.phaseStep, dt);
+      const x = damp(s, 'x', proxy.x, motion.recoil, dt);
+      const y = damp(s, 'y', proxy.y, motion.recoil, dt);
+      const travel = damp(s, 'position', proxy.progress, motion.phaseStep, dt);
+      moving = x || y || travel;
+      // A reversible phase gives exactly the same sphere on the way back.
+      s.t = compact ? s.t + dt * motion.phaseSpeed * motion.ambientGain : s.position * motion.travel;
     }
     const current = pose(s.position);
     camera.position.set(Math.sin(current*Math.PI)*motion.cameraOrbit, current*motion.cameraDolly, 4);
@@ -69,7 +77,7 @@ function ParticleCloud({ proxy, level, active, compact }: SceneProps) {
     camera.updateProjectionMatrix();
     const gain = Math.sqrt(100000/count)*(compact ? motion.ambientGain : 1);
     field.update(s.t,current,s.x,s.y,gl.domElement.width,gain);
-    if (active && !document.hidden && !gl.getContext().isContextLost()) invalidate();
+    if ((compact || moving) && active && !document.hidden && !gl.getContext().isContextLost()) invalidate();
   });
   return <primitive object={field.object} />;
 }
@@ -81,11 +89,11 @@ export default function Scene({level, active, proxy, compact}:SceneProps) {
   if (poor) return null;
   return (
     <div className="particle-live" data-quality={quality}>
-      <Canvas orthographic flat frameloop="demand" dpr={[1, settings.dpr]}
+      <Canvas resize={{offsetSize:true}} orthographic flat frameloop="demand" dpr={[1, settings.dpr]}
         gl={{alpha:false, antialias:false, powerPreference:'default'}}
         style={{pointerEvents:'none'}}>
         <ParticleCloud level={quality} active={active} proxy={proxy} compact={compact} />
-        {active && <PerformanceMonitor key={quality} bounds={() => [40, 60]}
+        {active && compact && <PerformanceMonitor key={quality} bounds={() => [40, 60]}
           onDecline={() => quality==='high' ? setQuality('medium') : setPoor(true)} />}
         {settings.post && <Suspense fallback={null}><Finish /></Suspense>}
       </Canvas>

@@ -66,9 +66,11 @@ export function Hero() {
             </ul>
           </div>
           <div className="hero-preview">
-            <div className="hero-art" aria-hidden="true"><HeroScene/></div>
-            <div className="hero-float" aria-hidden="true">
-              <span><CodeXml/></span><span><Layers3/></span><span><Bot/></span>
+            <div className="hero-orbit">
+              <div className="hero-art" aria-hidden="true"><HeroScene/></div>
+              <div className="hero-float" aria-hidden="true">
+                <span><CodeXml/></span><span><Layers3/></span><span><Bot/></span>
+              </div>
             </div>
           </div>
           <a href="#clients" className="hero-scroll" aria-label={data.scroll}><ArrowDown strokeWidth={1.5} size={20}/></a>

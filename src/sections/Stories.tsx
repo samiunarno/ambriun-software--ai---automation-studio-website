@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Quote, Globe2, Users, Database } from 'lucide-react';
 import { useMotionPaused } from '@/motion/preferences';
 import { Draggable, InertiaPlugin, gsap, useGSAP } from '@/motion/gsapSetup';
 import { HOME_MOTION as H, MOTION_CONFIG as M } from '@/motion/config';
@@ -74,10 +74,10 @@ export function ClientStories() {
           <button aria-label={stories.next} onClick={() => go.current(index+1)}><ArrowRight size={21}/></button>
         </div>
       </div>
-      <div ref={frame} data-cursor="Drag" className="story-frame" aria-live="polite">
-        <div className="story-track" ref={track}>
+      <div ref={frame} data-cursor="Drag" className="story-frame" tabIndex={0} role="group" aria-label={stories.label} aria-live="polite">
+        <div className="story-track" ref={track} style={{width: (100 * count) + '%'}}>
           {TESTIMONIALS.map((story, i) => (
-            <figure key={story.id} aria-hidden={i !== index}>
+            <figure style={{flexBasis: (100 / count) + '%'}} key={story.id} aria-hidden={i !== index}>
               <Quote aria-hidden size={34}/>
               <blockquote>“{story.quote}”</blockquote>
               <figcaption>
@@ -120,6 +120,14 @@ export function Engagement() {
 
 export function Insights() {
   const data = HOME.insights;
+  const rail = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const paused = useMotionPaused();
+  function move(next: number) {
+    const list = rail.current;
+    const card = list?.children[next] as HTMLElement | undefined;
+    if (list && card) list.scrollTo({left:card.offsetLeft, behavior: paused ? 'instant' : 'smooth'});
+  }
   const featured = INSIGHTS.find(item => item.featured) ?? INSIGHTS[0];
   const articles = INSIGHTS.filter(item => item.slug !== featured.slug).slice(0, 3);
   return (
@@ -128,12 +136,33 @@ export function Insights() {
         <Heading {...data}/>
         <Link href="/insights" className="btn-secondary">{data.action}<ArrowRight/></Link>
       </div>
-      <div className="insights-list">
+      <div className="story-nav insight-nav">
+        <button type="button" aria-label={data.previous} disabled={page===0} onClick={()=>move(page-1)}><ArrowLeft size={20}/></button>
+        <span aria-live="polite" className="font-mono">{page+1} / {articles.length+1}</span>
+        <button type="button" aria-label={data.next} disabled={page===articles.length} onClick={()=>move(page+1)}><ArrowRight size={20}/></button>
+      </div>
+      <div ref={rail} className="insights-list" data-lenis-prevent-touch
+        onScroll={e=>{
+          const el=e.currentTarget;
+          const stride=(el.children[1] as HTMLElement)?.offsetLeft;
+          if(stride) setPage(Math.min(articles.length,Math.max(0,Math.round(el.scrollLeft/stride))));
+        }}
+        onKeyDown={e=>{
+          if(e.currentTarget.scrollWidth<=e.currentTarget.clientWidth) return;
+          if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+          e.preventDefault();
+          const next=page+(e.key==='ArrowLeft'?-1:1);
+          (e.currentTarget.children[next] as HTMLElement | undefined)?.focus({preventScroll:true});
+          move(next);
+        }}>
         {[featured, ...articles].map((article,i) => (
           <Link href={`/insights/${article.slug}`} key={article.slug}>
-            {!i && article.image && (
-              <div className="home-image"><StudioImage src={article.image} alt={article.title} loading="lazy"/></div>
-            )}
+            <div className="home-image">
+              {article.image ? <StudioImage src={article.image} alt={article.title} loading="lazy"/> :
+                <div className="article-motif" aria-hidden>
+                  {article.category==='Web' ? <Globe2/> : article.category==='HRM' ? <Users/> : <Database/>}
+                </div>}
+            </div>
             <div className="font-mono">{!i && data.featured + ' · '}{article.category} · {article.publishedAt} · {article.readTime}</div>
             <h3 className="home-subtitle">{article.title}</h3>
             <p>{article.excerpt}</p>

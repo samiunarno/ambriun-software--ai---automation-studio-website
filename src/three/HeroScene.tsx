@@ -22,9 +22,11 @@ export function HeroScene() {
     const mm = gsap.matchMedia();
     mm.add({desktop:media.desktop, small:media.mobile, motion:media.motion}, context => {
       if (!context.conditions?.motion) return;
+      // Measure the artwork itself so the final shape is visible before it exits.
       gsap.fromTo(state, {progress:0}, {
-        progress:1, ease:'none',
-        scrollTrigger:{trigger:hero, start:'top top', end:motion.homeEnd, scrub:true},
+        progress:1, ease:'none', onUpdate: () => state.wake?.(),
+        scrollTrigger:{trigger:scope.closest('.hero-preview'), start:motion.homeStart, end:motion.homeEnd, scrub:true,
+          invalidateOnRefresh:true},
       });
       if (!context.conditions.desktop) return;
       const track = (e:PointerEvent) => {
@@ -32,8 +34,9 @@ export function HeroScene() {
         const bounds = scope.getBoundingClientRect();
         state.x = (e.clientX - bounds.left) / bounds.width * 2 - 1;
         state.y = 1 - (e.clientY - bounds.top) / bounds.height * 2;
+        state.wake?.();
       };
-      const reset = () => { state.x = state.y = motion.idlePointer; };
+      const reset = () => { state.x = state.y = motion.idlePointer; state.wake?.(); };
       hero.addEventListener('pointermove',track);
       hero.addEventListener('pointerleave',reset);
       return () => {

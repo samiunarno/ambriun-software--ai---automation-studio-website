@@ -90,6 +90,7 @@ export const HOME = {
     intro: 'Transparent, written quotes. No hidden charges, ever.', popular: 'Most Popular',
   },
   insights: {
+    previous: 'Previous article', next: 'Next article',
     label: 'Insights', title: 'Ideas for growing with software & AI', action: 'Read the Blog',
     featured: 'Featured', article: 'Read article', more: 'Read more',
   },
