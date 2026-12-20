@@ -5,6 +5,7 @@ import { CtaBanner } from '@/components/CtaBanner';
 import { SERVICES_OVERVIEW_ORDER, findServiceBySlug } from '@/content/services';
 import { servicesPage as copy } from '@/content/pages';
 import '@/layouts/interior.css';
+import { StudioDrawing } from '@/components/StudioDrawing';
 
 export const metadata: Metadata = {
   title: 'Services — Ambriun',
@@ -21,11 +22,16 @@ export default function ServicesPage() {
 
   return (
     <div className="interior">
-      <section className="mast">
+      <section className="mast illustrated">
         <div className="wrap">
-          <p className="eyebrow">{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
-          <p className="lead">{copy.intro}</p>
+          <div className="study-pair">
+            <div>
+              <p className="eyebrow">{copy.eyebrow}</p>
+              <h1>{copy.title}</h1>
+              <p className="lead">{copy.intro}</p>
+            </div>
+            <StudioDrawing kind="services"/>
+          </div>
         </div>
       </section>
       <div className="wrap pb-12">

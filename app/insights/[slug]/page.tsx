@@ -1,3 +1,4 @@
+import { BrandMark } from '@/components/BrandMark';
 import { StudioImage } from '@/components/StudioImage';
 import '@/layouts/interior.css';
 import type { Metadata } from 'next';
@@ -78,7 +79,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
 
           <div className="mt-5 flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg page-surface font-display text-xs font-semibold page-ink">
-              BL
+              <BrandMark compact/>
             </span>
             <div>
               <p className="text-sm font-semibold page-ink">{article.author}</p>

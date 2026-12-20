@@ -2,24 +2,32 @@
 
 import { StudioImage } from '@/components/StudioImage';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { WORK_STATS } from '@/content/site';
 import { CASE_STUDIES } from '@/content/work';
-import { work } from '@/content/pages';
+import { projectUI, work } from '@/content/pages';
 import { AnimatedCounter } from './AnimatedCounter';
 import { CtaBanner } from './CtaBanner';
 import { WorkGrid } from './WorkGrid';
 import '@/layouts/interior.css';
+import { ProjectDeck } from './ProjectDeck';
+import '@/layouts/portfolio.css';
 
 export function WorkClient() {
   const featured = CASE_STUDIES.find(c => c.featured) ?? CASE_STUDIES[0];
   return (
-    <div className="interior">
-      <section className="mast">
+    <div className="interior portfolio">
+      <section className="mast illustrated">
         <div className="wrap">
-          <p className="eyebrow">{work.eyebrow}</p>
-          <h1>{work.title}</h1>
-          <p className="lead">{work.intro}</p>
+          <div className="study-pair">
+            <div>
+              <p className="eyebrow">{work.eyebrow}</p>
+              <h1>{work.title}</h1>
+              <p className="lead">{work.intro}</p>
+              <a href="#all-projects" className="btn-primary mt-7">{projectUI.jump}<ArrowDown size={18}/></a>
+            </div>
+            <ProjectDeck/>
+          </div>
           <dl className="numbers mt-14">
             {WORK_STATS.map(stat => (
               <div key={stat.label}>
@@ -50,7 +58,7 @@ export function WorkClient() {
           </Link>
         </div>
       </section>
-      <section className="band">
+      <section id="all-projects" className="band">
         <div className="wrap">
           <h2 className="title" data-reveal>{work.all}</h2>
           <p className="ink mt-3 mb-8">{work.filters}</p>

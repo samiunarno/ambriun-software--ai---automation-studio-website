@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUp, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { SITE_INFO as site } from '@/content/site';
 import { FOOTER as data, NAV } from '@/content/home';
@@ -95,6 +95,7 @@ export function Footer() {
         <div className="footer-display" aria-hidden>{site.shortMark}</div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {site.brandName}. {data.rights}</p>
+          <a href="#main" className="back-top">{data.top}<ArrowUp aria-hidden size={16}/></a>
           <p>{data.origin}</p>
         </div>
       </div>

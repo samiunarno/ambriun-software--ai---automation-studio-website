@@ -70,3 +70,11 @@ export const interfaceMotion = {
   sectionOffset: 0.3,
   trigger: 'top 94%',
 } as const;
+
+export const projectMotion = {
+  cardStep: 4.8,
+  cardOffset: 6,
+  cardScale: .045,
+  swipe: 42,
+  revealScale: .985,
+} as const;

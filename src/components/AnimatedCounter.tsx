@@ -29,7 +29,7 @@ export function AnimatedCounter({ value, suffix = '', className = '' }: Animated
 
   return (
     <span ref={scope} className={`tabular-nums ${className}`}>
-      <span className="inline-block" style={{ minWidth: `${String(value).length}ch` }} aria-hidden>{value}</span>
+      <span className="inline-block text-right" style={{ minWidth: `${String(value).length}ch` }} aria-hidden>{value}</span>
       <span className="sr-only">{value}</span>{suffix}
     </span>
   );

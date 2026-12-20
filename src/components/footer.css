@@ -103,7 +103,8 @@
   flex-wrap:wrap;
   gap:8px;
   justify-content:space-between;
-  padding:22px 0 40px;
+  align-items:center;
+  padding:22px 0 calc(80px + env(safe-area-inset-bottom));
   border-top:1px solid var(--line);
   color:#9dadc9;
   font-size:13px;
@@ -119,7 +120,6 @@
   .footer-columns {grid-template-columns:1.3fr .8fr;gap:34px 18px}
   .footer-brand {grid-column:1/-1}
   .footer-contact ul {display:grid; gap:14px}
-  .footer-bottom {padding-bottom:76px}
 }
 .lab-footer h2,.lab-cta h2 {font-family:var(--font-display)}
 .floating-chat {
@@ -157,3 +157,9 @@ html[data-theme=light] .lab-newsletter p:not(:empty) {color:#1746ad}
 html[data-theme=light] .lab-newsletter:has([aria-invalid=true]) p {color:#9a2739}
 html[data-theme=light] .footer-brand > a > span > .font-display {color:#101f38}
 html[data-theme=light] .footer-display {color:#1858b0}
+.footer-bottom .back-top {
+  display:inline-flex;gap:8px;align-items:center;min-height:44px;
+  color:var(--text);font-weight:500;
+}
+.back-top svg {transition:transform var(--motion-micro) var(--motion-ease)}
+html[data-motion=active] .back-top:is(:hover,:focus-visible) svg {transform:translateY(-4px)}

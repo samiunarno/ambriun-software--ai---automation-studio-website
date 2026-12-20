@@ -7,7 +7,7 @@ import { useMotionPaused } from '@/motion/preferences';
 
 type Entry = { id: string; label: string };
 
-export function SectionRail({ entries, article = false }: { entries: Entry[]; article?: boolean }) {
+export function SectionRail({ entries, article = false, label }: { entries: readonly Entry[]; label?: string; article?: boolean }) {
   const paused = useMotionPaused();
   const rail = useRef<HTMLElement>(null);
   const [active, setActive] = useState(entries[0]?.id);
@@ -59,7 +59,7 @@ export function SectionRail({ entries, article = false }: { entries: Entry[]; ar
     section.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   return (
-    <nav ref={rail} className={article ? 'reading-rail' : 'service-rail'} aria-label={article ? 'Table of contents' : 'Service sections'}>
+    <nav ref={rail} className={article ? 'reading-rail' : 'service-rail'} aria-label={label ?? (article ? 'Table of contents' : 'Service sections')}>
       <div className={article ? 'reading-list' : 'service-list wrap'}>
         {entries.map(({ id, label }) => (
           <button key={id} type="button" onClick={() => jump(id)}

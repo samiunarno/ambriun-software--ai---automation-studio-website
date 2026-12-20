@@ -21,7 +21,7 @@ export const FOOTER = {
     { label: 'AI Chatbots', href: '/services/ai-chatbots' },
   ],
   social: { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' },
-  company: 'Company', contact: 'Contact', rights: 'All rights reserved.', origin: 'Made in Dhaka, Bangladesh',
+  top: 'Back to top', company: 'Company', contact: 'Contact', rights: 'All rights reserved.', origin: 'Made in Dhaka, Bangladesh',
   newsletter: 'Get product updates', subscribe: 'Subscribe', placeholder: 'you@company.com',
   emailLabel: 'Work email for product updates', invalid: 'Enter a valid email address.',
   ready: "You're subscribed — one practical dispatch a month.", chat: 'Chat with us on WhatsApp',
@@ -33,6 +33,7 @@ export const CTA = {
 } as const;
 export const HOME = {
   hero: {
+    apps: 'Custom Web Apps', erp: 'ERP Software', ai: 'AI Chatbots',
     label: 'Software · AI · Automation',
     title: ['Engineering', 'Better Ways', 'to Work'],
     intro: 'We build powerful ERP, HRM, POS, and Custom software solutions, along with modern websites and mobile applications that help businesses operate smarter and grow digitally.',

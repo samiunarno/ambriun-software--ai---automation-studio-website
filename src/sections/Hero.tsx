@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRef } from 'react';
 import {
   CodeXml, Bot, Layers3, ArrowDown, ArrowRight, ArrowUpRight, ShieldCheck, MessageSquareText,
@@ -68,8 +69,10 @@ export function Hero() {
           <div className="hero-preview">
             <div className="hero-orbit">
               <div className="hero-art" aria-hidden="true"><HeroScene/></div>
-              <div className="hero-float" aria-hidden="true">
-                <span><CodeXml/></span><span><Layers3/></span><span><Bot/></span>
+              <div className="hero-float">
+                <Link prefetch={false} href="/services/custom-web-applications" aria-label={data.apps}><CodeXml/><span>{data.apps}</span></Link>
+                <Link prefetch={false} href="/services/erp-software" aria-label={data.erp}><Layers3/><span>{data.erp}</span></Link>
+                <Link prefetch={false} href="/services/ai-chatbots" aria-label={data.ai}><Bot/><span>{data.ai}</span></Link>
               </div>
             </div>
           </div>

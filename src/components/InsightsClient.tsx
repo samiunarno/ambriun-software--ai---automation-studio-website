@@ -2,6 +2,7 @@
 
 import { StudioImage } from '@/components/StudioImage';
 import '@/layouts/interior.css';
+import { StudioDrawing } from '@/components/StudioDrawing';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
@@ -32,9 +33,9 @@ export function InsightsClient() {
 
   return (
     <div className="interior">
-      <section className="mast">
+      <section className="mast illustrated">
         <div className="wrap">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="study-pair">
             <div className="max-w-4xl">
               <p className="eyebrow">
                 Insights
@@ -46,29 +47,30 @@ export function InsightsClient() {
                 Practical writing on AI, ERP, SaaS architecture, and building software that actually
                 works, from the Ambriun team.
               </p>
-            </div>
 
-            <div className="w-full lg:w-80 shrink-0">
-              <label htmlFor="insights-search" className="sr-only">
-                Search articles
-              </label>
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 muted" />
-                <input
-                  id="insights-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search articles..."
-                  className="field pl-12!"
-                />
+              <div className="mt-7 w-full max-w-md">
+                <label htmlFor="insights-search" className="sr-only">
+                  Search articles
+                </label>
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 muted" />
+                  <input
+                    id="insights-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search articles..."
+                    className="field pl-12!"
+                  />
+                </div>
               </div>
             </div>
+            <StudioDrawing kind="insights"/>
           </div>
         </div>
       </section>
 
-      <section className="band tint border-b border-[var(--line)]">
+      <section hidden={!!query.trim()} className="band tint border-b border-[var(--line)]">
         <div className="wrap">
           <p className="eyebrow">
             Featured

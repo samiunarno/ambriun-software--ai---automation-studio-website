@@ -35,3 +35,25 @@ export const aboutControls = {
   copy: 'Copy name and role', copied: 'Copied', failed: 'Copy unavailable',
   view: 'View profile', people: 'Leadership & Engineering',
 } as const;
+
+export const projectUI = {
+  gallery: 'Project gallery',
+  enlarge: 'View full image',
+  close: 'Close image',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  chapters: [
+    {id:'overview', label:'Overview'},
+    {id:'challenge', label:'The Challenge'},
+    {id:'solution', label:'The Solution'},
+    {id:'delivery', label:'Delivery & Outcome'},
+  ],
+  focus: 'Project sections',
+  goTo: 'Show project',
+  project: 'Project',
+  jump: 'Explore projects',
+  outcome: 'Final Outcome',
+  related: 'More case studies',
+  all: 'All projects',
+  details: ['Goal', 'Scope', 'Users', 'Team'],
+} as const;

@@ -50,7 +50,10 @@ export function HeroScene() {
 
   return (
     <div ref={host} className="particle-stage" aria-hidden="true">
-      <img src="/images/particles.webp" fetchPriority="high" alt="" className="particle-poster" width={960} height={960} />
+      <picture>
+        <source media="(max-width: 959px)" srcSet="/images/particles-phone.webp" width={480} height={480} />
+        <img src="/images/particles.webp" fetchPriority="high" alt="" className="particle-poster" width={960} height={960} />
+      </picture>
       {level && <Stage><Suspense fallback={null}>
         <Scene level={level} proxy={proxy.current} active={active}/>
       </Suspense></Stage>}

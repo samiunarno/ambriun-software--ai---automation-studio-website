@@ -134,9 +134,17 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
   return (
     <div ref={scope} className={styles.projects} data-paused={paused}
       onKeyDown={event => {
-        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-          navigate.current(slide + (event.key === 'ArrowRight' ? 1 : -1));
-        }
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        const target = event.target as HTMLElement;
+        if (paused || cases.length < 2 || target.closest('[role="group"]') ||
+            !window.matchMedia('(max-width: 767px)').matches) return;
+        event.preventDefault();
+        const next = slide + (event.key === 'ArrowRight' ? 1 : -1);
+        if (next < 0 || next >= cases.length) return;
+        if (track.current?.contains(target)) {
+          // The focused link's onFocus moves the track. Enter must open that same case.
+          track.current.children[next]?.querySelector('a')?.focus({ preventScroll: true });
+        } else navigate.current(next);
       }}>
       <div className={styles.bar}>
         <div className={styles.filters} role="group" aria-label={work.filter}>

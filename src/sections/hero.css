@@ -72,16 +72,16 @@
   border-radius:50%;transform:rotate(-32deg);
 }
 .hero-float::after {transform:rotate(42deg);border-color:#568dff30}
-.hero-float span {
+.hero-float a {
   position:absolute;display:grid;place-items:center;
   width:clamp(44px,4.4vw,68px);aspect-ratio:1;border-radius:30%;
   color:#c4deff;background:linear-gradient(145deg,#183a77ee,#081634ed);
   border:1px solid #73a7ff82;box-shadow:inset 0 1px #a8d5ff47,0 0 32px #216eff40;z-index:1
 }
 .hero-float svg {width:52%;height:52%;stroke-width:1.6}
-.hero-float span:first-child {left:6%;top:20%}
-.hero-float span:nth-child(2) {right:1%;top:25%}
-.hero-float span:last-child {left:21%;bottom:6%}
+.hero-float a:first-child {left:6%;top:20%}
+.hero-float a:nth-child(2) {right:1%;top:25%}
+.hero-float a:last-child {left:21%;bottom:6%}
 .product-preview {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:7%;align-items:center}
 .product-preview .home-heading {margin:0}
 .product-preview .home-description {margin:20px 0 28px}
@@ -202,4 +202,20 @@ html[data-theme=light] .hero-line:last-child > span {
   .hero-text {text-shadow:0 2px 12px #03050f88}
   html[data-theme=light] .hero-text {text-shadow:none}
 }
-html:not([data-theme=light]) .hero-preview {mix-blend-mode:screen}
+html:not([data-theme=light]) .hero-art {mix-blend-mode:screen}
+.hero-float a {
+  pointer-events:auto;min-width:48px;
+  transition:transform var(--motion-micro) var(--motion-ease);
+}
+.hero-float a span {
+  position:absolute;bottom:calc(100% + 10px);white-space:nowrap;padding:8px 12px;
+  background:var(--bg-navy);color:var(--text);border-radius:9px;border:1px solid var(--line);
+  opacity:0;pointer-events:none;transform:translateY(5px);
+  transition:opacity var(--motion-micro) ease,transform var(--motion-micro) var(--motion-ease);
+  font:500 13px var(--font-sans)
+}
+.hero-float a:first-child span {left:0}
+.hero-float a:nth-child(2) span {right:0}
+.hero-float a:is(:hover,:focus-visible) span {opacity:1;transform:none}
+.hero-float a:is(:hover,:focus-visible) {border-color:#96e3ff;box-shadow:0 0 40px #216eff77}
+html[data-motion=active] .hero-float a:is(:hover,:focus-visible) {transform:translateY(-4px)}

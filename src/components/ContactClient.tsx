@@ -1,6 +1,7 @@
 'use client';
 
 import '@/layouts/interior.css';
+import { StudioDrawing } from '@/components/StudioDrawing';
 import { motion } from 'motion/react';
 import { MOTION_CONFIG as M } from '@/motion/config';
 import { useMotionPaused } from '@/motion/preferences';
@@ -74,8 +75,9 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
 
   return (
     <div className="interior">
-      <section className="mast">
+      <section className="mast illustrated">
         <div className="wrap">
+          <div className="study-pair">
           <div className="max-w-3xl">
             <p className="eyebrow">
               Contact Us
@@ -89,7 +91,9 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <StudioDrawing kind="contact"/>
+          </div>
+          <div className="contact-channels mt-10 grid gap-4 md:grid-cols-3">
             <a
               href={SITE_INFO.whatsappHref}
               target="_blank"
