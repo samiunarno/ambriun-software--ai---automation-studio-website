@@ -1,0 +1,281 @@
+.demo {
+  --subtle-ink: color-mix(in srgb, var(--ink) 73%, var(--paper));
+  --outline: color-mix(in srgb, var(--ink) 48%, var(--line));
+  --gutter: clamp(16px, 3vw, 32px);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  container-type: inline-size;
+  min-width: 0;
+}
+.choices, .choices button, .top, .top h3, .reset, .composer, .alert, .notes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo button {
+  cursor: pointer;
+}
+.demo [aria-disabled='true'] {
+  cursor: default;
+}
+.choices {
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.choices button, .suggestions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+}
+.choices button[aria-pressed='true'], .buyer, .composer button {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.choices button:hover, .suggestions button:not([aria-disabled='true']):hover {
+  border-color: var(--ink);
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 var(--gutter) var(--gutter);
+}
+.top {
+  min-height: 76px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.top h3 {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 550;
+  gap: 12px;
+  margin: 0;
+}
+.top h3 svg {
+  flex-shrink: 0;
+}
+.mark {
+  width: 30px;
+  height: 30px;
+}
+.reset, .sheet .top span {
+  color: var(--subtle-ink);
+  white-space: nowrap;
+}
+.reset {
+  min-height: 44px;
+  padding-left: 8px;
+}
+.reset:hover, .sample:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.history {
+  height: 184px;
+  flex-grow: 1;
+  padding: 20px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 22px;
+}
+.history > * {
+  flex-shrink: 0;
+}
+.assistant, .buyer, .typing {
+  max-width: min(90%, 46ch);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0;
+}
+.assistant, .typing {
+  background: var(--soft);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+.buyer {
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+.sample {
+  text-align: left;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  padding: 12px 0;
+  margin-top: -8px;
+}
+.typing {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 4px;
+}
+.typing i {
+  background: var(--ink);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.suggestions button {
+  text-align: left;
+  font-weight: 450;
+  padding-inline: 12px;
+}
+.composer {
+  justify-content: space-between;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+}
+.composer input {
+  color: inherit;
+  background: transparent;
+  font-size: 16px;
+  line-height: 24px;
+  flex: 1;
+  min-height: 40px;
+  min-width: 0;
+}
+.composer input::placeholder {
+  color: var(--subtle-ink);
+  opacity: 1;
+}
+.composer button {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+}
+.composer button[aria-disabled='true'] {
+  background: var(--soft);
+  color: var(--subtle-ink);
+}
+.alert {
+  border-top: 1px solid var(--line);
+  gap: 16px;
+  padding: 24px 0 0;
+}
+.alert span, .alert strong {
+  display: block;
+}
+.alert span {
+  color: var(--subtle-ink);
+  margin-bottom: 4px;
+}
+.alert strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.sheet {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--soft);
+  padding: 0 var(--gutter) var(--gutter);
+  border-radius: 0 12px 12px 0;
+  border-left: 1px solid var(--line);
+}
+.sheet dl {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(44px, auto));
+  flex: 1;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.sheet dl > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40% 1fr 16px;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.sheet dt, .notes {
+  color: var(--subtle-ink);
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 550;
+}
+.notes {
+  justify-content: space-between;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.notes p {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion='paused'])) .typing i {
+    animation: type 320ms ease-in-out infinite alternate;
+  }
+  :global(html:not([data-motion='paused'])) .typing i:nth-of-type(2) { animation-delay: 100ms; }
+  :global(html:not([data-motion='paused'])) .typing i:nth-of-type(3) { animation-delay: 200ms; }
+  :global(html:not([data-motion='paused'])) :is(.buyer, .alert, .sheet svg) {
+    animation: reveal 220ms ease-out;
+  }
+}
+@keyframes type {
+  from { opacity: 0.4; }
+  to { transform: translateY(-3px); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@container (width < 820px) {
+  .panel { grid-template-columns: 1fr; }
+  .sheet {
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .sheet .top { min-height: 64px; }
+  .sheet dl > div { padding: 8px 0; }
+}
+@container (width < 520px) {
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+  .choices button {
+    flex-direction: column;
+    padding: 12px 4px;
+    justify-content: start;
+  }
+  .top h3 { font-size: 15px; gap: 8px; }
+  .suggestions button { padding-inline: 8px; }
+  .notes { align-items: flex-start; }
+  .history { height: 216px; padding: 12px 4px; }
+  .assistant, .buyer { padding: 8px 12px; }
+}

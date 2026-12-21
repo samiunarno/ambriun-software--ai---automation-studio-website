@@ -1,0 +1,109 @@
+.form, .success {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 40px);
+  width: 100%;
+  container-type: inline-size;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 0 0 24px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.field {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 8px;
+}
+.field:has(textarea), .consent {
+  grid-column: 1 / -1;
+}
+.field label, .consent {
+  font-size: 14px;
+  line-height: 20px;
+}
+.field label {
+  font-weight: 550;
+}
+.field input, .field textarea {
+  width: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 48%, var(--line));
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 22px;
+  scroll-margin-block: 128px;
+  min-width: 0;
+}
+.field :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  opacity: 1;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px 12px;
+}
+.consent a {
+  display: inline;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent label, .consent input {
+  cursor: pointer;
+}
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--ink);
+  border-style: dashed;
+}
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+}
+.error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.consent .error {
+  grid-column: 2;
+}
+.form > .error {
+  margin: 0 0 16px;
+}
+.form button:disabled {
+  cursor: progress;
+}
+.success h3 {
+  margin: 24px 0 8px;
+}
+@container (width < 460px) {
+  .grid { grid-template-columns: 1fr; }
+  .form button { width: 100%; }
+}
