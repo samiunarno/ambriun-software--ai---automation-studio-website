@@ -2,24 +2,21 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [{protocol:'https', hostname:'picsum.photos', port:'', pathname:'/**'}],
-  },
+  poweredByHeader: false,
   devIndicators: false,
-  experimental: { inlineCss: true },
-  outputFileTracingRoot: process.cwd(),
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
-  output: 'standalone',
-  transpilePackages: ['motion'],
-  webpack: (config, { dev, isServer }) => {
-    // Stable identifiers for Next's shared server externals across dev page recompiles.
-    if (dev && isServer) config.optimization.moduleIds = 'deterministic';
-    config.module.rules.push({ test: /\.glsl$/, type: 'asset/source' });
-    if (dev && process.env.DISABLE_HMR === 'true') {
-      config.watchOptions = { ignored: /.*/ };
-    }
-    return config;
+  async headers() {
+    return [
+      { source: '/work/:slug+', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      { source: '/:path*', headers: [
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'X-Frame-Options', value: 'DENY' },
+      ] },
+    ];
+  },
+  async redirects() {
+    return [{ source: '/work/:slug+', destination: '/work', permanent: true }];
   },
 };
-
 export default nextConfig;
