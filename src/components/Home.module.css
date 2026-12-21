@@ -1,0 +1,168 @@
+.hero {
+  color: var(--ivory);
+  background: var(--night);
+  overflow: clip;
+}
+.heroBody {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  padding-block: 64px;
+}
+.heroCopy { position: relative; z-index: 1; }
+.product {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.product svg { fill: currentColor; }
+.hero h1 {
+  max-width: 9em;
+  margin-block: 24px;
+  text-wrap: balance;
+  font-weight: 580;
+}
+.subhead {
+  max-width: 26em;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #d3d7dd;
+  letter-spacing: -.012em;
+}
+.actions {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 32px;
+}
+.jump {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+  font-size: .9375rem;
+  line-height: 1.4;
+  letter-spacing: -.018em;
+  min-height: 48px;
+}
+.jump:hover { color: color-mix(in srgb, var(--signal) 50%, var(--ivory)); }
+.microcopy {
+  margin-top: 20px;
+  font-size: .875rem;
+  color: #c3c8d1;
+  line-height: 1.55;
+}
+.microcopy span:last-child {
+  display: block;
+  color: #a4afbf;
+  font-size: .8125rem;
+}
+.statement, .split {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  column-gap: 8%;
+  row-gap: 32px;
+}
+.statement { align-items: center; }
+.statement p { max-width: 49ch; }
+.issues, .plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 48px;
+  gap: 32px;
+}
+.issues li, .plans div {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.issues li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  letter-spacing: -.018em;
+}
+.soft { background: var(--soft); }
+.title { margin-bottom: 40px; }
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--subtle);
+  min-height: 44px;
+}
+.empty svg, .issues svg { flex-shrink: 0; }
+.proof + .proof { margin-top: 24px; }
+.priceNote { font-size: .875rem; margin-top: 12px; color: var(--subtle); }
+.plans { margin-block: 40px; }
+.plans h3 { font-size: 1rem; }
+.plans p {
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.6875rem);
+  letter-spacing: -.035em;
+  margin: 16px 0 4px;
+}
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 550;
+  list-style: none;
+  padding-block: 20px;
+  letter-spacing: -.02em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex-shrink: 0; }
+.faq summary:hover { color: var(--accent-link); }
+.faq details[open] svg { transform: rotate(45deg); }
+.faq details p { padding: 0 24px 24px 0; }
+.faq details:first-child summary { padding-top: 8px; }
+
+@media (max-width: 1100px) {
+  .heroBody { grid-template-columns: 48% 52%; }
+  .actions { gap: 8px 16px; }
+  .issues { gap: 20px; }
+}
+@media (max-width: 960px) {
+  .split { grid-template-columns: 34% 1fr; column-gap: 5%; }
+  .issues li { align-items: flex-start; }
+  .issues li svg { margin-top: 3px; }
+}
+@media (max-width: 860px) {
+  .heroBody {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 600px;
+    padding-top: 56px;
+    padding-bottom: 28px;
+    gap: 16px;
+  }
+  .hero h1 { max-width: 100%; font-size: clamp(2.75rem, 7.3vw, 3.5rem); }
+  .subhead { max-width: 32em; }
+  .statement, .split { grid-template-columns: 1fr; column-gap: 0; }
+  .statement h2, .split h2 { max-width: 20ch; text-wrap: pretty; }
+}
+@media (max-width: 760px) {
+  .issues, .plans { grid-template-columns: 1fr; gap: 0; margin-top: 32px; }
+  .issues li { padding: 16px 0; }
+  .issues li:last-child { padding-bottom: 0; }
+  .plans div { padding: 20px 0; }
+  .plans div:last-child { padding-bottom: 0; }
+  .plans p { margin: 6px 0 0; }
+  .title { margin-bottom: 24px; }
+  .statement { row-gap: 20px; }
+  .hero h1 { margin-block: 20px; }
+  .subhead { font-size: 1.0625rem; }
+}
+@media (max-width: 510px) {
+  .hero h1 { max-width: 8em; }
+  .actions { margin-top: 24px; }
+  .actions a { width: 100%; justify-content: center; }
+  .microcopy { margin-top: 8px; }
+}

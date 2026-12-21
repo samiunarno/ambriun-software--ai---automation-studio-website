@@ -21,6 +21,7 @@ export const demoCopy = {
   assistant: 'Assistant',
   buyer: 'You',
   sheet: 'Lead sheet',
+  download: 'Download sample lead (.csv)',
   alert: 'New qualified lead',
   preview: 'Email alert preview',
   empty: '—',
@@ -65,6 +66,7 @@ export const topics = {
 
 export type Topic = keyof typeof topics;
 export type Business = {
+  id: string;
   name: string;
   welcome: string;
   suggestions: readonly string[];
@@ -76,7 +78,7 @@ export type Business = {
 
 export const businesses: readonly Business[] = [
   {
-    name: 'Factory exporter',
+    id: 'exporter', name: 'Factory exporter',
     welcome: 'We make insulated flasks and steel cups. What would you like to know?',
     suggestions: questions,
     products: [
@@ -95,7 +97,7 @@ export const businesses: readonly Business[] = [
     quantity: '1,000',
   },
   {
-    name: 'Online store',
+    id: 'store', name: 'Online store',
     welcome: 'We sell linen totes and canvas pouches. How can I help with your order?',
     suggestions: ['How much is a tote?', questions[1], questions[2], questions[3]],
     products: [
@@ -114,7 +116,7 @@ export const businesses: readonly Business[] = [
     quantity: '2',
   },
   {
-    name: 'B2B service',
+    id: 'services', name: 'B2B service',
     welcome: 'We offer catalog reviews and product copywriting. What would you like to know?',
     suggestions: ['What does a review cost?', 'How long does it take?', 'Can I see a sample?', 'How do I pay?'],
     products: [

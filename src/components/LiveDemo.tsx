@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Check, Factory, MailCheck, RotateCcw, Store, Table2, BriefcaseBusiness } from 'lucide-react';
 import { businesses, demoCopy as copy, leadFields, type Business } from '@/content/demo';
+import { exportLead } from '@/lib/exportLead';
 import { assistant, nextField, sampleAnswer, type Lead } from '@/lib/demo';
 import { track } from '@/lib/events';
 import { Mark } from './Brand';
@@ -12,6 +13,16 @@ const businessIcons = [Factory, Store, BriefcaseBusiness];
 
 export function LiveDemo() {
   const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const selectPreset = () => {
+      const key = new URLSearchParams(window.location.search).get('business');
+      const preset = businesses.findIndex(business => business.id === key);
+      if (preset >= 0) setIndex(preset);
+    };
+    selectPreset();
+    window.addEventListener('popstate', selectPreset);
+    return () => window.removeEventListener('popstate', selectPreset);
+  }, []);
   return (
     <div className={styles.demo}>
       <div className={styles.choices} role="group" aria-label={copy.businesses}>
@@ -175,6 +186,12 @@ function Conversation({ business }: { business: Business }) {
             </div>
           ))}
         </dl>
+        {!field && (
+          <a className="text-link" download="ambriun-sample-lead.csv"
+            href={'data:text/csv;charset=utf-8,' + encodeURIComponent(exportLead(lead))}>
+            {copy.download}
+          </a>
+        )}
       </div>
     </div>
   );

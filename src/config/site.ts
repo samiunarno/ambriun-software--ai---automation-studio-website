@@ -1,4 +1,11 @@
 const origin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+if (origin) {
+  const url = new URL(origin);
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
+    throw new Error('NEXT_PUBLIC_SITE_URL requires a public HTTPS origin.');
+  }
+}
+
 export const site = {
   name: 'Ambriun',
   tagline: 'Never miss a buyer.',

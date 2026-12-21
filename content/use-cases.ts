@@ -1,0 +1,68 @@
+export const useCases = {
+  eyebrow: 'Use cases',
+  title: 'How buyers ask for help',
+  tabLabel: 'Choose a business type',
+  sample: 'Sample data',
+  buyer: 'Buyer',
+  assistant: 'Inquiry Assistant',
+  sheet: 'What gets captured',
+  tryDemo: 'Try it as a buyer',
+  examples: [
+    {
+      preset: 'exporter', title: 'Exporters and factories',
+      pain: 'An overseas buyer asks about a bulk order while the factory is closed.',
+      lines: [
+        'Can you ship 1,000 cotton totes to Dubai?',
+        'Yes, we ship to Dubai. When do you need the totes?',
+        'By October. Could you quote for a custom print?',
+        'Our sales team handles custom quotes. What email should they use?',
+        'orders@example.com',
+      ],
+      record: [
+        ['Product', 'Cotton tote'],
+        ['Quantity', '1,000'],
+        ['Destination', 'Dubai, UAE'],
+        ['Timeline', 'By October'],
+        ['Request', 'Custom print quote'],
+        ['Contact', 'orders@example.com'],
+      ],
+    },
+    {
+      preset: 'store', title: 'Online stores',
+      pain: 'A shopper needs an answer about sizing before they can finish an order.',
+      lines: [
+        'Does the linen shirt come in a 42-inch chest?',
+        'The large fits a 42-inch chest. Which color would you like?',
+        'Navy. Can you let me know when it’s back in stock?',
+        'I can pass that request to the store. What email should they use?',
+        'shopper@example.com',
+      ],
+      record: [
+        ['Product', 'Linen shirt'],
+        ['Size', 'Large'],
+        ['Color', 'Navy'],
+        ['Request', 'Restock alert'],
+        ['Contact', 'shopper@example.com'],
+      ],
+    },
+    {
+      preset: 'services', title: 'B2B services',
+      pain: 'A potential client asks for a proposal without enough detail to price the work.',
+      lines: [
+        'Could you train our new sales team remotely?',
+        'Yes, we offer remote workshops. How many people will attend?',
+        'Twelve. We’d like to start in May.',
+        'Our team can prepare a proposal. Where should they send it?',
+        'training@example.com',
+      ],
+      record: [
+        ['Service', 'Sales training'],
+        ['Format', 'Remote'],
+        ['Participants', '12'],
+        ['Timeline', 'May'],
+        ['Request', 'Proposal'],
+        ['Contact', 'training@example.com'],
+      ],
+    },
+  ],
+} as const;
