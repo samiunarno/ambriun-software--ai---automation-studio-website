@@ -1,6 +1,0 @@
-{
-  "name": "Backbenchers Lab — Software, AI & Automation Studio",
-  "description": "Backbenchers Lab builds custom ERP, HRM, POS, mobile apps, websites, AI agents, and Bangla/English AI chatbots for growing businesses.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
