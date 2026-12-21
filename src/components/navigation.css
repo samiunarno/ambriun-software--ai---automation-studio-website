@@ -1,5 +1,4 @@
 .lab-nav {
-  --bar: 80px;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -9,9 +8,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #030610df;
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--line);
   transform-origin: 50% 0;
 }
 .nav-row,
@@ -32,7 +29,7 @@
   font-size: 14px;
   gap: 12px;
   padding: 9px 17px;
-  border-color: #b5caff44;
+  border-color: #c1cae544;
 }
 .nav-links, .nav-menu > button, .nav-overview {
   display:flex;
@@ -40,7 +37,7 @@
 }
 .nav-links {
   gap: clamp(18px,2.35vw,40px);
-  color:#c1cbdf;
+  color:#c7cbd5;
   font-size: 15px;
   letter-spacing: -.02em;
   font-weight: 480;
@@ -50,7 +47,7 @@
 .nav-menu > button, .nav-links > a { min-height:44px; display:flex; align-items:center }
 .lab-nav button { cursor:pointer; }
 .lab-nav :is(a,button):hover { color:white }
-.lab-nav :is(.current,[aria-current="page"], [aria-expanded="true"]) { color:#90b6ff }
+.lab-nav :is(.current,[aria-current="page"], [aria-expanded="true"]) { color:#b9abff }
 .nav-dropdown {
   position: absolute;
   left: -130px;
@@ -67,7 +64,7 @@
   justify-content: space-between;
   align-items:center;
   gap:8px;
-  color:#93b5ff;
+  color:#bbadff;
 }
 .nav-dropdown > div:first-child {
   font-size:14px;
@@ -85,17 +82,17 @@
   gap: 6px;
   color: var(--text);
 }
-.nav-catalog a:hover, .nav-catalog a:focus-visible { background: #536eab2e }
+.nav-catalog a:hover, .nav-catalog a:focus-visible { background: #7359ab2e }
 .nav-catalog p {
   align-self:start;
   line-height:1.45;
   text-wrap:pretty;
   grid-column: 1/-1;
-  color:#aebfdf; font-size:13px;
+  color:#b7bfcf; font-size:13px;
 }
 .lab-nav small {
   font:12px var(--font-mono), monospace;
-  color:#90b6ff;
+  color:#b9abff;
 }
 .nav-toggle { display:none; }
 .lab-nav dialog {
@@ -128,7 +125,7 @@
 .nav-mobile > div > a:not(.btn-primary) { border-bottom:1px solid var(--line) }
 .nav-mobile > div:first-child > a:not(.btn-primary) { border:0 }
 .nav-mobile .btn-primary { margin-top:24px }
-.nav-mobile .nav-overview { font-size:20px; color:#90b6ff; font-weight:600 }
+.nav-mobile .nav-overview { font-size:20px; color:#b9abff; font-weight:600 }
 @media(max-width:959px) {
   .lab-nav { --bar:70px }
   .nav-links {display:none}
@@ -143,26 +140,20 @@
 }
 @media(max-width:600px) {
   .nav-row .nav-quote {display:none}
-  .nav-brand svg, .nav-mobile-top svg {width:31px}
+  .nav-mobile-top button svg {width:22px}
 }
 .nav-tools {display:flex; align-items:center; gap:16px}
 .nav-tools .nav-quote {min-height:44px}
 .nav-row {padding:0}
-.lab-nav {--bar:78px; padding-top:12px; pointer-events:none}
-.lab-nav > :is(.nav-bg,.nav-row,dialog) {pointer-events:auto}
+.lab-nav {--bar:84px; pointer-events:none}
+.lab-nav > :is(.nav-row,dialog) {pointer-events:auto}
 .lab-nav .nav-bg {
-  top:12px;
-  inset-inline:0;
-  width:min(calc(88% + 48px),1392px);
-  margin-inline:auto;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:color-mix(in srgb, var(--bg-navy) 78%, transparent);
-  box-shadow:inset 0 1px #ffffff0d,0 12px 30px #01040918;
+  background:color-mix(in srgb, var(--bg-void) 82%, transparent);
+  border-bottom:1px solid var(--line);
 }
 .nav-links > [aria-current=page],.nav-menu button.current {position:relative}
 .nav-links > [aria-current=page]::after,.nav-menu button.current::after {
-  position:absolute;content:'';bottom:0;left:15%;right:15%;height:2px;background:#719fff;
+  position:absolute;content:'';bottom:0;left:15%;right:15%;height:2px;background:var(--accent-glow);
 }
 .nav-quote.btn-primary:hover {color:white}
 .nav-toggle,.nav-brand {min-height:44px}
@@ -174,21 +165,19 @@
 @media(max-width:959px) {
   .lab-nav {--bar:68px}
   .nav-row .nav-quote {margin:0}
-  .lab-nav .nav-bg {width:95%}
 }
 @media(max-width:520px) {
-  .lab-nav {--bar:62px;padding-top:8px}
-  .lab-nav .nav-bg {top:8px;border-radius:14px}
+  .lab-nav {--bar:68px}
   .nav-tools {gap:2px}
 }
 .nav-mobile-top > .theme-toggle {margin-left:auto;margin-right:10px}
 .theme-toggle {min-height:44px; min-width:44px;display:grid;place-items:center}
-html[data-theme=light] .nav-links {color:#263956}
+html[data-theme=light] .nav-links {color:#2c354e}
 html[data-theme=light] .lab-nav .nav-bg {background:#ffffffd9}
 html[data-theme=light] .lab-nav :is(a:not(.btn-primary),button):hover,
 html[data-theme=light] .lab-nav :is(.current,[aria-current="page"], [aria-expanded="true"]),
 html[data-theme=light] .lab-nav small,html[data-theme=light] .nav-mobile .nav-overview,
-html[data-theme=light] .nav-dropdown > div:first-child > a {color:#1746b2}
-html[data-theme=light] .nav-catalog p {color:#475671}
+html[data-theme=light] .nav-dropdown > div:first-child > a {color:#4717b2}
+html[data-theme=light] .nav-catalog p {color:#4f5664}
 html[data-theme=light] .nav-brand > span > .font-display,
-html[data-theme=light] .nav-mobile-top > a > span > .font-display {color:#101f38}
+html[data-theme=light] .nav-mobile-top > a > span > .font-display {color:#151c33}

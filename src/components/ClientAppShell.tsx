@@ -24,7 +24,7 @@ function Curtain({ fromNavigation }: { fromNavigation: boolean }) {
   if (!fromNavigation) return null;
   return <motion.div aria-hidden className="fixed inset-0 z-[35] pointer-events-none"
     initial={false} exit={{ opacity: 0 }} transition={{ duration: M.duration.micro }}>
-    <div ref={wipe} className="absolute inset-0 origin-top bg-linear-to-b from-[#070D1F] via-[#0B1530] to-[#2F6BFF] opacity-80" />
+    <div ref={wipe} className="absolute inset-0 origin-top bg-linear-to-b from-[#080f26] via-[#101831] to-[#6536fc] opacity-80" />
   </motion.div>;
 }
 
@@ -40,7 +40,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   useScrollClock(scope);
   return (
     <div ref={scope} className="min-h-screen flex flex-col">
-      <a href="#main" className="fixed top-3 left-3 z-[100] bg-blue-800 text-white rounded-lg p-3 -translate-y-[200%] focus:translate-y-0">{ui.skip}</a>
+      <a href="#main" className="fixed top-3 left-3 z-[100] bg-violet-800 text-white rounded-lg p-3 -translate-y-[200%] focus:translate-y-0">{ui.skip}</a>
       <Preloader />
       <Navbar />
       <LayoutGroup id="studio">

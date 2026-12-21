@@ -20,7 +20,7 @@ export function InsightCopyButton() {
     <button
       type="button" aria-live="polite"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-xl border min-h-11 border-white/20 bg-transparent px-3.5 py-2 text-xs font-semibold hover:border-blue-400 transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-xl border min-h-11 border-white/20 bg-transparent px-3.5 py-2 text-xs font-semibold hover:border-violet-400 transition-colors cursor-pointer"
     >
       {copied ? (
         <>

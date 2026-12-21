@@ -40,11 +40,11 @@ export function Preloader() {
     return end;
   }, [paused]);
   if (progress === null) return null;
-  return <div className="pointer-events-none fixed z-[80] bottom-6 left-6 inline-flex items-center gap-2 bg-[#070d1fef] p-2 rounded-lg" aria-hidden>
+  return <div className="pointer-events-none fixed z-[80] bottom-6 left-6 inline-flex items-center gap-2 bg-[#080f26ef] p-2 rounded-lg" aria-hidden>
     <BrandMark compact />
-    <div className="w-16 bg-blue-950">
+    <div className="w-16 bg-violet-950">
       <motion.div initial={false} animate={{ scaleX: progress }} transition={{ duration: M.duration.micro }}
-        className="h-0.5 origin-left bg-blue-400"/>
+        className="h-0.5 origin-left bg-violet-400"/>
     </div>
   </div>;
 }

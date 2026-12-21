@@ -8,7 +8,7 @@
 .particle-stage {
   mix-blend-mode:screen;
   mask-image:radial-gradient(ellipse at center,black 53%,#000e 62%,transparent 74%);
-  background:radial-gradient(ellipse,#1735a577,#0b1f671a 69%,transparent 75%);
+  background:radial-gradient(ellipse,#4317a577,#280b671a 69%,transparent 75%);
 }
 .particle-stage.particle-accent {position:relative;aspect-ratio:1;}
 .particle-poster,.particle-live {mix-blend-mode:screen}

@@ -61,7 +61,9 @@ export function useScrollDeferred(ref: React.RefObject<Element | null>, selector
       if (!entry.isIntersecting && entry.boundingClientRect.bottom >= 0) return;
       observer.disconnect();
       setReady(true);
-    }, { rootMargin: MOTION_CONFIG.scroll.prepare });
+    // The client strip sits just below the hero on phones. Starting it early
+    // would measure the entire page while the first screen is still painting.
+    }, { rootMargin: selector ? '0px' : MOTION_CONFIG.scroll.prepare });
     observer.observe(element);
     return () => observer.disconnect();
   }, [ready, paused, ref, selector]);

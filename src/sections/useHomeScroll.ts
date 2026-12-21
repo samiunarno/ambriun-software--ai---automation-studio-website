@@ -86,11 +86,11 @@ export function useHomeScroll(scope: React.RefObject<HTMLDivElement | null>) {
       const desktop = context.conditions.desktop;
       const reveal = { duration: M.duration.reveal, ease: M.ease.gsap, clearProps: 'opacity,transform' };
       const cleanup = [...el.querySelectorAll<HTMLElement>('.trust-track, .tech-track')].map(belt);
-      const statement = SplitText.create('.service-intro h2', { type: 'words' });
-      gsap.from(statement.words, { opacity: H.step.fade, stagger: M.stagger.relaxed, duration: M.duration.micro,
-        scrollTrigger: { trigger: '.service-intro h2', start: 'top 85%', end: 'bottom 50%', scrub: H.channel.scrub },
-      });
       if (desktop) {
+        const statement = SplitText.create('.service-intro h2', { type: 'words' });
+        gsap.from(statement.words, { opacity: H.step.fade, stagger: M.stagger.relaxed, duration: M.duration.micro,
+          scrollTrigger: { trigger: '.service-intro h2', start: 'top 85%', end: 'bottom 50%', scrub: H.channel.scrub },
+        });
         const remove = processStory(el.querySelector<HTMLElement>('.process-frame')!);
         if (remove) cleanup.push(remove);
         gsap.to('.hero-orbit', {

@@ -63,7 +63,7 @@ export default function AboutPage() {
 
       <AboutStory>
       <section data-about-story className="band relative about-purpose">
-        <span aria-hidden data-story-progress className="absolute inset-x-0 top-0 h-px bg-blue-400" />
+        <span aria-hidden data-story-progress className="absolute inset-x-0 top-0 h-px bg-violet-400" />
         <div className="wrap grid gap-6 md:grid-cols-2">
           <div data-story-panel className="purpose-panel">
             <Compass aria-hidden/>
@@ -114,7 +114,7 @@ export default function AboutPage() {
                 className="milestone"
               >
                 <svg aria-hidden preserveAspectRatio="none" viewBox="0 0 2 100">
-                  <path data-track d="M1,0 V100" stroke="var(--blue-glow)" strokeWidth="1" />
+                  <path data-track d="M1,0 V100" stroke="var(--accent-glow)" strokeWidth="1" />
                 </svg>
                 <div>
                   <span className="font-mono text-xs font-semibold accent">{m.date}</span>

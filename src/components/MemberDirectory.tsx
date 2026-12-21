@@ -9,7 +9,7 @@ import { MOTION_CONFIG as M } from '@/motion/config';
 import { useMotionPaused } from '@/motion/preferences';
 
 const count = TEAM_MEMBERS.length;
-const colors = ['#2963ec','#5140bf','#07677d','#3046ad','#2155ae','#6532b0','#136678','#374baa'];
+const colors = ['#6236ed','#5140bf','#464286','#5730ad','#4d21ae','#6532b0','#49417c','#5b37aa'];
 const number = (n:number) => String(n+1).padStart(2,'0');
 
 // A distinct family of orbital drawings for the supplied initials.

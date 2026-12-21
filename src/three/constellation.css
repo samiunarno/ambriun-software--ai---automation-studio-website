@@ -1,5 +1,5 @@
 .orbital-map {
-  --trace:#68a2ff;
+  --trace:#a78cff;
   position:relative;
   width:100%;
   min-width:0;
@@ -7,7 +7,7 @@
   aspect-ratio:1.64;
   min-height:280px;
   margin:auto;
-  background:radial-gradient(ellipse,#236dff1c,transparent 70%);
+  background:radial-gradient(ellipse,#6723ff1c,transparent 70%);
 }
 @media(max-width:700px) {
   .orbital-map {aspect-ratio:auto;height:280px}
@@ -27,12 +27,12 @@
   position:relative;
   display:block;
   height:22px;width:22px;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#e7ffff,#86c3ff 18%,#2672ff 42%,#1532ab 72%,#78beff);
-  box-shadow:0 0 0 5px #397aff1c,0 0 18px #2761fc98;
+  background:radial-gradient(circle at 32% 28%,#f4ffff,#c794ff 18%,#6926ff 42%,#4415ab 72%,#c188ff);
+  box-shadow:0 0 0 5px #7639ff1c,0 0 18px #6927fc98;
 }
 .orbital-pulse {position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--trace)}
 .orbital-node[data-selected=true] {color:var(--accent)}
-.orbital-node[data-selected=true] .orbital-bead {box-shadow:0 0 0 3px #62bcff8c,0 0 20px #2174ff99}
-.offering[data-highlighted=true] {box-shadow:0 0 0 1px var(--blue-glow),0 0 36px #2f6bff36}
-html[data-theme=light] .orbital-map {--trace:#2356cf}
+.orbital-node[data-selected=true] .orbital-bead {box-shadow:0 0 0 3px #b877ff8c,0 0 20px #6621ff99}
+.offering[data-highlighted=true] {box-shadow:0 0 0 1px var(--accent-glow),0 0 36px #6536fc36}
+html[data-theme=light] .orbital-map {--trace:#5823cf}
 html[data-theme=light] .orbital-node {text-shadow:0 0 4px white}

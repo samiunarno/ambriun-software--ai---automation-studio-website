@@ -166,7 +166,7 @@ export function InsightsClient() {
                 <Link
                   key={article.slug}
                   href={`/insights/${article.slug}`}
-                  className="group flex flex-col overflow-hidden panel hover:border-blue-400/50 press-card"
+                  className="group flex flex-col overflow-hidden panel hover:border-violet-400/50 press-card"
                 >
                   <div className="relative aspect-[16/10] page-surface overflow-hidden">
                     {article.image ? (

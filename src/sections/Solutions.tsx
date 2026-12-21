@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, Bot, Check, CheckCircle2, MessageSquareText, Zap,
   Database, Globe, AppWindow, Smartphone, Workflow, Users, MessagesSquare,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { HOME, NAV } from '@/content/home';
 import { SERVICES, type ServiceOffering } from '@/content/services';
 import { INDUSTRY_SOLUTIONS } from '@/content/site';
@@ -146,28 +146,30 @@ export function Solutions() {
           ))}
         </div>
         <div className="panel industry-panel" id="industry" role="tabpanel" aria-labelledby={item.id}>
-          <motion.div layout={paused ? false : "position"} key={item.id} className="home-split" initial={paused ? false : { opacity: 0, y: M.distance.magneticPx }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: M.duration.micro, ease: M.ease.framer }}>
-            <div>
-              <p className="font-mono">{item.name}</p>
-              <h3 className="home-subtitle">{item.headline}</h3>
-              <p className="home-description">{item.description}</p>
-              <Checks items={item.bullets}/>
-              <Link href={`/contact?need=${encodeURIComponent(item.name)}`} className="btn-primary">
-                {item.ctaLabel}<ArrowRight/>
-              </Link>
-            </div>
-            <div className="industry-stack">
-              <div className="industry-map"><Constellation selected={item.stackItems.map(card => card.slug)}/></div>
-              <h4>{industries.stack}</h4>
-              {item.stackItems.map(card => (
-                <Link key={card.slug} href={`/services/${card.slug}`}>
-                  <div><strong>{card.title}</strong><p>{card.subtitle}</p></div>
-                  <ArrowUpRight size={20}/>
+          <AnimatePresence initial={false}>
+            <motion.div layout={paused ? false : "position"} key={item.id} className="home-split" initial={paused ? false : { opacity: 0, y: M.distance.magneticPx }}
+              animate={{ opacity: 1, y: 0 }} transition={{ duration: M.duration.micro, ease: M.ease.framer }}>
+              <div>
+                <p className="font-mono">{item.name}</p>
+                <h3 className="home-subtitle">{item.headline}</h3>
+                <p className="home-description">{item.description}</p>
+                <Checks items={item.bullets}/>
+                <Link href={`/contact?need=${encodeURIComponent(item.name)}`} className="btn-primary">
+                  {item.ctaLabel}<ArrowRight/>
                 </Link>
-              ))}
-            </div>
-          </motion.div>
+              </div>
+              <div className="industry-stack">
+                <div className="industry-map"><Constellation selected={item.stackItems.map(card => card.slug)}/></div>
+                <h4>{industries.stack}</h4>
+                {item.stackItems.map(card => (
+                  <Link key={card.slug} href={`/services/${card.slug}`}>
+                    <div><strong>{card.title}</strong><p>{card.subtitle}</p></div>
+                    <ArrowUpRight size={20}/>
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
     </>

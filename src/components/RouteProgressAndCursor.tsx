@@ -56,7 +56,7 @@ function Cursor() {
     <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-[90] hidden [@media(hover:hover)_and_(pointer:fine)]:grid place-items-center"
       style={{ x, y }} initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: M.duration.micro }}>
       <motion.div
-        className={`absolute rounded-full border border-[#86b1ff9c] ${label ? 'bg-[#194ecc]' : ''}`}
+        className={`absolute rounded-full border border-[#c590ff9c] ${label ? 'bg-[#502dd2]' : ''}`}
         style={{ width: I.pointer.size, height: I.pointer.size }}
         animate={{ scale: label ? I.pointer.label : over ? I.pointer.expand : 1 }} transition={M.spring.snappy}
       />
@@ -119,9 +119,9 @@ export function RouteProgressAndCursor() {
   return <>
     <motion.div ref={bar} role="progressbar" aria-label={ui.progress} aria-valuemin={0} aria-valuemax={100}
       aria-valuetext={current || undefined}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[75] h-[2px] origin-left bg-linear-to-r from-blue-600 to-blue-300"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[75] h-[2px] origin-left bg-linear-to-r from-violet-600 to-violet-300"
       style={{ scaleX: progress }} />
-    {current && <span aria-hidden className="fixed pointer-events-none z-20 left-5 top-1/2 -translate-y-1/2 rotate-180 font-mono uppercase tracking-widest text-[10px] text-[#99accc] [writing-mode:vertical-rl] hidden xl:block">{current}</span>}
+    {current && <span aria-hidden className="fixed pointer-events-none z-20 left-5 top-1/2 -translate-y-1/2 rotate-180 font-mono uppercase tracking-widest text-[10px] text-[#a3acbc] [writing-mode:vertical-rl] hidden xl:block">{current}</span>}
     <Cursor />
   </>;
 }

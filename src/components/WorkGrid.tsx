@@ -12,7 +12,7 @@ import { work } from '@/content/pages';
 import { filterCaseStudies } from '@/lib/validation';
 import { gsap, ScrollTrigger, Draggable, InertiaPlugin, Flip } from '@/motion/gsapSetup';
 import { MOTION_CONFIG as M, interfaceMotion as I, media as mq } from '@/motion/config';
-import { useMotionPaused } from '@/motion/preferences';
+import { useMotionPaused, useScrollDeferred } from '@/motion/preferences';
 import { PortfolioEffect } from '@/three/PortfolioEffect';
 import styles from '@/layouts/work.module.css';
 
@@ -53,6 +53,7 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
   const cases = filterCaseStudies(category, CASE_STUDIES);
   const scope = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const waiting = useScrollDeferred(scope);
   const navigate = useRef<(position: number) => void>(() => {});
   const paused = useMotionPaused();
 
@@ -83,7 +84,7 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
 
   useGSAP(() => {
     const grid = track.current;
-    if (!grid || paused || cases.length < 2) return;
+    if (!grid || waiting || cases.length < 2) return;
     const media = gsap.matchMedia();
     media.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', context => {
       let active = 0;
@@ -129,7 +130,7 @@ export function WorkGrid({ home = false }: { home?: boolean }) {
       };
     });
     return () => media.revert();
-  }, { scope, dependencies: [paused, cases.length], revertOnUpdate: true });
+  }, { scope, dependencies: [waiting, cases.length], revertOnUpdate: true });
 
   return (
     <div ref={scope} className={styles.projects} data-paused={paused}

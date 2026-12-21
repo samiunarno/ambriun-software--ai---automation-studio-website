@@ -98,7 +98,7 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
               href={SITE_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group panel p-5 hover:border-blue-400/60"
+              className="group panel p-5 hover:border-violet-400/60"
             >
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366]/15 page-good">
@@ -116,10 +116,10 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
 
             <a
               href={SITE_INFO.emailHref}
-              className="group panel p-5 hover:border-blue-400/60"
+              className="group panel p-5 hover:border-violet-400/60"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/15 accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-400/15 accent">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div>
@@ -134,10 +134,10 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
 
             <a
               href={SITE_INFO.phoneHref}
-              className="group panel p-5 hover:border-blue-400/60"
+              className="group panel p-5 hover:border-violet-400/60"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/15 accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-400/15 accent">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div>
@@ -187,7 +187,7 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
                         projectDetails: '',
                       }));
                     }}
-                    className="rounded-xl border border-[var(--line)] px-5 py-2.5 text-sm font-semibold page-ink hover:border-[#0F172A] cursor-pointer"
+                    className="rounded-xl border border-[var(--line)] px-5 py-2.5 text-sm font-semibold page-ink hover:border-[#121526] cursor-pointer"
                   >
                     Submit another inquiry
                   </button>
@@ -195,7 +195,7 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
                     href={SITE_INFO.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl page-surface px-5 py-2.5 text-sm font-semibold page-ink hover:bg-[#2055cc]"
+                    className="inline-flex items-center gap-2 rounded-xl page-surface px-5 py-2.5 text-sm font-semibold page-ink hover:bg-[#5520cc]"
                   >
                     <MessageCircle className="h-4 w-4 text-[#25D366]" />
                     Chat on WhatsApp now
@@ -420,7 +420,7 @@ export function ContactClient({ initialNeed = 'Website' }: ContactClientProps) {
                     type="checkbox"
                     checked={formState.requestNda}
                     onChange={(e) => setFormState((p) => ({ ...p, requestNda: e.target.checked }))}
-                    className="h-4 w-4 rounded border-white/25 accent-[#2861e5]"
+                    className="h-4 w-4 rounded border-white/25 accent-[#5931df]"
                   />
                   <span>Send me a mutual NDA before we talk</span>
                 </label>

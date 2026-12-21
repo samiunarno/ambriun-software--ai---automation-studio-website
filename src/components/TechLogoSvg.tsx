@@ -63,11 +63,11 @@ export function InsightCoverArt({
   if (theme === 'growth-web') {
     return (
       <div
-        className={`relative w-full h-full overflow-hidden bg-gradient-to-br from-[#071127] via-[#0A1730] to-[#153574] p-6 flex flex-col justify-between ${className}`}
+        className={`relative w-full h-full overflow-hidden bg-gradient-to-br from-[#080f26] via-[#111731] to-[#2c1d5b] p-6 flex flex-col justify-between ${className}`}
       >
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#a7c5ff]">
-            <Globe className="h-3.5 w-3.5 text-[#90b1ff]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#c9bcff]">
+            <Globe className="h-3.5 w-3.5 text-[#ac97ff]" />
             CONVERSION ENGINE
           </span>
           <span className="font-mono text-xs font-semibold text-[#6adfaf]">+42% LEADS</span>
@@ -78,7 +78,7 @@ export function InsightCoverArt({
             <span className="font-mono font-semibold text-[#edf5ff]">0.9s</span>
           </div>
           <div className="h-2 w-full rounded-full bg-[#192950] overflow-hidden mb-3">
-            <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-[#628dff] to-[#90b1ff]" />
+            <div className="h-full w-[94%] rounded-full bg-gradient-to-r from-[#628dff] to-[#ac97ff]" />
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="rounded-lg bg-[#102046] p-2">
@@ -90,7 +90,7 @@ export function InsightCoverArt({
               <p className="text-[10px] text-[#aec3e5]">WhatsApp</p>
             </div>
             <div className="rounded-lg bg-[#102046] p-2">
-              <p className="font-mono text-xs font-bold text-[#90b1ff]">4.8%</p>
+              <p className="font-mono text-xs font-bold text-[#ac97ff]">4.8%</p>
               <p className="text-[10px] text-[#aec3e5]">CVR</p>
             </div>
           </div>
@@ -132,8 +132,8 @@ export function InsightCoverArt({
       className={`relative w-full h-full overflow-hidden bg-gradient-to-br from-[#102046] via-[#081126] to-[#13346C] p-6 flex flex-col justify-between ${className}`}
     >
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#a7c5ff]">
-          <Workflow className="h-3.5 w-3.5 text-[#90b1ff]" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#c9bcff]">
+          <Workflow className="h-3.5 w-3.5 text-[#ac97ff]" />
           OPERATIONS SCALE
         </span>
         <span className="font-mono text-xs font-semibold text-[#edf5ff]">ZERO MANUAL COPY</span>
@@ -148,7 +148,7 @@ export function InsightCoverArt({
           const Icon = item.icon;
           return (
             <div key={item.label} className="rounded-xl border border-white/10 bg-white/5 p-3 flex items-center gap-2 shadow-sm">
-              <Icon className="h-4 w-4 text-[#90b1ff] shrink-0" />
+              <Icon className="h-4 w-4 text-[#ac97ff] shrink-0" />
               <span className="text-xs font-medium text-[#edf5ff]">{item.label}</span>
             </div>
           );

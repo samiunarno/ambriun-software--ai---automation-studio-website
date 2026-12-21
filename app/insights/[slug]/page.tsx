@@ -133,7 +133,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
               </section>
             ))}
 
-            <div className="rounded-2xl border border-blue-400/30 page-surface p-6 sm:p-7">
+            <div className="rounded-2xl border border-violet-400/30 page-surface p-6 sm:p-7">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest accent">
                 Key Takeaway
               </p>
@@ -173,7 +173,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
               <Link
                 key={item.slug}
                 href={`/insights/${item.slug}`}
-                className="group flex flex-col overflow-hidden panel hover:border-blue-400/50"
+                className="group flex flex-col overflow-hidden panel hover:border-violet-400/50"
               >
                 <div data-image-reveal className="aspect-[16/10] page-surface overflow-hidden">
                   {item.image ? (

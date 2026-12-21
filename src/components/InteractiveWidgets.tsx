@@ -100,9 +100,9 @@ function SalesCurve() {
   }, {scope:group, dependencies:[paused], revertOnUpdate:true});
   return (
     <svg ref={group} viewBox="0 0 504 74" className="mt-4 w-full" fill="none" aria-hidden>
-      {[14,37,60].map(y => <path key={y} d={'M0 ' + y + 'H504'} stroke="#99baff" strokeOpacity=".17" strokeDasharray="2 4" />)}
-      <path data-series d={demo.salesCurve} stroke="#6c9bff" strokeWidth="2" />
-      <circle cx="498" cy="10" r="4" fill="#a5e8ff" stroke="#2153c9" />
+      {[14,37,60].map(y => <path key={y} d={'M0 ' + y + 'H504'} stroke="#bea1ff" strokeOpacity=".17" strokeDasharray="2 4" />)}
+      <path data-series d={demo.salesCurve} stroke="#a18bff" strokeWidth="2" />
+      <circle cx="498" cy="10" r="4" fill="#ccb4ff" stroke="#5521c9" />
     </svg>
   );
 }
@@ -117,52 +117,52 @@ export function HeroProductCollage() {
     <div className="demo-widget relative mx-auto w-full max-w-[560px] select-none">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-2 sm:-inset-6 rounded-[36px] bg-gradient-to-tr from-[#215cf0]/15 via-[#62adff]/10 to-transparent blur-2xl"
+        className="pointer-events-none absolute -inset-2 sm:-inset-6 rounded-[36px] bg-gradient-to-tr from-[#6121f0]/15 via-[#9f73ff]/10 to-transparent blur-2xl"
       />
 
-      <div className="relative rounded-2xl border border-white/10 bg-[#0a142c] p-5 sm:p-6 shadow-2xl">
+      <div className="relative rounded-2xl border border-white/10 bg-[#0d1228] p-5 sm:p-6 shadow-2xl">
         <Sample />
         <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]/80" />
-            <span className="ml-2 text-xs font-medium text-[#f0f5ff]">Sales overview</span>
+            <span className="ml-2 text-xs font-medium text-[#f3f5fa]">Sales overview</span>
           </div>
-          <span className="text-[11px] font-mono text-[#a4b6d9]">This month</span>
+          <span className="text-[11px] font-mono text-[#aeb6c8]">This month</span>
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-white/10 bg-[#142856] p-3">
-            <p className="text-[11px] font-medium text-[#a4b6d9]">Revenue</p>
-            <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-[#f0f5ff] tabular-nums">
+          <div className="rounded-xl border border-white/10 bg-[#1b244e] p-3">
+            <p className="text-[11px] font-medium text-[#aeb6c8]">Revenue</p>
+            <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-[#f3f5fa] tabular-nums">
               ৳12.4L
             </p>
             <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#69efbe]">+18.2%</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#101d39] p-3">
-            <p className="text-[11px] font-medium text-[#a4b6d9]">Orders</p>
-            <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-[#f0f5ff] tabular-nums">
+          <div className="rounded-xl border border-white/10 bg-[#141b34] p-3">
+            <p className="text-[11px] font-medium text-[#aeb6c8]">Orders</p>
+            <p className="mt-1 font-display text-lg sm:text-xl font-semibold text-[#f3f5fa] tabular-nums">
               1,284
             </p>
             <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#69efbe]">+9.4%</p>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#142b57] p-3 text-white">
+          <div className="rounded-xl border border-white/10 bg-[#1c274f] p-3 text-white">
             <p className="text-[11px] font-medium text-white/70">AI replies</p>
             <p className="mt-1 font-display text-lg sm:text-xl font-semibold tabular-nums">3,912</p>
-            <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#96baff]">24/7</p>
+            <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#bc9eff]">24/7</p>
           </div>
         </div>
 
         <SalesCurve />
 
         <div className="mt-4 grid gap-3 demo-pair">
-          <div className="rounded-xl border border-white/10 bg-[#0a142c] p-3.5">
+          <div className="rounded-xl border border-white/10 bg-[#0d1228] p-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#f0f5ff]">ERP · Stock</span>
+              <span className="text-xs font-semibold text-[#f3f5fa]">ERP · Stock</span>
               <span className="font-mono text-[11px] text-[#69efbe]">{activeBranch.status}</span>
             </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-1 rounded-lg bg-[#17274a] p-1">
+            <div className="mt-2.5 flex flex-wrap items-center gap-1 rounded-lg bg-[#1c2443] p-1">
               {(Object.keys(BRANCH_STOCK_DATA) as Array<keyof typeof BRANCH_STOCK_DATA>).map((b) => (
                 <button
                   key={b} aria-pressed={branch === b}
@@ -170,8 +170,8 @@ export function HeroProductCollage() {
                   onClick={() => setBranch(b)}
                   className={`flex-auto whitespace-nowrap rounded-md px-1 py-1 text-[11px] font-medium cursor-pointer ${
                     branch === b
-                      ? 'bg-[#0a142c] text-[#f0f5ff]'
-                      : 'text-[#a4b6d9] hover:text-[#f0f5ff]'
+                      ? 'bg-[#0d1228] text-[#f3f5fa]'
+                      : 'text-[#aeb6c8] hover:text-[#f3f5fa]'
                   }`}
                 >
                   {b}
@@ -179,17 +179,17 @@ export function HeroProductCollage() {
               ))}
             </div>
             <div className="mt-3 flex items-baseline justify-between">
-              <span className="font-mono text-xs text-[#bbcaeb]">{activeBranch.skus}</span>
-              <span className="font-display text-sm font-semibold text-[#f0f5ff] tabular-nums">
+              <span className="font-mono text-xs text-[#c3cadb]">{activeBranch.skus}</span>
+              <span className="font-display text-sm font-semibold text-[#f3f5fa] tabular-nums">
                 {activeBranch.value}
               </span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#0c1730] p-3.5  flex flex-col justify-between">
+          <div className="rounded-xl border border-white/10 bg-[#10152c] p-3.5  flex flex-col justify-between">
             <div>
-              <p className="text-[11px] font-medium text-[#a4b6d9]">Good morning, Attendance</p>
-              <div className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#f0f5ff]">
+              <p className="text-[11px] font-medium text-[#aeb6c8]">Good morning, Attendance</p>
+              <div className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-[#f3f5fa]">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#69efbe] shrink-0" />
                 <span>Checked in 09:02</span>
               </div>
@@ -199,8 +199,8 @@ export function HeroProductCollage() {
               onClick={() => setLeaveRequested((prev) => !prev)}
               className={`mt-3 w-full rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 leaveRequested
-                  ? 'border-[#059669]/30 bg-[#093139] text-[#81f8d2]'
-                  : 'border-white/10 bg-[#0a142c] text-[#f0f5ff] hover:border-[#5f8fff]'
+                  ? 'border-[#059669]/30 bg-[#172934] text-[#81f8d2]'
+                  : 'border-white/10 bg-[#0d1228] text-[#f3f5fa] hover:border-[#986aff]'
               }`}
             >
               {leaveRequested ? 'Leave request queued' : 'Apply leave'}
@@ -208,12 +208,12 @@ export function HeroProductCollage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl bg-[#07122c] p-3.5 text-white flex items-start gap-3">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2153c9] text-white">
+        <div className="mt-4 rounded-xl bg-[#0b1028] p-3.5 text-white flex items-start gap-3">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5521c9] text-white">
             <Sparkles className="h-3.5 w-3.5" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-mono font-semibold text-[#96baff]">Ambriun AI</p>
+            <p className="text-[11px] font-mono font-semibold text-[#bc9eff]">Ambriun AI</p>
             <p className="mt-0.5 text-xs text-white/90 leading-snug">
               New lead from WhatsApp, 3 laptops, Dhaka delivery. Added to CRM.
             </p>
@@ -227,15 +227,15 @@ export function HeroProductCollage() {
 export function BentoErpFlow() {
   const scope = useDemoMotion();
   return (
-    <div ref={scope} className="demo-widget mt-5 rounded-xl border border-white/10 bg-[#0c1730] p-4 space-y-2.5">
+    <div ref={scope} className="demo-widget mt-5 rounded-xl border border-white/10 bg-[#10152c] p-4 space-y-2.5">
       <Sample />
       {ERP_FLOW.map((s, idx) => (
         <div
           key={s.title} data-demo-row
-          className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#0a142c] px-3 py-2 text-xs shadow-2xs"
+          className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#0d1228] px-3 py-2 text-xs shadow-2xs"
         >
-          <span className="flex items-center gap-2 font-medium text-[#f0f5ff]">
-            <span className="font-mono text-[11px] font-semibold text-[#93baff]">0{idx + 1}</span>
+          <span className="flex items-center gap-2 font-medium text-[#f3f5fa]">
+            <span className="font-mono text-[11px] font-semibold text-[#bb9cff]">0{idx + 1}</span>
             {s.title}
           </span>
           <span className="font-mono text-[11px] font-semibold text-[#69efbe]">{s.tag}</span>
@@ -248,7 +248,7 @@ export function BentoErpFlow() {
 export function BentoChatbotPreview() {
   const scope = useDemoMotion();
   return (
-    <div ref={scope} className="demo-widget mt-5 rounded-xl border border-white/10 bg-[#142b57] p-4 text-xs space-y-2.5 text-white">
+    <div ref={scope} className="demo-widget mt-5 rounded-xl border border-white/10 bg-[#1c274f] p-4 text-xs space-y-2.5 text-white">
       <Sample />
       <div data-demo-row className="flex justify-end">
         <div className="rounded-xl rounded-tr-xs bg-white/10 px-3 py-2 text-white/90 max-w-[85%]">
@@ -256,7 +256,7 @@ export function BentoChatbotPreview() {
         </div>
       </div>
       <div data-demo-row className="flex justify-start">
-        <div className="rounded-xl rounded-tl-xs bg-[#2153c9] px-3 py-2 text-white max-w-[90%]">
+        <div className="rounded-xl rounded-tl-xs bg-[#5521c9] px-3 py-2 text-white max-w-[90%]">
           ৳1,250, sizes M, L, XL in stock. Should I reserve one for you?
         </div>
       </div>
@@ -309,11 +309,11 @@ export function AiShopBotWidget({
   };
 
   return (
-    <div className="demo-widget rounded-2xl border border-white/15 bg-[#0b1731] p-4 sm:p-5 text-white shadow-2xl">
+    <div className="demo-widget rounded-2xl border border-white/15 bg-[#0f152d] p-4 sm:p-5 text-white shadow-2xl">
       <Sample />
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2153c9] text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5521c9] text-white">
             <Bot className="h-4 w-4" />
           </span>
           <div>
@@ -334,7 +334,7 @@ export function AiShopBotWidget({
               className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
                 msg.from === 'user'
                   ? 'bg-white/10 text-white rounded-tr-xs'
-                  : 'bg-[#112349] border border-white/10 text-white/95 rounded-tl-xs'
+                  : 'bg-[#172042] border border-white/10 text-white/95 rounded-tl-xs'
               }`}
             >
               <Message text={msg.text} incoming={msg.from === 'bot'} />
@@ -349,7 +349,7 @@ export function AiShopBotWidget({
             key={preset}
             type="button"
             onClick={() => sendMessage(preset)}
-            className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/80 hover:border-[#94bfff]/60 hover:text-white cursor-pointer text-left"
+            className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/80 hover:border-[#bc9eff]/60 hover:text-white cursor-pointer text-left"
           >
             {preset}
           </button>
@@ -361,7 +361,7 @@ export function AiShopBotWidget({
           e.preventDefault();
           sendMessage(input);
         }}
-        className="mt-3 flex items-center gap-2 rounded-xl border border-white/15 bg-[#07122c] px-3 py-2"
+        className="mt-3 flex items-center gap-2 rounded-xl border border-white/15 bg-[#0b1028] px-3 py-2"
       >
         <input
           type="text"
@@ -374,15 +374,15 @@ export function AiShopBotWidget({
         <button
           type="submit"
           aria-label={demo.send}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2153c9] text-white hover:brightness-110 cursor-pointer"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#5521c9] text-white hover:brightness-110 cursor-pointer"
         >
           <Send className="h-3.5 w-3.5" />
         </button>
       </form>
 
-      <div className="mt-3 flex items-center justify-between text-[11px] text-[#abbcde]">
+      <div className="mt-3 flex items-center justify-between text-[11px] text-[#b4bccd]">
         <span>3 sec average reply time</span>
-        <span className="font-mono font-semibold text-[#96baff]">+142 leads this week</span>
+        <span className="font-mono font-semibold text-[#bc9eff]">+142 leads this week</span>
       </div>
     </div>
   );
@@ -410,10 +410,10 @@ export function ErpInventoryMockup() {
       : INVENTORY_ROWS.filter((r) => r.branch === selectedBranch);
 
   return (
-    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0a142c] shadow-2xl overflow-hidden min-w-0">
+    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0d1228] shadow-2xl overflow-hidden min-w-0">
       <Sample />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#101d3a] px-4 py-3">
-        <span className="font-mono text-[11px] text-[#bbcaeb]">erp.yourcompany.com / inventory</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#141b35] px-4 py-3">
+        <span className="font-mono text-[11px] text-[#c3cadb]">erp.yourcompany.com / inventory</span>
         <span className="font-mono text-[11px] text-[#69efbe]">Synced across 12 branches</span>
       </div>
 
@@ -427,8 +427,8 @@ export function ErpInventoryMockup() {
                 onClick={() => setSelectedBranch(b)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer ${
                   selectedBranch === b
-                    ? 'bg-[#142b57] text-white'
-                    : 'bg-[#17274a] text-[#bbcaeb] hover:text-[#f0f5ff]'
+                    ? 'bg-[#1c274f] text-white'
+                    : 'bg-[#1c2443] text-[#c3cadb] hover:text-[#f3f5fa]'
                 }`}
               >
                 {b === 'All' ? 'All branches' : b}
@@ -438,7 +438,7 @@ export function ErpInventoryMockup() {
           <button
             type="button"
             onClick={() => setPoCreated((p) => !p)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#2153c9] px-2.5 py-1 text-xs font-semibold text-white cursor-pointer hover:brightness-105"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#5521c9] px-2.5 py-1 text-xs font-semibold text-white cursor-pointer hover:brightness-105"
           >
             <Plus className="h-3.5 w-3.5" />
             {poCreated ? 'PO Drafted' : 'New PO'}
@@ -446,9 +446,9 @@ export function ErpInventoryMockup() {
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2.5">
-          <div className="rounded-xl bg-[#142856] border border-white/10 p-3">
-            <p className="text-[11px] text-[#a4b6d9]">Stock value</p>
-            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f0f5ff] tabular-nums">
+          <div className="rounded-xl bg-[#1b244e] border border-white/10 p-3">
+            <p className="text-[11px] text-[#aeb6c8]">Stock value</p>
+            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f3f5fa] tabular-nums">
               ৳84.2L
             </p>
           </div>
@@ -458,9 +458,9 @@ export function ErpInventoryMockup() {
               23 SKUs
             </p>
           </div>
-          <div className="rounded-xl bg-[#101d39] border border-white/10 p-3">
-            <p className="text-[11px] text-[#a4b6d9]">Branches</p>
-            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f0f5ff] tabular-nums">
+          <div className="rounded-xl bg-[#141b34] border border-white/10 p-3">
+            <p className="text-[11px] text-[#aeb6c8]">Branches</p>
+            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f3f5fa] tabular-nums">
               12
             </p>
           </div>
@@ -468,7 +468,7 @@ export function ErpInventoryMockup() {
 
         <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
           <table ref={table} className="w-full text-left text-xs">
-            <thead className="bg-[#101d39] text-[#a4b6d9]">
+            <thead className="bg-[#141b34] text-[#aeb6c8]">
               <tr>
                 <th className="px-3 py-2 font-medium">Product</th>
                 <th className="px-3 py-2 font-medium">Branch</th>
@@ -476,11 +476,11 @@ export function ErpInventoryMockup() {
                 <th className="px-3 py-2 font-medium text-right">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10 text-[#f0f5ff]">
+            <tbody className="divide-y divide-white/10 text-[#f3f5fa]">
               {visibleRows.map((row) => (
-                <tr key={row.product} className="hover:bg-[#0c1730]">
+                <tr key={row.product} className="hover:bg-[#10152c]">
                   <td className="px-3 py-2.5 font-medium">{row.product}</td>
-                  <td className="px-3 py-2.5 text-[#bbcaeb]">{row.branch}</td>
+                  <td className="px-3 py-2.5 text-[#c3cadb]">{row.branch}</td>
                   <td className="px-3 py-2.5 text-right font-mono tabular-nums">{row.qty}</td>
                   <td className="px-3 py-2.5 text-right">
                     <span
@@ -508,18 +508,18 @@ export function HrmPayrollMockup() {
   const [reviewedOt, setReviewedOt] = useState(false);
 
   return (
-    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0a142c] shadow-2xl overflow-hidden min-w-0">
+    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0d1228] shadow-2xl overflow-hidden min-w-0">
       <Sample />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#101d3a] px-4 py-3">
-        <span className="font-mono text-[11px] text-[#bbcaeb]">hrm.yourcompany.com / payroll</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#141b35] px-4 py-3">
+        <span className="font-mono text-[11px] text-[#c3cadb]">hrm.yourcompany.com / payroll</span>
         <span className="font-mono text-[11px] text-[#69efbe]">Checked in 09:02 · GPS verified</span>
       </div>
 
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs text-[#a4b6d9]">Good morning, HR team</p>
-            <p className="font-display text-sm font-semibold text-[#f0f5ff]">October payroll</p>
+            <p className="text-xs text-[#aeb6c8]">Good morning, HR team</p>
+            <p className="font-display text-sm font-semibold text-[#f3f5fa]">October payroll</p>
           </div>
           <button
             type="button"
@@ -527,7 +527,7 @@ export function HrmPayrollMockup() {
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer ${
               payrollRan
                 ? 'bg-[#066254] text-white'
-                : 'bg-[#142b57] text-white hover:bg-[#2153c9]'
+                : 'bg-[#1c274f] text-white hover:bg-[#5521c9]'
             }`}
           >
             {payrollRan ? 'Payroll Processed' : 'Run payroll'}
@@ -535,19 +535,19 @@ export function HrmPayrollMockup() {
         </div>
 
         <div className="mt-4 grid grid-cols-3 gap-2.5">
-          <div className="rounded-xl bg-[#101d39] border border-white/10 p-3">
-            <p className="text-[11px] text-[#a4b6d9]">Present today</p>
-            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f0f5ff] tabular-nums">
-              482 <span className="text-xs font-normal text-[#a4b6d9]">/510</span>
+          <div className="rounded-xl bg-[#141b34] border border-white/10 p-3">
+            <p className="text-[11px] text-[#aeb6c8]">Present today</p>
+            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#f3f5fa] tabular-nums">
+              482 <span className="text-xs font-normal text-[#aeb6c8]">/510</span>
             </p>
           </div>
-          <div className="rounded-xl bg-[#142856] border border-white/10 p-3">
-            <p className="text-[11px] text-[#a4b6d9]">On leave</p>
-            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#93baff] tabular-nums">
+          <div className="rounded-xl bg-[#1b244e] border border-white/10 p-3">
+            <p className="text-[11px] text-[#aeb6c8]">On leave</p>
+            <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#bb9cff] tabular-nums">
               17
             </p>
           </div>
-          <div className="rounded-xl bg-[#093139] border border-[#A7F3D0]/60 p-3">
+          <div className="rounded-xl bg-[#172934] border border-[#A7F3D0]/60 p-3">
             <p className="text-[11px] text-[#8cecd6]">Net payable</p>
             <p className="mt-0.5 font-display text-base sm:text-lg font-semibold text-[#81f8d2] tabular-nums">
               ৳96.8L
@@ -555,21 +555,21 @@ export function HrmPayrollMockup() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-white/10 bg-[#101d3a] px-3.5 py-2.5 flex items-center justify-between text-xs">
-          <span className="text-[#bbcaeb]">Attendance · last 14 days</span>
-          <span className="font-mono font-semibold text-[#f0f5ff]">94.6%</span>
+        <div className="mt-4 rounded-xl border border-white/10 bg-[#141b35] px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <span className="text-[#c3cadb]">Attendance · last 14 days</span>
+          <span className="font-mono font-semibold text-[#f3f5fa]">94.6%</span>
         </div>
         <div aria-hidden className="h-1 bg-white/10 rounded-full overflow-hidden">
-          <div data-draw className="h-full w-[94.6%] rounded-full bg-blue-400"/>
+          <div data-draw className="h-full w-[94.6%] rounded-full bg-violet-400"/>
         </div>
 
         <div className="mt-3 space-y-2">
-          <div data-demo-row className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0a142c] px-3.5 py-2.5 text-xs">
+          <div data-demo-row className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0d1228] px-3.5 py-2.5 text-xs">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#152d62] font-mono text-[11px] font-semibold text-[#93baff]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2d1562] font-mono text-[11px] font-semibold text-[#bb9cff]">
                 FR
               </span>
-              <span className="font-medium text-[#f0f5ff]">
+              <span className="font-medium text-[#f3f5fa]">
                 Farhana R. · Leave request · 2 days
               </span>
             </div>
@@ -578,20 +578,20 @@ export function HrmPayrollMockup() {
               onClick={() => setApprovedLeave((p) => !p)}
               className={`shrink-0 rounded-md px-2.5 py-1 font-semibold cursor-pointer ${
                 approvedLeave
-                  ? 'bg-[#093139] text-[#81f8d2]'
-                  : 'bg-[#142b57] text-white hover:bg-[#2153c9]'
+                  ? 'bg-[#172934] text-[#81f8d2]'
+                  : 'bg-[#1c274f] text-white hover:bg-[#5521c9]'
               }`}
             >
               {approvedLeave ? 'Approved' : 'Approve'}
             </button>
           </div>
 
-          <div data-demo-row className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0a142c] px-3.5 py-2.5 text-xs">
+          <div data-demo-row className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0d1228] px-3.5 py-2.5 text-xs">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#17274a] font-mono text-[11px] font-semibold text-[#bbcaeb]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1c2443] font-mono text-[11px] font-semibold text-[#c3cadb]">
                 MK
               </span>
-              <span className="font-medium text-[#f0f5ff]">
+              <span className="font-medium text-[#f3f5fa]">
                 Mahmud K. · Overtime · 6h
               </span>
             </div>
@@ -600,8 +600,8 @@ export function HrmPayrollMockup() {
               onClick={() => setReviewedOt((p) => !p)}
               className={`shrink-0 rounded-md border px-2.5 py-1 font-semibold cursor-pointer ${
                 reviewedOt
-                  ? 'border-[#059669]/30 bg-[#093139] text-[#81f8d2]'
-                  : 'border-white/20 bg-[#0a142c] text-[#f0f5ff] hover:border-[#5f8fff]'
+                  ? 'border-[#059669]/30 bg-[#172934] text-[#81f8d2]'
+                  : 'border-white/20 bg-[#0d1228] text-[#f3f5fa] hover:border-[#986aff]'
               }`}
             >
               {reviewedOt ? 'Verified' : 'Review'}
@@ -624,38 +624,38 @@ export function WebAppMockup() {
     });
   }, { scope:chart, dependencies:[paused], revertOnUpdate:true });
   return (
-    <div className="demo-widget rounded-2xl border border-white/10 bg-[#0a142c] shadow-2xl overflow-hidden">
+    <div className="demo-widget rounded-2xl border border-white/10 bg-[#0d1228] shadow-2xl overflow-hidden">
       <Sample />
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#101d3a] px-4 py-3">
-        <span className="font-mono text-[11px] text-[#bbcaeb]">app.yourcompany.com / overview</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#141b35] px-4 py-3">
+        <span className="font-mono text-[11px] text-[#c3cadb]">app.yourcompany.com / overview</span>
         <span className="font-mono text-[11px] font-semibold text-[#69efbe]">99.9% uptime</span>
       </div>
       <div className="p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between">
-          <p className="font-display text-sm font-semibold text-[#f0f5ff]">Overview</p>
-          <span className="rounded-lg bg-[#142b57] px-2.5 py-1 text-xs font-medium text-white">
+          <p className="font-display text-sm font-semibold text-[#f3f5fa]">Overview</p>
+          <span className="rounded-lg bg-[#1c274f] px-2.5 py-1 text-xs font-medium text-white">
             + New customer
           </span>
         </div>
 
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-xl bg-[#142856] p-3">
-            <p className="text-[11px] text-[#a4b6d9]">MRR</p>
-            <p className="mt-0.5 font-display text-lg font-semibold text-[#f0f5ff] tabular-nums">$18.4k</p>
+          <div className="rounded-xl bg-[#1b244e] p-3">
+            <p className="text-[11px] text-[#aeb6c8]">MRR</p>
+            <p className="mt-0.5 font-display text-lg font-semibold text-[#f3f5fa] tabular-nums">$18.4k</p>
           </div>
-          <div className="rounded-xl bg-[#101d39] p-3">
-            <p className="text-[11px] text-[#a4b6d9]">Active users</p>
-            <p className="mt-0.5 font-display text-lg font-semibold text-[#f0f5ff] tabular-nums">2,341</p>
+          <div className="rounded-xl bg-[#141b34] p-3">
+            <p className="text-[11px] text-[#aeb6c8]">Active users</p>
+            <p className="mt-0.5 font-display text-lg font-semibold text-[#f3f5fa] tabular-nums">2,341</p>
           </div>
-          <div className="rounded-xl bg-[#101d39] p-3">
-            <p className="text-[11px] text-[#a4b6d9]">Tickets</p>
-            <p className="mt-0.5 font-display text-lg font-semibold text-[#93baff] tabular-nums">14</p>
+          <div className="rounded-xl bg-[#141b34] p-3">
+            <p className="text-[11px] text-[#aeb6c8]">Tickets</p>
+            <p className="mt-0.5 font-display text-lg font-semibold text-[#bb9cff] tabular-nums">14</p>
           </div>
         </div>
 
         <div className="rounded-xl border border-white/10 p-3.5">
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className="text-[#bbcaeb]">Signups · last 8 weeks</span>
+            <span className="text-[#c3cadb]">Signups · last 8 weeks</span>
             <span className="font-mono font-semibold text-[#69efbe]">+18%</span>
           </div>
           <div ref={chart} className="flex items-end gap-1.5 h-16">
@@ -663,7 +663,7 @@ export function WebAppMockup() {
               <div
                 key={i}
                 style={{ height: `${h}%` }}
-                className={`flex-1 rounded-t-sm ${i === 7 ? 'bg-[#2153c9]' : 'bg-[#3970dc]/60'}`}
+                className={`flex-1 rounded-t-sm ${i === 7 ? 'bg-[#5521c9]' : 'bg-[#6c39dc]/60'}`}
               />
             ))}
           </div>
@@ -671,12 +671,12 @@ export function WebAppMockup() {
 
         <div className="divide-y divide-white/10 rounded-xl border border-white/10 text-xs">
           <div className="flex items-center justify-between px-3.5 py-2.5">
-            <span className="font-medium text-[#f0f5ff]">Meghna Traders</span>
-            <span className="text-[#a4b6d9]">Pro · <strong className="text-[#69efbe]">Active</strong></span>
+            <span className="font-medium text-[#f3f5fa]">Meghna Traders</span>
+            <span className="text-[#aeb6c8]">Pro · <strong className="text-[#69efbe]">Active</strong></span>
           </div>
           <div className="flex items-center justify-between px-3.5 py-2.5">
-            <span className="font-medium text-[#f0f5ff]">Delta Pharma</span>
-            <span className="text-[#a4b6d9]">Team · <strong className="text-[#ffcf72]">Trial</strong></span>
+            <span className="font-medium text-[#f3f5fa]">Delta Pharma</span>
+            <span className="text-[#aeb6c8]">Team · <strong className="text-[#ffcf72]">Trial</strong></span>
           </div>
         </div>
       </div>
@@ -687,27 +687,27 @@ export function WebAppMockup() {
 export function MobileAppMockup() {
   const scope = useDemoMotion();
   return (
-    <div ref={scope} className="demo-widget mx-auto w-full max-w-[340px] rounded-[28px] border-[6px] border-[#0F172A] bg-[#0a142c] p-4 shadow-2xl">
+    <div ref={scope} className="demo-widget mx-auto w-full max-w-[340px] rounded-[28px] border-[6px] border-[#121526] bg-[#0d1228] p-4 shadow-2xl">
       <Sample />
-      <div className="flex items-center justify-between text-[11px] text-[#a4b6d9] pb-3 border-b border-white/10">
-        <span className="flex items-center gap-1 font-medium text-[#f0f5ff]">
-          <MapPin className="h-3.5 w-3.5 text-[#93baff]" />
+      <div className="flex items-center justify-between text-[11px] text-[#aeb6c8] pb-3 border-b border-white/10">
+        <span className="flex items-center gap-1 font-medium text-[#f3f5fa]">
+          <MapPin className="h-3.5 w-3.5 text-[#bb9cff]" />
           Deliver to Banani, Dhaka
         </span>
-        <span className="flex items-center gap-0.5 font-mono font-semibold text-[#f0f5ff]">
+        <span className="flex items-center gap-0.5 font-mono font-semibold text-[#f3f5fa]">
           <Star className="h-3 w-3 fill-[#F59E0B] text-[#F59E0B]" />
           4.8
         </span>
       </div>
 
-      <div className="mt-3 rounded-xl bg-[#101d39] border border-white/10 px-3 py-2 text-xs text-[#a0b7df]">
+      <div className="mt-3 rounded-xl bg-[#141b34] border border-white/10 px-3 py-2 text-xs text-[#adb7cb]">
         Search food, groceries…
       </div>
 
-      <div data-demo-row className="mt-3 rounded-xl bg-[#142b57] p-3.5 text-white">
+      <div data-demo-row className="mt-3 rounded-xl bg-[#1c274f] p-3.5 text-white">
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold">Order #4821</span>
-          <span className="font-mono text-[#96baff]">On the way</span>
+          <span className="font-mono text-[#bc9eff]">On the way</span>
         </div>
         <div className="mt-2 flex items-center gap-2 text-xs text-white/80">
           <Truck className="h-4 w-4 text-[#34D399]" />
@@ -717,16 +717,16 @@ export function MobileAppMockup() {
 
       <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
         <div className="rounded-xl border border-white/10 p-2.5">
-          <p className="text-[11px] text-[#a4b6d9]">Payment</p>
-          <p className="mt-0.5 font-semibold text-[#f0f5ff]">bKash / Nagad</p>
+          <p className="text-[11px] text-[#aeb6c8]">Payment</p>
+          <p className="mt-0.5 font-semibold text-[#f3f5fa]">bKash / Nagad</p>
         </div>
         <div className="rounded-xl border border-white/10 p-2.5">
-          <p className="text-[11px] text-[#a4b6d9]">Stores</p>
-          <p className="mt-0.5 font-semibold text-[#f0f5ff]">Play & App Store</p>
+          <p className="text-[11px] text-[#aeb6c8]">Stores</p>
+          <p className="mt-0.5 font-semibold text-[#f3f5fa]">Play & App Store</p>
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#1752d7] to-[#224fc5] px-4 py-2.5 text-xs font-semibold text-white">
+      <div className="mt-3 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#5317d7] to-[#5522c5] px-4 py-2.5 text-xs font-semibold text-white">
         <span>Checkout · ৳1,240</span>
         <ArrowRight className="h-4 w-4" />
       </div>
@@ -738,14 +738,14 @@ export function AiAgentMockup() {
   const scope = useDemoMotion();
 
   return (
-    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#07122c] p-5 text-white shadow-2xl">
+    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0b1028] p-5 text-white shadow-2xl">
       <Sample />
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div>
           <p className="text-sm font-semibold text-white">Order Agent</p>
           <p className="text-[11px] font-mono text-[#34D399]">Running · 214 tasks today</p>
         </div>
-        <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-mono text-[#96baff]">
+        <span className="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-mono text-[#bc9eff]">
           Auto
         </span>
       </div>
@@ -756,21 +756,21 @@ export function AiAgentMockup() {
           return (
             <div
               key={s.label} data-demo-row
-              className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0b1731] px-3.5 py-2.5 text-xs"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0f152d] px-3.5 py-2.5 text-xs"
             >
               <span className="flex items-center gap-2.5 text-white/90">
-                <Icon className="h-3.5 w-3.5 text-[#96baff] shrink-0" />
+                <Icon className="h-3.5 w-3.5 text-[#bc9eff] shrink-0" />
                 {s.label}
               </span>
-              <span className="font-mono text-[11px] text-[#abbcde] shrink-0">{s.tag}</span>
+              <span className="font-mono text-[11px] text-[#b4bccd] shrink-0">{s.tag}</span>
             </div>
           );
         })}
       </div>
 
       <div className="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 text-xs">
-        <span className="text-[#abbcde]">Manual processing vs Agent</span>
-        <span className="font-mono font-semibold text-[#96baff]">4 min → 20 sec per order</span>
+        <span className="text-[#b4bccd]">Manual processing vs Agent</span>
+        <span className="font-mono font-semibold text-[#bc9eff]">4 min → 20 sec per order</span>
       </div>
     </div>
   );
@@ -779,10 +779,10 @@ export function AiAgentMockup() {
 export function WebsiteShowcaseMockup() {
   const scope = useDemoMotion();
   return (
-    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0a142c] shadow-2xl overflow-hidden">
+    <div ref={scope} className="demo-widget rounded-2xl border border-white/10 bg-[#0d1228] shadow-2xl overflow-hidden">
       <Sample />
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#101d3a] px-4 py-3">
-        <span className="font-mono text-[11px] text-[#bbcaeb]">yourbrand.com</span>
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#141b35] px-4 py-3">
+        <span className="font-mono text-[11px] text-[#c3cadb]">yourbrand.com</span>
         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#69efbe]">
           <ShieldCheck className="h-3.5 w-3.5" />
           SSL & SEO Ready
@@ -791,30 +791,30 @@ export function WebsiteShowcaseMockup() {
 
       <div className="p-5 space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-white/10 bg-[#142856] p-4">
-            <p className="text-xs font-medium text-[#bbcaeb]">CMS website</p>
-            <p className="mt-1 font-display text-2xl font-semibold text-[#f0f5ff] tabular-nums">$300</p>
-            <p className="mt-1 text-[11px] text-[#a4b6d9]">WordPress, Shopify, Webflow</p>
+          <div className="rounded-xl border border-white/10 bg-[#1b244e] p-4">
+            <p className="text-xs font-medium text-[#c3cadb]">CMS website</p>
+            <p className="mt-1 font-display text-2xl font-semibold text-[#f3f5fa] tabular-nums">$300</p>
+            <p className="mt-1 text-[11px] text-[#aeb6c8]">WordPress, Shopify, Webflow</p>
           </div>
-          <div className="rounded-xl border border-[#5f8fff]/30 bg-[#142b57] p-4 text-white">
+          <div className="rounded-xl border border-[#986aff]/30 bg-[#1c274f] p-4 text-white">
             <p className="text-xs font-medium text-white/75">Custom coded</p>
-            <p className="mt-1 font-display text-2xl font-semibold text-[#96baff] tabular-nums">$800</p>
+            <p className="mt-1 font-display text-2xl font-semibold text-[#bc9eff] tabular-nums">$800</p>
             <p className="mt-1 text-[11px] text-white/65">Built from scratch</p>
           </div>
         </div>
 
         <div className="rounded-xl border border-white/10 p-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 font-medium text-[#f0f5ff]">
-              <Smartphone className="h-3.5 w-3.5 text-[#93baff]" />
+            <span className="flex items-center gap-1.5 font-medium text-[#f3f5fa]">
+              <Smartphone className="h-3.5 w-3.5 text-[#bb9cff]" />
               Core Web Vitals & Mobile Speed
             </span>
             <span className="font-mono font-semibold text-[#69efbe]">99 / 100</span>
           </div>
-          <div className="h-2 w-full rounded-full bg-[#17274a] overflow-hidden">
-            <div data-draw className="h-full w-[99%] rounded-full bg-gradient-to-r from-[#1752d7] to-[#224fc5]" />
+          <div className="h-2 w-full rounded-full bg-[#1c2443] overflow-hidden">
+            <div data-draw className="h-full w-[99%] rounded-full bg-gradient-to-r from-[#5317d7] to-[#5522c5]" />
           </div>
-          <div className="flex items-center justify-between text-[11px] text-[#a4b6d9]">
+          <div className="flex items-center justify-between text-[11px] text-[#aeb6c8]">
             <span className="flex items-center gap-1">
               <Clock className="h-3 w-3" /> 2–4 weeks CMS
             </span>

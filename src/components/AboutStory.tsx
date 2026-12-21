@@ -42,7 +42,7 @@ export function ValueCard({ value }: { value: { num:string; title:string; detail
   const paused = useMotionPaused();
   return (
     <motion.div className="panel p-6 relative overflow-hidden" initial="rest" whileHover={paused ? undefined : 'active'}>
-      <motion.div aria-hidden className="absolute inset-0 bg-linear-to-tr from-transparent to-blue-500/20 pointer-events-none"
+      <motion.div aria-hidden className="absolute inset-0 bg-linear-to-tr from-transparent to-violet-500/20 pointer-events-none"
         variants={{rest:{opacity:0},active:{opacity:1}}} transition={{duration:M.duration.micro}} />
       <div className="relative">
         <span className="font-mono text-xs font-semibold accent">{value.num}</span>

@@ -1,3 +1,5 @@
+uniform float samples;
+uniform float pointCount;
 uniform float phase;
 uniform float stepIndex;
 uniform float force;
@@ -7,8 +9,8 @@ uniform float gain;
 varying vec3 tint;
 varying float strength;
 const float tau = 6.2831853;
-const vec3 blue = vec3(.13,.36,1.);
-const vec3 ice = vec3(.46,.88,1.);
+const vec3 violet = vec3(.29,.098,1.);
+const vec3 ice = vec3(.87,.77,1.);
 vec4 random4(float i) {
   vec4 p = fract(i*vec4(.1031,.103,.0973,.1099));
   p += dot(p,p.wzxy + 33.33);
@@ -26,23 +28,25 @@ vec3 unitSphere(float ra,float rb) {
   return vec3(cos(angle)*r,y,sin(angle)*r);
 }
 vec3 orb(vec4 r, vec4 a) {
-  float latitude = r.y;
-  // A field of filaments on a corrugated, gently twisting surface.
-  if (r.w<.44) latitude = (floor(latitude*135.)+.5+a.y*.16)/135.;
-  vec3 p = unitSphere(r.x,latitude);
-  float angle = tau*r.x + phase*.08;
-  float fold = .023 * sin(3.*angle + p.y*6. + phase*.22);
-  p.y += .077 * sin(angle*3. + p.y*5. + phase*.14) * (1.-p.y*p.y);
-  p *= .754 + fold + .065 * (a.y-.5) * smoothstep(.3,.91,r.w);
-  p.xz = spin(phase*.095)*p.xz;
-  p.xy = spin(-.36)*p.xy;
-  p.zy = spin(.21)*p.zy;
-  if (a.w>.92) {
-    // Thin orbital streams on independent tilt planes.
-    p = vec3(.956*cos(angle),.23*sin(angle),.875*sin(angle));
-    p.xy = spin(a.x>.5 ? .49 : -.81)*p.xy;
-    p += .045*vec3(a.y-.5,a.z-.5,r.y-.5);
-  }
+  // Interleave strands on a warped sphere. Fewer samples per strand keep the
+  // complete silhouette on low tiers without storing any position textures.
+  float id = float(gl_VertexID);
+  float lo = mod(id, samples);
+  float row = floor(id / samples);
+  float t = (row + .5) / ceil(pointCount / samples);
+  float angle = tau * (lo + .32 * r.x) / samples + .06 * phase;
+  float lat = (t - .5) * 3.04;
+  float s = sin(lat), c = cos(lat);
+  float wave = 2. * angle + 4.3 * s + .18 * phase;
+  float fold = .32 * sin(wave) + .13 * cos(angle * 3. - 3.1 * s);
+  float warped = lat + fold * c;
+  float radius = .75 + .034 * sin(angle * 3. + lat * 4.) * c;
+  vec3 p = vec3(cos(angle) * cos(warped), sin(warped), sin(angle) * cos(warped));
+  p.xy = spin(.54) * p.xy;
+  p.zy = spin(-.11) * p.zy;
+  p *= radius;
+  // Thin the back face and scatter a little dust around the bright fibers.
+  p += (a.xyz - .5) * (.002 + .106 * pow(r.w, 12.));
   return p;
 }
 vec3 bars(vec4 r, vec4 a) {
@@ -103,7 +107,7 @@ void main() {
     p += sin(f*3.14159) * unitSphere(r.x,r.y) * (.31+.39*a.y);
   }
   float spark = pow(a.z,10.);
-  if (r.w>.964) {
+  if (r.w>.982) {
     p = (a.xyz-.5)*1.96;
     p.xy += vec2(sin(phase*.25 + a.z*22.),cos(phase*.19+r.y*19.))*.027;
   }
@@ -111,9 +115,13 @@ void main() {
   p.xy += (d + vec2(-d.y,d.x)*.45)*force*3. * exp(-dot(d,d)*18.);
   float depth = .58+.42*p.z;
   float shade = smoothstep(-.14,.93,p.y*.25 + p.x*.15 + .52*sin(3.8*p.x+3.1*p.y+1.) + .23*r.z);
-  tint = mix(blue,ice,.24*a.w+.64*shade);
+  tint = mix(violet,ice,.09*a.w+.56*shade);
+  float ridge = smoothstep(.12, .38, abs(p.y - .39*sin(p.x*4.2+.36)));
+  tint = mix(tint, vec3(.72,.58,1.), (1.-ridge) * .58 * max(0.,1.-stepIndex));
   float flicker = .78+.21*cos(phase*.9+23.*a.y);
-  strength = gain * (.19+.34*spark+.31*r.z) * depth * flicker;
+  strength = gain * (.19+.34*spark+.31*r.z) * depth * flicker * (1.55 - .55*ridge);
+  float sphere = 1. - smoothstep(.0, .76, stepIndex);
+  strength *= mix(1., .26 + smoothstep(-.42,.28,p.z) * 1.88, sphere);
   strength *= 1.-smoothstep(.82,.99,max(abs(p.x),abs(p.y)));
   gl_PointSize = max(1.,size * (1.08 + depth + 1.84*spark));
   gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.);

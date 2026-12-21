@@ -10,6 +10,7 @@ export function createField(count:number) {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(new Uint8Array(count*3), 3));
   const uniforms = {
+    samples:{value:Math.round(Math.sqrt(count)*2.25)}, pointCount:{value:count},
     phase: {value:0}, stepIndex:{value:0}, pointer:{value:new Vector2(3,3)},
     size:{value:1}, gain:{value:1}, force:{value:motion.repel},
   };

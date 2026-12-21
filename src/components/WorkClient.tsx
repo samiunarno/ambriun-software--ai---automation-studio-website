@@ -49,7 +49,7 @@ export function WorkClient() {
               <div className="meta"><span>{featured.category}</span>·<span>{featured.timeline}</span>·<span>{featured.industry}</span></div>
               <h2>{featured.title}</h2>
               <p className="ink leading-relaxed">{featured.summaryParagraphs[0]}</p>
-              <div className="my-6 pl-5 border-l border-blue-400">
+              <div className="my-6 pl-5 border-l border-violet-400">
                 <p className="accent font-mono text-xs uppercase tracking-widest">{work.outcome}</p>
                 <p className="mt-2 leading-relaxed">{featured.outcomeParagraphs[0]}</p>
               </div>

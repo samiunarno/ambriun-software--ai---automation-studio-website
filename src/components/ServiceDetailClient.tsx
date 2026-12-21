@@ -1,7 +1,7 @@
 'use client';
 
 import '@/layouts/interior.css';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useMotionPaused } from '@/motion/preferences';
 import { MOTION_CONFIG } from '@/motion/config';
 import React, { useState } from 'react';
@@ -205,7 +205,7 @@ export function ServiceDetailClient({ service }: { service: ServiceOffering }) {
                   key={track.id} data-reveal
                   className={`flex flex-col justify-between rounded-2xl border p-7 ${
                     track.id === 'custom'
-                      ? 'border-blue-400/35 page-surface'
+                      ? 'border-violet-400/35 page-surface'
                       : 'border-[var(--line)] page-surface'
                   }`}
                 >
@@ -281,14 +281,14 @@ export function ServiceDetailClient({ service }: { service: ServiceOffering }) {
                       onClick={() => setActiveStackTabId(tab.id)}
                       className={`w-full flex items-center gap-3 rounded-xl border p-3.5 text-left  cursor-pointer ${
                         selected
-                          ? 'border-blue-400 page-surface shadow-xs'
+                          ? 'border-violet-400 page-surface shadow-xs'
                           : 'border-[var(--line)] page-surface hover:border-white/25'
                       }`}
                     >
                       <span
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold ${
                           selected
-                            ? 'bg-[#2055cc] text-white'
+                            ? 'bg-[#5520cc] text-white'
                             : 'page-surface page-ink'
                         }`}
                       >
@@ -305,56 +305,58 @@ export function ServiceDetailClient({ service }: { service: ServiceOffering }) {
                 })}
               </div>
 
-              <motion.div key={activeStackTab.id} {...entrance} className="lg:col-span-8 panel p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-semibold tracking-tight">
-                  {activeStackTab.heading}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed ink">
-                  {activeStackTab.description}
-                </p>
-
-                <ul className="mt-5 grid sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-medium page-ink">
-                  {activeStackTab.highlights.map((h) => (
-                    <li
-                      key={h}
-                      className="flex items-center gap-2 rounded-lg border border-[var(--line)] page-surface px-3 py-2"
-                    >
-                      <Check className="h-3.5 w-3.5 accent shrink-0" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6">
-                  <p className="font-mono text-xs uppercase tracking-wider muted mb-3">
-                    Languages & technologies
+              <AnimatePresence initial={false}>
+                <motion.div key={activeStackTab.id} {...entrance} className="lg:col-span-8 panel p-6 sm:p-8">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight">
+                    {activeStackTab.heading}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed ink">
+                    {activeStackTab.description}
                   </p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {activeStackTab.technologies.map((tech) => (
-                      <div
-                        key={tech.name} data-reveal
-                        className="flex items-center gap-3 rounded-xl border border-[var(--line)] page-surface p-3.5"
-                      >
-                        <TechLogoBadge name={tech.name} size="sm" />
-                        <div>
-                          <p className="font-display text-sm font-semibold page-ink">
-                            {tech.name}
-                          </p>
-                          <p className="text-xs muted">{tech.role}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
 
-                <Link
-                  href={`/contact?need=${encodeURIComponent(quoteNeedParam)}`}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold accent hover:underline"
-                >
-                  {activeStackTab.ctaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </motion.div>
+                  <ul className="mt-5 grid sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-medium page-ink">
+                    {activeStackTab.highlights.map((h) => (
+                      <li
+                        key={h}
+                        className="flex items-center gap-2 rounded-lg border border-[var(--line)] page-surface px-3 py-2"
+                      >
+                        <Check className="h-3.5 w-3.5 accent shrink-0" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6">
+                    <p className="font-mono text-xs uppercase tracking-wider muted mb-3">
+                      Languages & technologies
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {activeStackTab.technologies.map((tech) => (
+                        <div
+                          key={tech.name} data-reveal
+                          className="flex items-center gap-3 rounded-xl border border-[var(--line)] page-surface p-3.5"
+                        >
+                          <TechLogoBadge name={tech.name} size="sm" />
+                          <div>
+                            <p className="font-display text-sm font-semibold page-ink">
+                              {tech.name}
+                            </p>
+                            <p className="text-xs muted">{tech.role}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Link
+                    href={`/contact?need=${encodeURIComponent(quoteNeedParam)}`}
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold accent hover:underline"
+                  >
+                    {activeStackTab.ctaLabel}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </section>
@@ -423,32 +425,34 @@ export function ServiceDetailClient({ service }: { service: ServiceOffering }) {
               })}
             </div>
 
-            <motion.div key={activeModule.id} {...entrance} className="mt-6 panel p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center">
-              <div className="min-w-0 lg:col-span-6">
-                <h3 className="font-display text-2xl font-semibold tracking-tight">
-                  {activeModule.title}
-                </h3>
-                <p className="mt-2 text-base leading-relaxed ink">
-                  {activeModule.description}
-                </p>
-              </div>
-              <div className="min-w-0 lg:col-span-6">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider muted mb-3">
-                  Key features
-                </p>
-                <div className="grid sm:grid-cols-2 gap-2.5">
-                  {activeModule.features.map((feat) => (
-                    <div
-                      key={feat}
-                      className="flex items-center gap-2 rounded-xl border border-[var(--line)] page-surface px-3.5 py-2.5 text-sm font-medium page-ink"
-                    >
-                      <Check className="h-4 w-4 accent shrink-0" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
+            <AnimatePresence initial={false}>
+              <motion.div key={activeModule.id} {...entrance} className="mt-6 panel p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center">
+                <div className="min-w-0 lg:col-span-6">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight">
+                    {activeModule.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed ink">
+                    {activeModule.description}
+                  </p>
                 </div>
-              </div>
-            </motion.div>
+                <div className="min-w-0 lg:col-span-6">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider muted mb-3">
+                    Key features
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {activeModule.features.map((feat) => (
+                      <div
+                        key={feat}
+                        className="flex items-center gap-2 rounded-xl border border-[var(--line)] page-surface px-3.5 py-2.5 text-sm font-medium page-ink"
+                      >
+                        <Check className="h-4 w-4 accent shrink-0" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </section>
       )}
@@ -563,7 +567,7 @@ export function ServiceDetailClient({ service }: { service: ServiceOffering }) {
             {service.baseInclusions.map((inc) => (
               <div
                 key={inc.title} data-reveal
-                className="border-t border-blue-400/50 py-5"
+                className="border-t border-violet-400/50 py-5"
               >
                 <CheckCircle2 className="h-4 w-4 accent" />
                 <h3 className="mt-2.5 font-display text-base font-semibold page-ink">{inc.title}</h3>

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Quote, Globe2, Users, Database } from 'lucide-react';
-import { useMotionPaused } from '@/motion/preferences';
+import { useMotionPaused, useScrollDeferred } from '@/motion/preferences';
 import { Draggable, InertiaPlugin, gsap, useGSAP } from '@/motion/gsapSetup';
 import { HOME_MOTION as H, MOTION_CONFIG as M } from '@/motion/config';
 import { HOME } from '@/content/home';
@@ -13,6 +13,7 @@ import { Checks, Heading } from './Solutions';
 export function ClientStories() {
   const [index, setIndex] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
+  const waiting = useScrollDeferred(frame);
   const track = useRef<HTMLDivElement>(null);
   const paused = useMotionPaused();
   const count = TESTIMONIALS.length;
@@ -23,7 +24,7 @@ export function ClientStories() {
   useGSAP((_, contextSafe) => {
     const node = track.current;
     const screen = frame.current;
-    if (!node || !screen || !contextSafe) return;
+    if (!node || !screen || !contextSafe || (waiting && !paused)) return;
     const width = () => screen.clientWidth;
     const snap = (value: number) => gsap.utils.clamp(1 - count, 0, Math.round(value / width())) * width();
     const select = (n: number) => { pos.current = n; setIndex(n); };
@@ -56,7 +57,7 @@ export function ClientStories() {
       InertiaPlugin.getByTarget(node)?.kill();
       go.current = () => {};
     };
-  }, { scope: frame, dependencies: [paused, count], revertOnUpdate: true });
+  }, { scope: frame, dependencies: [paused, waiting, count], revertOnUpdate: true });
 
   return (
     <section id="stories" className="home-block wrap home-split stories" aria-label={stories.label}

@@ -55,7 +55,7 @@ export function Process() {
             <svg className="process-route" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden>
               <path id="roadmap" fill="none" stroke="currentColor" strokeWidth="2"
                 d="M0 20 H80 C130 -2 150 42 200 20 H280 C330 -2 350 42 400 20 H480 C530 -2 550 42 600 20 H680 C730 -2 750 42 800 20 H880 C930 -2 950 42 1000 20 H1200"/>
-              <circle cx="0" cy="0" r="4" fill="#91cdff"/>
+              <circle cx="0" cy="0" r="4" fill="#c8bdff"/>
             </svg>
             <ol>
               {PROCESS_STEPS.map(step => (

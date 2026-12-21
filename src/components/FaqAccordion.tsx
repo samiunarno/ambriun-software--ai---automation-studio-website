@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { LayoutGroup, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { MOTION_CONFIG as M } from '@/motion/config';
 import { useMotionPaused } from '@/motion/preferences';
 import './footer.css';
@@ -24,12 +24,14 @@ export function FaqAccordion({ items, defaultOpenIndex = 0 }: FaqAccordionProps)
                 aria-expanded={open} aria-controls={id + i}>
                 {item.question}
                 <span className="accordion-symbol" aria-hidden>
-                  <motion.i animate={{ rotate: open ? 0 : 90 }} transition={M.spring.snappy}/>
+                  <motion.i initial={false} animate={{ rotate: open ? 0 : 90 }} transition={paused ? { duration: 0 } : M.spring.snappy}/>
                 </span>
               </button>
               <div id={id + i} hidden={!open}>
-                {open && <motion.p initial={paused ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ duration: M.duration.micro }}>{item.answer}</motion.p>}
+                <AnimatePresence initial={false}>
+                  {open && <motion.p initial={paused ? false : { opacity: 0 }} animate={{ opacity: 1 }}
+                    transition={{ duration: M.duration.micro }}>{item.answer}</motion.p>}
+                </AnimatePresence>
               </div>
             </motion.div>
           );

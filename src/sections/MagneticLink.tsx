@@ -12,7 +12,7 @@ export function MagneticLink({ href, children, secondary }: {
   const el = useMagnetic<HTMLAnchorElement>(H.hover.magnetRadius);
   const paused = useMotionPaused();
   return (
-    <Link ref={el} href={href} className="inline-flex rounded-xl">
+    <Link ref={el} href={href} prefetch={false} className="inline-flex rounded-full">
       <motion.span whileTap={paused ? {} : { scale: H.hover.tapScale }}
         transition={M.spring.snappy} className={secondary ? 'btn-secondary' : 'btn-primary'}>
         {children}
