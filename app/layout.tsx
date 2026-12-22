@@ -6,7 +6,7 @@ import { site, isPublicLink } from '@/config/site';
 import { common } from '@/content/meta';
 import './globals.css';
 
-const inter = localFont({src: '../src/assets/fonts/inter.woff2', variable: '--font-inter', weight: '100 900', display: 'swap'});
+const inter = localFont({src: '../src/assets/fonts/inter.woff2', variable: '--font-inter', preload: false, weight: '100 900', display: 'swap'});
 const sora = localFont({src: '../src/assets/fonts/sora.woff2', variable: '--font-sora', weight: '100 800', display: 'swap'});
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),

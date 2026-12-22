@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import { Check, CheckCheck, Inbox, MessageCircleMore } from 'lucide-react';
 import { home } from '@/content/home';
 import { Mark } from './Brand';
@@ -19,6 +20,7 @@ const clockHands = (time: string) => {
 const copy = home.diagram;
 
 export function World() {
+  preload('/globe.svg', { as: 'image', type: 'image/svg+xml', fetchPriority: 'high' });
   return (
     <figure className={s.world}>
       <svg viewBox="0 0 600 500" fill="none" aria-hidden="true">
