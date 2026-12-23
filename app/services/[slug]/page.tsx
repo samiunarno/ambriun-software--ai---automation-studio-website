@@ -1,3 +1,5 @@
+import { findServiceBySlug } from '@/content/studioServices';
+import { ServiceDetail } from '@/components/ServiceDetail';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { notFound } from 'next/navigation';
@@ -22,11 +24,14 @@ async function serviceFor({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const { slug, title, description } = await serviceFor(props);
-  return pageMeta('/services/' + slug, title, description);
+  const original = findServiceBySlug(slug);
+  return pageMeta('/services/' + slug, original?.title ?? title, original?.heroSubheading ?? description);
 }
 
-export default async function ServiceDetail(props: Props) {
+export default async function ServicePage(props: Props) {
   const service = await serviceFor(props);
+  const original = findServiceBySlug(service.slug);
+  if (original) return <ServiceDetail offering={original} />;
   const related = SERVICES.find(item => item.slug === service.related);
 
   return (

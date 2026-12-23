@@ -12,6 +12,8 @@ export function Footer() {
         <div className={s.columns}>
           <div>
             <Link href="/" aria-label={copy.home}><Wordmark className={s.logo} /></Link>
+            <p className={s.summary}>{copy.summary}</p>
+            <a href="#main" className="text-link">{copy.top}</a>
           </div>
           {copy.columns.map(({title, links}) => (
             <nav aria-label={title} key={title}>

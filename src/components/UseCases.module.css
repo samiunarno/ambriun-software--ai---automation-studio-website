@@ -12,8 +12,8 @@
   line-height: 1.45;
   min-height: 44px;
 }
-.tabs button:hover, .tabs [aria-selected='true'] { border-color: var(--ink); }
-.tabs [aria-selected='true'] {
+.tabs button:hover, .tabs [aria-pressed=true], .tabs [aria-selected='true'] { border-color: var(--ink); }
+.tabs [aria-pressed=true], .tabs [aria-selected='true'] {
   background: var(--ink);
   color: var(--paper);
 }

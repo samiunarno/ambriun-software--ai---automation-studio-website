@@ -1,6 +1,14 @@
 export const work = {
   eyebrow: 'Our work',
-  title: 'Case studies',
+  title: 'Software that runs real businesses',
+  intro: 'Try the tools below to see how a sale changes inventory, how teams manage leave and how a chatbot answers a buyer.',
+  projects: 'Case studies',
+  group: 'Explore product previews',
+  examples: [
+    {name: 'Inventory', title: 'Multi-branch inventory', detail: 'Filter stock by branch and open a purchase order for items running low.', href: '/services/erp-software', action: 'Explore ERP software'},
+    {name: 'Payroll', title: 'Attendance and payroll', detail: 'Review pending requests and run a sample payroll.', href: '/services/hrm-software', action: 'Explore HRM software'},
+    {name: 'Chatbot', title: 'Sales and support', detail: 'Try a buyer question and see how an assistant responds using product information.', href: '/product#demo', action: 'Try the full assistant'},
+  ],
   empty: 'First pilot results will be published here',
   detail: 'We share results only after checking the numbers and getting the client’s permission.',
   demo: 'See it answer a buyer',

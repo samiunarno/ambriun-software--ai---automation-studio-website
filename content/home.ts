@@ -3,11 +3,14 @@ export const navigation = {
   menu: 'Menu',
   close: 'Close menu',
   main: 'Main navigation',
+  services: 'Services',
+  all: 'All services',
+  browse: 'Explore services',
+  top: 'Back to top',
   links: [
-    { label: 'Product', href: '/#product' },
-    { label: 'How it works', href: '/#how-it-works' },
-    { label: 'Pricing', href: '/pricing' },
     { label: 'Work', href: '/work' },
+    { label: 'About', href: '/about' },
+    { label: 'Insights', href: '/insights' },
     { label: 'Contact', href: '/contact' },
   ],
   language: 'Language',
@@ -21,15 +24,20 @@ export const navigation = {
   light: 'Use light theme',
   linkedin: 'LinkedIn',
   copyright: '© Ambriun',
+  summary: 'We build custom websites, mobile apps, ERP and HRM systems, and AI solutions that help businesses grow faster.',
   columns: [
-    {title: 'Product', links: [
-      ['How it works', '/#how-it-works'], ['Pricing', '/pricing'], ['Security', '/security'], ['Use cases', '/use-cases'],
+    {title: 'Services', links: [
+      ['Website development', '/services/website-development'], ['Custom web apps', '/services/custom-web-applications'],
+      ['Mobile apps', '/services/mobile-app-development'], ['ERP software', '/services/erp-software'],
+      ['HRM software', '/services/hrm-software'], ['AI agents', '/services/ai-agents'], ['AI chatbots', '/services/ai-chatbots'],
     ]},
     {title: 'Company', links: [
-      ['About', '/about'], ['Work', '/work'], ['Contact', '/contact'], ['Services', '/services'],
-    ]},
-    {title: 'Legal', links: [
+      ['About', '/about'], ['Work', '/work'], ['Insights', '/insights'], ['Contact', '/contact'], ['All services', '/services'],
       ['Privacy', '/privacy'], ['Terms', '/terms'],
+    ]},
+    {title: 'Product', links: [
+      ['Inquiry Assistant', '/product'], ['Live demo', '/product#demo'], ['How it works', '/product#how-it-works'],
+      ['Use cases', '/use-cases'], ['Pricing', '/pricing'], ['Security', '/security'],
     ]},
   ],
 } as const;

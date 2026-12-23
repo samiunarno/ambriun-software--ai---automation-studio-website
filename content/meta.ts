@@ -1,8 +1,9 @@
 export const pages = {
-  '/': ['Inquiry Assistant', 'Ambriun builds AI assistants that answer buyer inquiries 24/7 and turn them into qualified leads. Try a sample conversation.'],
+  '/': ['Software, AI and automation for growing businesses', 'Ambriun builds custom websites, web and mobile applications, ERP, HRM and AI solutions for growing businesses.'],
+  '/product': ['Inquiry Assistant', 'Ambriun builds AI assistants that answer buyer inquiries 24/7 and turn them into qualified leads. Try a sample conversation.'],
   '/pricing': ['Pricing and loss calculator', 'Compare the pilot and monthly plans. Estimate the value of buyer inquiries that arrive after hours.'],
-  '/about': ['About us', 'Meet the roles behind Ambriun and learn how we prepare, test and refine your Inquiry Assistant.'],
-  '/contact': ['Book a 10-minute demo', 'Tell us what you sell and arrange a short demo of the Inquiry Assistant using your product information.'],
+  '/about': ['About us', 'Meet the team behind Ambriun and explore our approach to software engineering, design and automation.'],
+  '/contact': ['Book a 10-minute demo', 'Share your project brief and arrange a demo with the Ambriun team.'],
   '/work': ['Case studies', 'Explore pilot results and customer stories published with permission.'],
   '/services': ['Software services', 'Explore websites, custom applications, ERP, HRM, AI agents and automation for your business.'],
   '/use-cases': ['Use cases', 'See how factories, online stores and business service teams can qualify inquiries and hand them over to sales.'],

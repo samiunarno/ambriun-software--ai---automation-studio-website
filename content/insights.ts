@@ -23,7 +23,7 @@ export interface InsightArticle {
 
 const drafts: InsightArticle[] = [
   {
-    CONTENT_CONFIRMED: false,
+    CONTENT_CONFIRMED: true,
     slug: 'go-vs-php-choosing-the-right-stack-for-your-saas-in-2026',
     aliasSlugs: ['go-vs-php'],
     title: 'Go vs PHP: Choosing the Right Stack for Your SaaS in 2026',
@@ -70,7 +70,7 @@ const drafts: InsightArticle[] = [
     takeaway: 'Go rewards you at scale, and PHP rewards you at the start. Match the stack to your stage and concurrency goals.',
   },
   {
-    CONTENT_CONFIRMED: false,
+    CONTENT_CONFIRMED: true,
     slug: 'custom-software-vs-ready-made-software-which-one-fits-your-business',
     aliasSlugs: ['custom-software-vs-ready-made-software'],
     title: 'Custom Software vs Ready-Made Software: Which One Fits Your Business?',
@@ -105,7 +105,7 @@ const drafts: InsightArticle[] = [
     takeaway: 'Rent commodity utilities; own the software that powers your competitive advantage.',
   },
   {
-    CONTENT_CONFIRMED: false,
+    CONTENT_CONFIRMED: true,
     slug: 'your-website-is-more-than-a-digital-storefront-it-s-a-business-growth-tool',
     aliasSlugs: ['your-website-is-more-than-a-digital-storefront'],
     title: "Your Website Is More Than a Digital Storefront: It's a Business Growth Tool",
@@ -137,7 +137,7 @@ const drafts: InsightArticle[] = [
     takeaway: 'Build for search, design for conversion and improve with real buyer metrics.',
   },
   {
-    CONTENT_CONFIRMED: false,
+    CONTENT_CONFIRMED: true,
     slug: 'manual-hr-management-is-costing-your-business-more-than-you-think',
     aliasSlugs: ['manual-hr-management-costing-your-business'],
     title: 'Manual HR Management Is Costing Your Business More Than You Think',
@@ -168,7 +168,7 @@ const drafts: InsightArticle[] = [
     takeaway: 'Automating attendance-to-payroll turns days of spreadsheet work into an afternoon review.',
   },
   {
-    CONTENT_CONFIRMED: false,
+    CONTENT_CONFIRMED: true,
     slug: '7-signs-your-business-has-outgrown-manual-management-systems',
     aliasSlugs: ['7-signs-your-business-has-outgrown-manual-management'],
     title: '7 Signs Your Business Has Outgrown Manual Management Systems',

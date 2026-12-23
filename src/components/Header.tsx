@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Globe, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { navigation as copy } from '@/content/home';
 import { BookLink } from './BookLink';
 import { Wordmark } from './Brand';
@@ -98,11 +98,15 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState(false);
   const [compact, setCompact] = useState(false);
-  const [activeHow, setActiveHow] = useState(false);
+  const services = useRef<HTMLDetailsElement>(null);
+  function dismiss() {
+    if (services.current) services.current.open = false;
+    setOpen(false);
+  }
   const trigger = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const isHome = path === '/';
-  const booking = isHome ? '/#book' : '/contact#book';
+  const isHome = path === '/' || path === '/product';
+  const booking = path === '/product' ? '/product#book' : '/contact#book';
 
   useEffect(() => {
     for (const [name, value] of [['motion', 'paused'], ['theme', 'dark']] as const) {
@@ -111,7 +115,8 @@ export function Header() {
       } catch { /* Session preferences still work. */ }
     }
     const outside = (event: Event) => {
-      if (!header.current?.contains(event.target as Node)) setOpen(false);
+      if (!header.current?.contains(event.target as Node)) dismiss();
+      else if (services.current && !services.current.contains(event.target as Node)) services.current.open = false;
     };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('focusin', outside);
@@ -122,16 +127,13 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-    const hero = document.getElementById('product');
+    dismiss();
+    const hero = document.getElementById(path === '/' ? 'studio' : 'product');
     const book = document.getElementById('book');
-    const how = document.getElementById('how-it-works');
     const update = () => {
       setCompact(window.scrollY > 64);
       setBar(!!(isHome && hero && book && hero.getBoundingClientRect().bottom <= 64 &&
         book.getBoundingClientRect().top > window.innerHeight));
-      const bounds = how?.getBoundingClientRect();
-      setActiveHow(!!bounds && bounds.top < innerHeight / 2 && bounds.bottom > innerHeight / 2);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -144,14 +146,17 @@ export function Header() {
 
   return (
     <header ref={header} className={s.header} data-compact={compact} onKeyDown={event => {
-      if (event.key === 'Escape' && open) {
+      if (event.key === 'Escape' && services.current?.open) {
+        services.current.open = false;
+        services.current.querySelector('summary')?.focus();
+      } else if (event.key === 'Escape' && open) {
         setOpen(false);
         trigger.current?.focus();
       }
     }}>
       <div className={s.backdrop}>
         <div className={`wrap ${s.row}`}>
-          <Link href="/" aria-label={copy.home} onClick={() => setOpen(false)}><Wordmark className={s.logo} /></Link>
+          <Link href="/" aria-label={copy.home} onClick={dismiss}><Wordmark className={s.logo} /></Link>
           <div className={s.mobile}>
             <Language />
             <button className={s.menu} aria-label={open ? copy.close : copy.menu} aria-expanded={open}
@@ -160,9 +165,20 @@ export function Header() {
             </button>
           </div>
           <nav aria-label={copy.main} className={s.nav} id="site-navigation" data-open={open}
-            onClick={() => setOpen(false)}>
-            {copy.links.map(({href, label}, i) => {
-              const active = isHome ? (activeHow ? i === 1 : i === 0) : path === href;
+            onClick={e => { if ((e.target as Element).closest('a')) dismiss(); }}>
+            <details ref={services} className={s.services}>
+              <summary aria-current={path.startsWith('/services') ? 'location' : undefined}>
+                {copy.services}<ChevronDown size={15} aria-hidden />
+              </summary>
+              <div>
+                {copy.columns[0].links.map(([name, href]) =>
+                  <Link key={href} href={href}>{name}<ArrowUpRight size={15} aria-hidden /></Link>
+                )}
+                <Link href="/services">{copy.all}<ArrowUpRight size={15} aria-hidden /></Link>
+              </div>
+            </details>
+            {copy.links.map(({href, label}) => {
+              const active = path === href || path.startsWith(href + '/');
               return <Link key={href} href={href} aria-current={active ? 'location' : undefined}>{label}</Link>;
             })}
             <div className={s.mobile}><BookLink href={booking} /></div>

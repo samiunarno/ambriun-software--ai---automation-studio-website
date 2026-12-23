@@ -82,7 +82,7 @@ export function UseCases() {
                   </div>
                 ))}
               </dl>
-              <Link className="text-link" href={'/?business=' + preset + '#demo'}>
+              <Link className="text-link" href={'/product?business=' + preset + '#demo'}>
                 {copy.tryDemo}<ArrowRight size={16} aria-hidden />
               </Link>
             </aside>

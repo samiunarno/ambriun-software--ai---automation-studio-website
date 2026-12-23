@@ -1,3 +1,4 @@
+import { WorkExamples } from '@/components/WorkExamples';
 import { staticMeta } from '@/lib/meta';
 import Image from 'next/image';
 import { FileClock } from 'lucide-react';
@@ -11,15 +12,17 @@ export const metadata = staticMeta('/work');
 export default function WorkPage() {
   return (
     <div className={`wrap section ${s.shortPage}`}>
-      <InnerIntro eyebrow={work.eyebrow} title={work.title} />
+      <InnerIntro eyebrow={work.eyebrow} title={work.title} intro={work.intro} />
+      <WorkExamples />
+      <h2 className="mb-8">{work.projects}</h2>
       {!publishedCases.length ? (
         // PLACEHOLDER: Replace only through the verified proof register.
         <div className={s.notice}>
           <FileClock size={36} strokeWidth={1.5} aria-hidden="true" />
           <div className={s.summary}>
-            <h2>{work.empty}</h2>
+            <h3>{work.empty}</h3>
             <p className="muted">{work.detail}</p>
-            <InnerLink href="/#demo">{work.demo}</InnerLink>
+            <InnerLink href="/product#demo">{work.demo}</InnerLink>
           </div>
         </div>
       ) : publishedCases.map(study => (

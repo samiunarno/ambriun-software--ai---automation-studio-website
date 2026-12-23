@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Studio Bengali';
+  src: url('../src/assets/fonts/demo-bengali.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0980-09FF;
+}
 :root {
   --ink: #0f1b2d;
   --paper: #f7f5f0;
@@ -27,14 +33,14 @@
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter), 'Studio Bengali', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.647;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-family: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-sora), var(--font-inter), 'Studio Bengali', system-ui, sans-serif;
   font-weight: 550;
   text-wrap: balance;
 }
