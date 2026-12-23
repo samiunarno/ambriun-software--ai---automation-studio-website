@@ -14,19 +14,24 @@ const benefits = [CircleCheck, ShieldCheck, MessageSquareText];
 
 export function StudioHero() {
   const stage = useRef<HTMLElement>(null);
+  const art = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const host = stage.current;
+    const artwork = art.current;
     const target = canvas.current;
-    if (!host || !target || !window.WebGL2RenderingContext) return;
+    if (!host || !artwork || !target || !window.WebGL2RenderingContext) return;
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     let dispose: (() => void) | undefined;
+    // On phones the illustration starts below the headline. Only prepare WebGL
+    // once the artwork is in view, leaving initial rendering to the poster.
+    let entered = false;
     let version = 0;
     const sync = () => {
       const active = ++version;
       dispose?.();
       dispose = undefined;
-      if (media.matches || document.documentElement.dataset.motion === 'paused') return;
+      if (!entered || media.matches || document.documentElement.dataset.motion === 'paused') return;
       import('@/three/particles').then(({mountField}) => {
         if (active === version) dispose = mountField(target, host);
       }).catch(() => { delete target.dataset.ready; });
@@ -34,9 +39,17 @@ export function StudioHero() {
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-motion']});
     media.addEventListener('change', sync);
-    sync();
+    const threshold = matchMedia('(max-width: 860px)').matches ? .6 : .1;
+    const view = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < threshold) return;
+      entered = true;
+      view.disconnect();
+      sync();
+    }, {threshold});
+    view.observe(artwork);
     return () => {
       version++;
+      view.disconnect();
       observer.disconnect();
       media.removeEventListener('change', sync);
       dispose?.();
@@ -55,7 +68,7 @@ export function StudioHero() {
           <p className={styles.intro}>{copy.intro}</p>
           <div className={styles.actions}>
             <BookLink />
-            <Link className="text-link" href="/work">{copy.secondary}<ArrowUpRight size={17} aria-hidden /></Link>
+            <Link prefetch={false} className="text-link" href="/work">{copy.secondary}<ArrowUpRight size={17} aria-hidden /></Link>
           </div>
           <ul className={styles.benefits}>
             {copy.highlights.map((label, i) => {
@@ -64,14 +77,18 @@ export function StudioHero() {
             })}
           </ul>
         </div>
-        <div className={styles.art}>
+        <div className={styles.art} ref={art}>
           <div aria-hidden className={styles.field}>
             <canvas ref={canvas} />
-            <Image alt="" src="/studio/orb.webp" width={960} height={960} unoptimized priority draggable={false} />
+            <picture>
+              <source media="(max-width: 520px)" srcSet="/studio/orb-mobile.webp" />
+              <Image alt="" src="/studio/orb.webp" width={960} height={960} unoptimized
+                fetchPriority="high" loading="eager" draggable={false} />
+            </picture>
           </div>
           {copy.services.map(({name,slug,pose}, i) => {
             const Icon = icons[i];
-            return <Link key={slug} className={styles.satellite} href={'/services/' + slug}
+            return <Link prefetch={false} key={slug} className={styles.satellite} href={'/services/' + slug}
               onPointerEnter={event => { if (event.pointerType === 'mouse') setPose(pose); }}
               onPointerLeave={() => setPose()} onFocus={() => setPose(pose)} onBlur={() => setPose()}>
               <Icon size={20} aria-hidden /><span>{name}</span>

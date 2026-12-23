@@ -6,7 +6,7 @@ import { site } from '@/config/site';
 import { track } from '@/lib/events';
 
 export function BookLink({ href = '/contact#book', className = '' }: { href?: string; className?: string }) {
-  return <Link href={href} className={`button ${className}`} onClick={() => track('cta_book_click')}>
+  return <Link prefetch={false} href={href} className={`button ${className}`} onClick={() => track('cta_book_click')}>
     {site.cta}<ArrowUpRight size={17} strokeWidth={2} aria-hidden />
   </Link>;
 }

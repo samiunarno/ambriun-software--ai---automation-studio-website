@@ -15,16 +15,35 @@ function link(gl: WebGL2RenderingContext) {
     gl.deleteShader(shader);
   }
   gl.linkProgram(program);
-  if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
-  gl.deleteProgram(program);
-  return null;
+  return program;
 }
 
 // All poses share a vertex index. Only the scalar uniforms change per frame.
 export function mountField(canvas: HTMLCanvasElement, region: HTMLElement) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: true });
-  const program = gl && link(gl);
-  if (!gl || !program) return;
+  if (!gl) return;
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  const program = link(gl);
+  if (!program) return;
+  let frame = 0;
+  let release: (() => void) | undefined;
+  const ready = () => {
+    if (gl.isContextLost()) return;
+    if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      frame = requestAnimationFrame(ready);
+      return;
+    }
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) release = render(gl, program, canvas, region);
+  };
+  ready();
+  return () => {
+    cancelAnimationFrame(frame);
+    release?.();
+    gl.deleteProgram(program);
+  };
+}
+
+function render(gl: WebGL2RenderingContext, program: WebGLProgram, canvas: HTMLCanvasElement, region: HTMLElement) {
   const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const count = mobile ? 26000 : 92000;
   const uniform = (name: string) => gl.getUniformLocation(program, name);
@@ -48,18 +67,18 @@ export function mountField(canvas: HTMLCanvasElement, region: HTMLElement) {
   const size = uniform('size');
   function draw() {
     frame = 0;
-    if (!visible || document.hidden || gl!.isContextLost()) return;
+    if (!visible || document.hidden || gl.isContextLost()) return;
     const goal = focus ?? progress;
     const rest = Math.abs(goal - position) + Math.abs(targetX - x) + Math.abs(targetY - y) < .001;
     position = rest ? goal : position + (goal - position) * .12;
     x = rest ? targetX : x + (targetX - x) * .14;
     y = rest ? targetY : y + (targetY - y) * .14;
-    gl!.uniform2f(pointer, x, y);
-    gl!.uniform1f(step, position);
-    gl!.uniform1f(phase, position * 2.1);
-    gl!.clear(gl!.COLOR_BUFFER_BIT);
-    gl!.drawArrays(gl!.POINTS, 0, count);
-    canvas.dataset.ready = 'true';
+    gl.uniform2f(pointer, x, y);
+    gl.uniform1f(step, position);
+    gl.uniform1f(phase, position * 2.1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, count);
+    if (!canvas.dataset.ready) canvas.dataset.ready = 'true';
     if (!rest) wake();
   }
   function wake() {
@@ -68,14 +87,14 @@ export function mountField(canvas: HTMLCanvasElement, region: HTMLElement) {
   function measure() {
     const pixels = Math.min(1440, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, mobile ? 1.25 : 2)));
     canvas.width = canvas.height = pixels;
-    gl!.viewport(0, 0, pixels, pixels);
-    gl!.uniform1f(size, pixels / (mobile ? 448 : 675));
+    gl.viewport(0, 0, pixels, pixels);
+    gl.uniform1f(size, pixels / (mobile ? 448 : 675));
     wake();
   }
   function scroll() {
     if (!visible) return;
     const box = canvas.getBoundingClientRect();
-    const amount = Math.min(1, Math.max(0, (Math.min(136, innerHeight * .18) - box.top) / (box.height * .64)));
+    const amount = Math.min(1, Math.max(0, Math.min(scrollY, Math.min(136, innerHeight * .18) - box.top) / (box.height * .64)));
     const value = amount * 3;
     progress = Math.floor(value) + Math.min(1, Math.max(0, (value % 1 - .2) / .6));
     wake();
@@ -121,6 +140,5 @@ export function mountField(canvas: HTMLCanvasElement, region: HTMLElement) {
     canvas.removeEventListener('webglcontextlost', lost);
     document.removeEventListener('visibilitychange', wake);
     lost();
-    gl.deleteProgram(program);
   };
 }
