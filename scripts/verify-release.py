@@ -47,7 +47,12 @@ def patterns():
     items.extend(variants(s.strip()) for s in address.split(',')[1:])
     logo_list = site.split('export const CLIENT_LOGOS = [')[1].split(']')[0]
     names = re.findall(r"'([^']+)'", logo_list)
-    names += re.findall(r"name: '([^']+)'", site.split('export const TESTIMONIALS = [')[1])
+    # Match people from both lists, excluding the unrelated plan titles between them.
+    for collection, expected in [('TESTIMONIALS', 2), ('TEAM_MEMBERS', 8)]:
+        group = site.split(f'export const {collection} = [')[1].split('export const ')[0]
+        members = re.findall(r"name: '([^']+)'", group)
+        assert len(members) == expected, collection
+        names.extend(members)
     names += re.findall(r"client: '([^']+)'", work)
     names += [s.split(', ')[-1].removesuffix(' Ltd.') for s in re.findall(
         r"role: '([^']+)'", site.split('export const TESTIMONIALS = [')[1].split('] as const')[0])]
@@ -117,7 +122,16 @@ def check_release(port):
         response, _ = get('/work/' + alias)
         assert response.status == 308 and response.getheader('location') == '/work'
         assert response.getheader('x-robots-tag') == 'noindex'
-    unpublished = ['/missing', '/insights', *['/insights/' + s for s in aliases(baseline('content/insights.ts'))]]
+    articles = aliases(baseline('content/insights.ts'))
+    unpublished = ['/missing', '/insights', '/insights/missing']
+    assert len(articles) % 2 == 0
+    for slug, alias in zip(articles[::2], articles[1::2]):
+        canonical, old = '/insights/' + slug, '/insights/' + alias
+        if canonical in paths:
+            response, _ = get(old)
+            assert response.status == 308 and response.getheader('location') == canonical, old
+        else:
+            unpublished.extend([canonical, old])
     for path in unpublished:
         if path not in paths:
             response, page = get(path)

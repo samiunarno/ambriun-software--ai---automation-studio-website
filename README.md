@@ -1,6 +1,6 @@
-# Ambriun Inquiry Assistant
+# Ambriun studio
 
-A self-hosted Next.js App Router site. The visitor can try a local scripted assistant, estimate the value of after-hours inquiries and request a demo. Booking requests require a working server. The demo never sends conversation text to a model or analytics.
+A self-hosted Next.js App Router site. The studio homepage leads to software services, interactive sample projects, the team’s approach, articles and project booking. The Inquiry Assistant and its interactive lead sheet live at `/product`. The visitor can try a local scripted assistant, estimate the value of after-hours inquiries and request a demo. Booking requests require a working server. The demo never sends conversation text to a model or analytics.
 
 ## Run and check
 
@@ -39,7 +39,7 @@ From another terminal, run `python3 scripts/verify-release.py --port 3292` with 
 
 The historical locations and permission gaps for all 32 items are in [AUDIT.md](./AUDIT.md). The original evidence is preserved unaltered at private Git snapshot `7c39aa7`. Restrict access, maintain a separate private archive and keep written permissions there. Replace pending records in `content/proof.ts` only when the content, attribution and publication rights have been verified. The two old quotes cannot be repurposed. Every published case requires authorized client identification, a problem, solution, timeline, tools, supported results and clearance for any quote or screenshots.
 
-The five drafts in `content/insights.ts` remain hidden until individually reviewed and marked `CONTENT_CONFIRMED: true`. Confirm claims, editorial ownership, attribution and publication dates first. English is the only published locale. Before enabling `zh-CN`, add localized routes and copy, get native review, link the language menu and enable the live locale in `src/config/site.ts` for alternate URLs.
+The five existing articles from the public studio site are enabled in `content/insights.ts`. Keep future work hidden until individually reviewed and marked `CONTENT_CONFIRMED: true`. Confirm claims, editorial ownership, attribution and dates before deployment. English is the only published locale. Before enabling `zh-CN`, add localized routes and copy, get native review, link the language menu and enable the live locale in `src/config/site.ts` for alternate URLs.
 
 ## Launch checklist
 

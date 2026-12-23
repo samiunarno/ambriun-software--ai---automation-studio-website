@@ -6,7 +6,11 @@ export function pageMeta(path: string, title: string, description: string, publi
   const url = new URL(path, site.siteUrl);
   const alt = Object.fromEntries(Object.entries(languages).filter(([, locale]) => locale.live)
     .map(([key, locale]) => [key, new URL(locale.path + path, site.siteUrl)]));
-  const images = [{url: new URL('/og.png', site.siteUrl), width: 1200, height: 630, alt: common.socialAlt}];
+  const product = ['/product', '/pricing', '/use-cases', '/security'].includes(path);
+  const images = [{
+    url: new URL(product ? '/og.png' : '/studio/studio-social.jpg', site.siteUrl),
+    width: 1200, height: 630, alt: product ? common.socialAlt : common.studioAlt,
+  }];
   const fullTitle = title + ' | ' + site.name;
   return {
     title: fullTitle, description,

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { published } from '@/content/insights';
 import { reading as copy } from '@/content/reading';
 import { pageMeta } from '@/lib/meta';
@@ -17,9 +17,8 @@ export function generateStaticParams() {
 
 async function getArticle({params}: Props) {
   const {slug} = await params;
-  const post = published.find(item => item.slug === slug || item.aliasSlugs.includes(slug));
+  const post = published.find(item => item.slug === slug);
   if (!post) notFound();
-  if (post.slug !== slug) permanentRedirect('/insights/' + post.slug);
   return post;
 }
 

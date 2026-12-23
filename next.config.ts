@@ -1,3 +1,4 @@
+import { published } from './content/insights';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -7,6 +8,13 @@ const nextConfig: NextConfig = {
   experimental: { inlineCss: true },
   devIndicators: false,
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
+  async redirects() {
+    return published.flatMap(({slug, aliasSlugs}) => aliasSlugs.map(alias => ({
+      source: '/insights/' + alias,
+      destination: '/insights/' + slug,
+      permanent: true,
+    })));
+  },
   async headers() {
     return [
       { source: '/:path*', headers: [
