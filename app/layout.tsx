@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { SiteMotion } from '@/components/SiteMotion';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { site, isPublicLink } from '@/config/site';
@@ -26,6 +27,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       <head><script dangerouslySetInnerHTML={{ __html: preferences }} /></head>
       <body>
         <a className="skip-link" href="#main">{common.skip}</a>
+        <SiteMotion />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

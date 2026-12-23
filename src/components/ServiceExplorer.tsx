@@ -55,7 +55,7 @@ export function ServiceExplorer({items}: {items: (StackTabItem | ModuleDetailIte
           </button>
         )}
       </div>
-      <div className={s.panel} aria-live="polite">
+      <div className={s.panel} data-change={index} aria-live="polite">
         <h3>{'features' in item ? item.title : item.heading}</h3>
         <p>{item.description}</p>
         <ul className={s.checks}>

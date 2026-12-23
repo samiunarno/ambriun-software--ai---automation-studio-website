@@ -115,7 +115,7 @@ function Expertise() {
           <Heading {...copy.why} />
           <ol className={s.reasons}>
             {WHY_CARDS.map(({num,title,detail}) => (
-              <li key={num}>
+              <li key={num} data-enter={Number(num)-1}>
                 <small aria-hidden>{num}</small>
                 <h3>{title}</h3>
                 <p>{detail}</p>
@@ -128,7 +128,7 @@ function Expertise() {
         <Heading {...copy.process} />
         <ol className={s.process}>
           {PROCESS_STEPS.map(({step,title,detail}) => (
-            <li key={step}>
+            <li key={step} data-enter>
               <span aria-hidden>{step}</span>
               <div><h3>{title}</h3><p>{detail}</p></div>
             </li>
@@ -207,7 +207,7 @@ export function StudioSections() {
           <Heading {...copy.engagement} />
           <div className={s.plans}>
             {ENGAGEMENT_MODELS.map(plan => (
-              <article key={plan.id}>
+              <article key={plan.id} data-enter>
                 <h3>{plan.name}</h3>
                 <p>{plan.subtitle}</p>
                 <strong>{plan.headlinePrice}</strong>

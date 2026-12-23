@@ -12,7 +12,7 @@
 .service h2, .examples h3 { font-size: 1.375rem; line-height: 1.32; }
 .service strong { font-size: .9375rem; }
 .service:hover, .breadcrumb a:hover, .faq summary:hover { color: var(--accent-link); }
-.service p, .description, .heading > p, .steps p, .end p, .inclusions dd, .detail dd, .faq p, .examples p, .panel p { color: var(--subtle); }
+.service p, .description, .heading > p, .steps p, .end p, .inclusions dd, .detail section dd, .faq p, .examples p, .panel p { color: var(--subtle); }
 .end, .breadcrumb, .actions, .offer, .checks li, .steps li, .faq summary, .options button, .inclusions dt, .nav div {
   display: flex; gap: 12px; align-items: center;
 }

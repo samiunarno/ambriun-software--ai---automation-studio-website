@@ -15,7 +15,7 @@ export function Assistant() {
   return (
     <div className={s.device}>
       <div className={s.line}><h3><Bot aria-hidden />{copy.chatTitle}</h3><small>{copy.sample}</small></div>
-      <div className={s.messages} aria-live="polite">
+      <div className={s.messages} data-change={choice} aria-live="polite">
         <p>{question}</p>
         <p>{answer}</p>
       </div>
@@ -37,7 +37,7 @@ export function Industries() {
         {INDUSTRY_SOLUTIONS.map(({name,id},i) =>
           <button type="button" key={id} aria-pressed={i===index} onClick={() => select(i)}>{name}</button>)}
       </div>
-      <div className={s.split} aria-live="polite">
+      <div className={s.split} data-change={index} aria-live="polite">
         <div className={s.industry}>
           <h3>{industry.headline}</h3><p>{industry.description}</p>
           <ul className={s.checks}>{industry.bullets.map(text =>
@@ -79,7 +79,7 @@ export function Overview() {
         <svg aria-hidden viewBox="0 0 500 85" preserveAspectRatio="none" className={s.curve}>
           <path d="M0 10H500 M0 30H500 M0 50H500 M0 70H500" stroke="currentColor" opacity=".13" />
           <path d={demo.salesCurve + ' V85 H0 Z'} fill="currentColor" opacity=".10" />
-          <path d={demo.salesCurve} stroke="currentColor" fill="none" strokeWidth="2.5" strokeLinejoin="round" />
+          <path data-trace pathLength={1} d={demo.salesCurve} stroke="currentColor" fill="none" strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
       </div>
       <div className={s.stock}>
@@ -87,7 +87,7 @@ export function Overview() {
         <div role="group" aria-label={copy.branch} className={s.switches}>
           {branches.map(name => <button type="button" key={name} aria-pressed={branch===name} onClick={() => setBranch(name)}>{name}</button>)}
         </div>
-        <div aria-live="polite">
+        <div data-change={branch} aria-live="polite">
           <strong>{stock.value}</strong>
           <p>{stock.skus} · {stock.status}</p>
         </div>
@@ -119,7 +119,7 @@ export function Inventory() {
           <button type="button" key={branch} aria-pressed={filter===branch}
             onClick={() => setFilter(branch)}>{branch || copy.all}</button>)}
       </div>
-      <table aria-live="polite">
+      <table data-change={filter} aria-live="polite">
         <thead><tr>{copy.columns.map(text => <th key={text} scope="col">{text}</th>)}</tr></thead>
         <tbody>
           {rows.map(row =>

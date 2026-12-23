@@ -297,3 +297,23 @@
   .device { padding: 16px; }
   .overview .stats dd:first-of-type { font-size: 1rem; }
 }
+
+@media (min-width: 900px) {
+  .aside:has(.process) .heading { position: sticky; top: calc(var(--header-height) + 64px); align-self: start; }
+}
+@keyframes connect { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .process li:not(:last-child)::after {
+      transform-origin: top; background: var(--accent);
+      animation: connect linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 46%;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .features > a, .serviceList a, .reading a { transition: translate .22s ease-out, border-color .18s ease; }
+  .features > a:hover, .serviceList a:hover, .reading a:hover { translate: 0 -4px; border-color: var(--accent); }
+}
