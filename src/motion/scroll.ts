@@ -15,8 +15,10 @@ export function attachScroll(root: HTMLElement, plugin: typeof ScrollTrigger) {
         end: () => '+=' + innerHeight * t.pinLength, invalidateOnRefresh: true,
       },
     });
-    progress.fromTo(scene.querySelector('[data-line]'), {strokeDasharray: '1 1', strokeDashoffset: 1},
-      {strokeDashoffset: 0, ease: 'none', duration: 3});
+    // Unit-length SVG paths require fractional attributes, without CSS pixel rounding.
+    progress.fromTo(scene.querySelector('[data-line]'), {attr: {'stroke-dashoffset': 1}},
+      {attr: {'stroke-dashoffset': 0}, ease: 'none', duration: 3});
+    progress.to(scene.querySelector('[data-packet]'), {attr: {cx: 300}, duration: 3, ease: 'none'}, 0);
     scene.querySelectorAll('[data-light]').forEach((light, i) => {
       if (i) progress.from(light, {scale: .7, opacity: 0, duration: t.ui, ease: t.ease}, i - t.ui);
     });

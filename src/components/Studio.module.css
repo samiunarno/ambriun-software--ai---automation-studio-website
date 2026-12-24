@@ -231,7 +231,6 @@
 .faq details { border-bottom: var(--rule); }
 .faq details:first-child summary { padding-top: 4px; }
 .faq details[open] svg { transform: rotate(45deg); }
-.faq details p { padding-bottom: 20px; }
 .faq .heading { margin-bottom: 16px; }
 .closing { align-items: center; margin-bottom: 0; }
 .closing p { margin-top: 16px; }
@@ -302,9 +301,9 @@
 @media (min-width: 900px) {
   .aside:has(.process) .heading { position: sticky; top: calc(var(--header-height) + 64px); align-self: start; }
 }
-@media (hover: hover) {
+@media (hover: hover) and (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
   .reading a { transition: translate .22s ease-out, border-color .18s ease; }
-  .reading a:hover { translate: 0 -4px; border-color: var(--accent); }
+  :global(html:not([data-motion=paused])) .reading a:hover { translate: 0 -4px; border-color: var(--accent); }
 }
 
 .process i { position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--signal); z-index: 1; }
@@ -321,8 +320,7 @@
 .body [data-logos] { display: flex; flex-wrap: wrap; gap: 32px; padding-block: 24px; }
 .body [data-loop] { overflow: hidden; width: 100%; border-top: var(--rule); padding-block: 20px; }
 .body [data-loop] :is(div,ul) { display: flex; align-items: center; width: max-content; flex-wrap: nowrap; }
-.body [data-loop] li, .body [data-loop] span { display: inline-flex; align-items: center; padding-right: 40px; gap: 12px; font-size: 1.125rem; color: var(--ink); }
-.body [data-loop] li::before { content:''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.body [data-loop] span { display: inline-flex; align-items: center; padding-right: 40px; gap: 12px; font-size: 1.125rem; color: var(--ink); }
 .body [data-loop] [aria-hidden] { pointer-events: none; }
 .body [data-tools] + [aria-hidden] { margin-top: var(--space); border-bottom: var(--rule); }
 .body [data-loop] span { white-space: nowrap; }

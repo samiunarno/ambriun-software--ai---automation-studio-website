@@ -13,7 +13,7 @@ export function Reveal(targets: gsap.TweenTarget, duration: number = t.reveal) {
 export function SplitHeading(heading: HTMLElement) {
   // Preserve the author’s explicit breaks. Each line retains its accessible text.
   const spans = heading.querySelectorAll<HTMLElement>(':scope > span');
-  const split = SplitText.create(spans.length ? spans : heading, {type: 'lines', aria: 'auto', tag: 'span'});
+  const split = SplitText.create(spans.length ? spans : heading, {type: 'lines', aria: spans.length ? 'none' : 'auto', tag: 'span'});
   return gsap.from(split.lines, {
     yPercent: 18, opacity: .78, duration: t.hero, ease: t.ease,
     stagger: t.stagger, clearProps: 'opacity,transform',

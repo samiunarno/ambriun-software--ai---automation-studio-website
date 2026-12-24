@@ -65,7 +65,7 @@ export function StudioHero() {
       <div className={'wrap ' + styles.body}>
         <div className={styles.copy}>
           <p className={styles.category}><i aria-hidden />{copy.category}</p>
-          <h1 id="studio-title">{copy.lines.map(line => <span key={line}>{line} </span>)}</h1>
+          <h1 id="studio-title" aria-label={copy.lines.join(' ')}>{copy.lines.map(line => <span key={line}>{line} </span>)}</h1>
           <p data-intro className={styles.intro}>{copy.intro}</p>
           <div data-actions className={styles.actions}>
             <BookLink />

@@ -75,7 +75,8 @@ export function animateSections(root: HTMLElement, plugin: typeof ScrollTrigger)
   });
   once('#preview meter', el => { gsap.from(el, {scaleX: 0, duration: t.reveal, ease: t.ease}); });
   once('[data-trace]', el => {
-    gsap.fromTo(el, {strokeDasharray: '1 1', strokeDashoffset: 1}, {strokeDashoffset: 0, duration: t.hero, ease: t.ease});
+    gsap.fromTo(el, {attr: {'stroke-dasharray': '1 1', 'stroke-dashoffset': 1}},
+      {attr: {'stroke-dashoffset': 0}, duration: t.hero, ease: t.ease});
   });
   once('#book h2', el => { SplitHeading(el); });
   once('[data-gallery]', el => { gsap.from(el, {clipPath: 'inset(0 100% 0 0)', duration: t.reveal, ease: t.ease}); });
@@ -108,6 +109,7 @@ export function animateSections(root: HTMLElement, plugin: typeof ScrollTrigger)
           height: opening ? 'auto' : 0, opacity: opening ? 1 : 0,
           duration: t.ui, ease: t.ease, onComplete: () => {
             details.open = opening;
+            plugin.refresh();
             closing = false;
             gsap.set(answer, {clearProps: 'height,opacity'});
           },

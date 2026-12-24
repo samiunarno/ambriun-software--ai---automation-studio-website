@@ -11,11 +11,13 @@ import { work } from '@/content/work';
 import { publishedCases, publishedProof } from '@/content/proof';
 import { studio as copy, WHY_CARDS, PROCESS_STEPS, ENGAGEMENT_MODELS, HOMEPAGE_FAQS } from '@/content/studio';
 import { preview, ERP_FLOW } from '@/content/studioDemos';
-import { CaseGallery } from './CaseGallery';
+import dynamic from 'next/dynamic';
 import { ErpFlow } from './ErpFlow';
 import { BookLink } from './BookLink';
 import { Assistant, Industries, Overview, Inventory, Payroll } from './StudioDemos';
 import s from './Studio.module.css';
+
+const CaseGallery = dynamic(() => import('./CaseGallery').then(module => module.CaseGallery));
 
 type HeadingCopy = { label: string; title: string; intro?: string };
 
@@ -99,14 +101,14 @@ function Product({ product, children }: { product: typeof copy.erp | typeof copy
         <ErpFlow />
       </div>}
       <div className={`${s.split} ${hrm ? s.reverse : ''}`}>
-      <div>
-        {hrm && <Heading {...product} />}
-        <ul className={s.checks}>
-          {product.features.map(text => <li key={text}><Check size={17} aria-hidden />{text}</li>)}
-        </ul>
-        <More href={product.href}>{product.action}</More>
-      </div>
-      {children}
+        <div>
+          {hrm && <Heading {...product} />}
+          <ul className={s.checks}>
+            {product.features.map(text => <li key={text}><Check size={17} aria-hidden />{text}</li>)}
+          </ul>
+          <More href={product.href}>{product.action}</More>
+        </div>
+        {children}
       </div>
     </section>
   );

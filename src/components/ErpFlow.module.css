@@ -1,7 +1,7 @@
 .scene { margin-top: 36px; border: var(--rule); background: var(--soft); padding: 24px; border-radius: 16px; }
 .scene > small { display: block; text-align: right; font-size: .8125rem; }
 .track { position: relative; margin-block: 12px 28px; }
-.track > svg { position: absolute; width: 75%; height: 4px; left: 12.5%; top: 34px; }
+.track > svg { overflow: visible; position: absolute; width: 75%; height: 4px; left: 12.5%; top: 34px; }
 .track ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
 .track li { display: grid; justify-items: center; align-content: start; text-align: center; gap: 20px; }
 .track small { color: var(--accent); letter-spacing: .09em; font-weight: 600; font-size: .75rem; }

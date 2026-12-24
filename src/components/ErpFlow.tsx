@@ -11,7 +11,8 @@ export function ErpFlow() {
       <div className={s.track}>
         <svg aria-hidden viewBox="0 0 300 4" preserveAspectRatio="none">
           <path d="M0 2 H300" stroke="var(--line)" strokeWidth="2" />
-          <path data-line d="M0 2 H300" stroke="var(--signal)" pathLength={1} strokeWidth="3" />
+          <path data-line d="M0 2 H300" stroke="var(--signal)" pathLength={1} strokeWidth="3" strokeDasharray="1 1" />
+          <circle data-packet cx="0" cy="2" r="4" fill="var(--signal)" />
         </svg>
         <ol>
           {ERP_FLOW.map(({title, tag}, index) => {
