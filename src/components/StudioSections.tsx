@@ -11,6 +11,7 @@ import { work } from '@/content/work';
 import { publishedCases } from '@/content/proof';
 import { studio as copy, WHY_CARDS, PROCESS_STEPS, ENGAGEMENT_MODELS, HOMEPAGE_FAQS } from '@/content/studio';
 import { preview, ERP_FLOW } from '@/content/studioDemos';
+import { ErpFlow } from './ErpFlow';
 import { BookLink } from './BookLink';
 import { Assistant, Industries, Overview, Inventory, Payroll } from './StudioDemos';
 import s from './Studio.module.css';
@@ -91,15 +92,21 @@ function Services() {
 function Product({ product, children }: { product: typeof copy.erp | typeof copy.hrm; children: ReactNode }) {
   const hrm = product === copy.hrm;
   return (
-    <section id={hrm ? 'hrm' : 'erp'} className={`wrap section ${s.split} ${hrm ? s.reverse : ''}`}>
-      <div>
+    <section id={hrm ? 'hrm' : 'erp'} className="wrap section">
+      {!hrm && <div data-erp>
         <Heading {...product} />
+        <ErpFlow />
+      </div>}
+      <div className={`${s.split} ${hrm ? s.reverse : ''}`}>
+      <div>
+        {hrm && <Heading {...product} />}
         <ul className={s.checks}>
           {product.features.map(text => <li key={text}><Check size={17} aria-hidden />{text}</li>)}
         </ul>
         <More href={product.href}>{product.action}</More>
       </div>
       {children}
+      </div>
     </section>
   );
 }

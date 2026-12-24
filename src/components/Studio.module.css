@@ -199,7 +199,8 @@
 .bars i:nth-child(even) { opacity: .58; }
 .bottom { padding-top: 16px; border-top: var(--rule); flex-wrap: wrap; }
 .bottom p { max-width: 24ch; }
-.split + .split { border-top: var(--rule); }
+.body section:has(> .reverse) { border-top: var(--rule); }
+.body [data-erp] { margin-bottom: var(--space); }
 .reverse > div:first-child { order: 2; }
 .reverse > div:last-child { order: 1; }
 .reasons, .plans { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: var(--space); gap: 32px; }

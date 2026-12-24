@@ -1,0 +1,21 @@
+.scene { margin-top: 36px; border: var(--rule); background: var(--soft); padding: 24px; border-radius: 16px; }
+.scene > small { display: block; text-align: right; font-size: .8125rem; }
+.track { position: relative; margin-block: 12px 28px; }
+.track > svg { position: absolute; width: 75%; height: 4px; left: 12.5%; top: 34px; }
+.track ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.track li { display: grid; justify-items: center; align-content: start; text-align: center; gap: 20px; }
+.track small { color: var(--accent); letter-spacing: .09em; font-weight: 600; font-size: .75rem; }
+.track strong { display: block; margin-top: 4px; max-width: 20ch; line-height: 1.4; text-wrap: balance; }
+.station { width: 72px; height: 72px; position: relative; display: grid; place-items: center; background: var(--paper); border-radius: 50%; border: var(--rule); color: var(--ink); }
+.station i { position: absolute; inset: -1px; border-radius: inherit; background: var(--tint); border: 2px solid var(--signal); }
+.station svg { position: relative; }
+@media (max-width:899.98px), (max-height:599.98px) {
+  .scene { margin-block: 24px; padding: 16px; }
+  .track { margin: 8px 0; }
+  .track > svg { display: none; }
+  .track ol { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .track ol::before { content:''; position:absolute; inset: 28px auto 28px 26px; width: 2px; background: var(--signal); }
+  .track li { grid-template-columns: 54px 1fr; align-items: center; text-align: left; justify-items: start; gap: 16px; }
+  .station { width: 54px; height: 54px; }
+  .track strong { max-width: none; font-size: 1rem; }
+}
