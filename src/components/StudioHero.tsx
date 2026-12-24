@@ -7,6 +7,7 @@ import { Bot, CodeXml, Layers3, ArrowDown, ArrowUpRight, CircleCheck, MessageSqu
 import { studioHero as copy } from '@/content/studioHero';
 import { BookLink } from './BookLink';
 import { MotionSwitch } from './Header';
+import { timing } from '@/motion/config';
 import styles from './StudioHero.module.css';
 
 const icons = [CodeXml, Layers3, Bot];
@@ -56,7 +57,7 @@ export function StudioHero() {
     };
   }, []);
   function setPose(pose?: number) {
-    if (stage.current) stage.current.dataset.pose = pose ? String(pose) : '';
+    if (stage.current) stage.current.dataset.pose = pose && matchMedia(timing.pointer).matches ? String(pose) : '';
   }
 
   return (
@@ -65,8 +66,8 @@ export function StudioHero() {
         <div className={styles.copy}>
           <p className={styles.category}><i aria-hidden />{copy.category}</p>
           <h1 id="studio-title">{copy.lines.map(line => <span key={line}>{line} </span>)}</h1>
-          <p className={styles.intro}>{copy.intro}</p>
-          <div className={styles.actions}>
+          <p data-intro className={styles.intro}>{copy.intro}</p>
+          <div data-actions className={styles.actions}>
             <BookLink />
             <Link prefetch={false} className="text-link" href="/work">{copy.secondary}<ArrowUpRight size={17} aria-hidden /></Link>
           </div>
@@ -88,7 +89,7 @@ export function StudioHero() {
           </div>
           {copy.services.map(({name,slug,pose}, i) => {
             const Icon = icons[i];
-            return <Link prefetch={false} key={slug} className={styles.satellite} href={'/services/' + slug}
+            return <Link data-chip prefetch={false} key={slug} className={styles.satellite} href={'/services/' + slug}
               onPointerEnter={event => { if (event.pointerType === 'mouse') setPose(pose); }}
               onPointerLeave={() => setPose()} onFocus={() => setPose(pose)} onBlur={() => setPose()}>
               <Icon size={20} aria-hidden /><span>{name}</span>

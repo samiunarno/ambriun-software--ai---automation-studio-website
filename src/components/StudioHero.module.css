@@ -31,8 +31,8 @@
   line-height: 1.015;
   margin: 26px 0;
 }
-.copy h1 span { display: block; }
-.copy h1 span:last-child { color: #b8a4ff; }
+.copy h1 > span { display: block; }
+.copy h1 > span:last-child { color: #b8a4ff; }
 .intro { max-width: 47ch; color: #c9d0de; text-wrap: pretty; letter-spacing: -.012em; }
 .actions { gap: 28px; margin-top: 32px; font-size: .9375rem; }
 .actions > a:last-child { border: 1px solid #ffffff40; border-radius: 12px; padding: 0 20px; min-height: 48px; color: var(--ivory); }
@@ -78,12 +78,7 @@
   .satellite:nth-of-type(3) { left: 5%; bottom: 4%; }
 }
 
-@keyframes rise { from { opacity: .35; transform: translateY(.26em); } }
-@media (prefers-reduced-motion: no-preference) {
-  .copy h1 span { animation: rise .54s cubic-bezier(.2,.8,.2,1) backwards; }
-  .copy h1 span:nth-child(2) { animation-delay: .06s; }
-  .copy h1 span:last-child { animation-delay: .12s; }
-  .actions, .benefits { animation: rise .48s .18s ease-out backwards; }
-  .satellite { transition: translate .22s ease, background-color .2s ease, border-color .2s ease; }
-  .satellite:is(:hover,:focus-visible) { translate: 0 -4px; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 600px) and (hover: hover) {
+  :global(html:not([data-motion=paused])) .satellite { transition: translate .25s ease, background-color .25s ease, border-color .25s ease; }
+  :global(html:not([data-motion=paused])) .satellite:is(:hover,:focus-visible) { translate: 0 -4px; }
 }

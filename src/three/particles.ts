@@ -1,3 +1,4 @@
+import { timing } from '@/motion/config';
 import { fragment, vertex } from './field';
 
 function link(gl: WebGL2RenderingContext) {
@@ -99,14 +100,20 @@ function render(gl: WebGL2RenderingContext, program: WebGLProgram, canvas: HTMLC
     progress = Math.floor(value) + Math.min(1, Math.max(0, (value % 1 - .2) / .6));
     wake();
   }
+  const interactive = matchMedia(timing.pointer);
   function move(event: PointerEvent) {
-    if (!visible || event.pointerType !== 'mouse') return;
+    if (!visible || !interactive.matches || event.pointerType !== 'mouse') return;
     const box = canvas.getBoundingClientRect();
     targetX = (event.clientX - box.left) / box.width * 2 - 1;
     targetY = 1 - (event.clientY - box.top) / box.height * 2;
     wake();
   }
   function reset() { targetX = targetY = 2; wake(); }
+  function resetPointer() {
+    reset();
+    delete region.dataset.pose;
+  }
+  interactive.addEventListener('change', resetPointer);
   function lost() { delete canvas.dataset.ready; }
   const intersection = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -131,6 +138,7 @@ function render(gl: WebGL2RenderingContext, program: WebGLProgram, canvas: HTMLC
   return () => {
     visible = false;
     cancelAnimationFrame(frame);
+    interactive.removeEventListener('change', resetPointer);
     pose.disconnect();
     intersection.disconnect();
     resize.disconnect();
