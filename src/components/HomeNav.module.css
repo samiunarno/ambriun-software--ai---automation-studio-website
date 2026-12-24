@@ -208,3 +208,11 @@
   .columns { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .columns > div { grid-column: 1/-1; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-motion=paused])) .backdrop { transition: transform .25s ease-out; }
+  :global(html:not([data-motion=paused])) .header[data-away]:not(:focus-within):not(:has(details[open], [data-open=true])) .backdrop {
+    transform: translateY(-101%);
+  }
+  .header:focus-within .backdrop { transition: none !important; }
+}

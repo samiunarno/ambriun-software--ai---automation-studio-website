@@ -1,6 +1,7 @@
 'use client';
 
 import { timing as t } from './config';
+import { animateSections, pointerEffects } from './sections';
 import { gsap } from './gsap';
 import type { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -20,9 +21,11 @@ export function attachScroll(root: HTMLElement, plugin: typeof ScrollTrigger) {
       if (i) progress.from(light, {scale: .7, opacity: 0, duration: t.ui, ease: t.ease}, i - t.ui);
     });
   });
+  mm.add(t.pointer, () => pointerEffects(root));
   mm.add(t.allowed, () => {
     gsap.to(document.querySelector('[data-progress]'), {scaleX: 1, ease: 'none',
       scrollTrigger: {start: 0, end: 'max', scrub: true}});
+    return animateSections(root, plugin);
   });
 
   let disposed = false;
@@ -34,14 +37,16 @@ export function attachScroll(root: HTMLElement, plugin: typeof ScrollTrigger) {
   };
   document.fonts.ready.then(refresh);
   root.addEventListener('load', refresh, true);
+  root.addEventListener('toggle', refresh, true);
   const changes = new ResizeObserver(refresh);
-  root.querySelectorAll('#industries, #faq, #erp, #ai, #hrm').forEach(el => changes.observe(el));
+  root.querySelectorAll('#industries, #erp, #ai, #hrm').forEach(el => changes.observe(el));
   refresh();
   return () => {
     disposed = true;
     cancelAnimationFrame(frame);
     changes.disconnect();
     root.removeEventListener('load', refresh, true);
+    root.removeEventListener('toggle', refresh, true);
     mm.revert();
   };
 }

@@ -160,3 +160,11 @@ html[data-motion="paused"] :is(*, *::before, *::after) { animation: none !import
     .button:hover { translate: 0 -2px; }
   }
 }
+
+:is(html[data-motion="paused"] *, html[data-motion="paused"] *::before, html[data-motion="paused"] *::after) {
+  animation: none !important; transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:hover, .button:active, main button:active, .text-link:hover svg { translate: none; scale: none; }
+}
+html[data-motion=paused] :is(.button:hover,.button:active,main button:active,.text-link:hover svg) { translate: none; scale: none; }

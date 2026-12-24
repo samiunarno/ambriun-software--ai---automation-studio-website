@@ -130,7 +130,18 @@ export function Header() {
     dismiss();
     const hero = document.getElementById(path === '/' ? 'studio' : 'product');
     const book = document.getElementById('book');
+    const nav = header.current;
+    let previous = window.scrollY;
+    const show = () => nav?.removeAttribute('data-away');
+    show();
+    nav?.addEventListener('focusin', show);
     const update = () => {
+      const y = Math.max(0, window.scrollY);
+      if (Math.abs(y - previous) >= 6 || y <= 64) {
+        const locked = nav?.matches(':focus-within') || nav?.querySelector('details[open], [data-open=true]');
+        nav?.toggleAttribute('data-away', !locked && y > previous && y > 100);
+        previous = y;
+      }
       setCompact(window.scrollY > 64);
       setBar(!!(isHome && hero && book && hero.getBoundingClientRect().bottom <= 64 &&
         book.getBoundingClientRect().top > window.innerHeight));
@@ -139,6 +150,7 @@ export function Header() {
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
+      nav?.removeEventListener('focusin', show);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };

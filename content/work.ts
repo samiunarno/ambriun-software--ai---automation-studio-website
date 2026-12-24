@@ -2,6 +2,8 @@ export const work = {
   eyebrow: 'Our work',
   title: 'Software that runs real businesses',
   intro: 'Try the tools below to see how a sale changes inventory, how teams manage leave and how a chatbot answers a buyer.',
+  previous: 'Previous case study',
+  next: 'Next case study',
   projects: 'Case studies',
   group: 'Explore product previews',
   examples: [

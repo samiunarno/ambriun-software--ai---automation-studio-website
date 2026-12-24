@@ -15,9 +15,10 @@ export function Assistant() {
   return (
     <div className={s.device}>
       <div className={s.line}><h3><Bot aria-hidden />{copy.chatTitle}</h3><small>{copy.sample}</small></div>
-      <div className={s.messages} data-change={choice} aria-live="polite">
+      <div className={s.messages} data-chat data-change={choice} aria-live="polite">
         <p>{question}</p>
         <p>{answer}</p>
+        <span data-typing aria-hidden>{demo.typing}<i /><i /><i /></span>
       </div>
       <p>{copy.ask}</p>
       <div className={s.switches}>
@@ -64,7 +65,7 @@ type StatsProps = { items: readonly (readonly [string, string, string?])[] };
 
 function Stats({ items }: StatsProps) {
   return <dl className={s.stats}>{items.map(([title,value,delta]) =>
-    <div key={title}><dt>{title}</dt><dd>{value}</dd>{delta && <dd>{delta}</dd>}</div>)}</dl>;
+    <div key={title}><dt>{title}</dt><dd data-count>{value}</dd>{delta && <dd>{delta}</dd>}</div>)}</dl>;
 }
 
 export function Overview() {
@@ -89,6 +90,8 @@ export function Overview() {
         </div>
         <div data-change={branch} aria-live="polite">
           <strong>{stock.value}</strong>
+          <meter aria-label={copy.stock} min={0} max={parseFloat(BRANCH_STOCK_DATA.Dhaka.value.slice(1))}
+            value={parseFloat(stock.value.slice(1))} />
           <p>{stock.skus} · {stock.status}</p>
         </div>
       </div>
@@ -143,12 +146,12 @@ export function Payroll() {
     <div className={s.device}>
       <div className={s.line}><h3><UsersRound aria-hidden />{copy.month}</h3><small>{copy.sample}</small></div>
       <Stats items={copy.today} />
-      <div className={s.line}><p>{copy.days}</p><strong>{copy.rate}</strong></div>
-      <div className={s.bars} aria-hidden>
+      <div className={s.line}><p>{copy.days}</p><strong data-count>{copy.rate}</strong></div>
+      <div className={s.bars} data-bars aria-hidden>
         {copy.attendanceBars.map((value,i) => <i key={i} style={{height: value + '%'}} />)}
       </div>
       {copy.requests.map((request,i) => (
-        <div key={request} className={s.row}>
+        <div data-request key={request} className={s.row}>
           <p>{request}</p>
           <button type="button" disabled={approved.includes(i)||ready} onClick={() => setApproved([...approved,i])}>
             {approved.includes(i) ? copy.approved : copy.approve}

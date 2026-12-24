@@ -302,19 +302,29 @@
 @media (min-width: 900px) {
   .aside:has(.process) .heading { position: sticky; top: calc(var(--header-height) + 64px); align-self: start; }
 }
-@keyframes connect { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .process li:not(:last-child)::after {
-      transform-origin: top; background: var(--accent);
-      animation: connect linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 46%;
-    }
-  }
+@media (hover: hover) {
+  .reading a { transition: translate .22s ease-out, border-color .18s ease; }
+  .reading a:hover { translate: 0 -4px; border-color: var(--accent); }
 }
 
-@media (hover: hover) {
-  .features > a, .serviceList a, .reading a { transition: translate .22s ease-out, border-color .18s ease; }
-  .features > a:hover, .serviceList a:hover, .reading a:hover { translate: 0 -4px; border-color: var(--accent); }
-}
+.process i { position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--signal); z-index: 1; }
+.process :global(li.current-step) span { background: var(--ink); color: var(--paper); }
+.messages { position: relative; }
+.messages [data-typing] { position: absolute; bottom: 18%; display: flex; gap: 5px; align-items: center; opacity: 0; pointer-events: none; }
+.messages i { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+.stock meter { appearance: none; transform-origin: left; display: block; margin: 10px 0; width: 100%; height: 6px; background: #35445f; border-radius: 6px; }
+.stock meter::-webkit-meter-bar { background: #35445f; border: 0; height: 6px; }
+.stock meter::-webkit-meter-optimum-value { background: var(--accent); }
+.stock meter::-moz-meter-bar { background: var(--accent); }
+.faq details p { overflow: hidden; padding-bottom: 0; }
+.faq details p::after { content: ''; display: block; height: 20px; }
+.body [data-logos] { display: flex; flex-wrap: wrap; gap: 32px; padding-block: 24px; }
+.body [data-loop] { overflow: hidden; width: 100%; border-top: var(--rule); padding-block: 20px; }
+.body [data-loop] :is(div,ul) { display: flex; align-items: center; width: max-content; flex-wrap: nowrap; }
+.body [data-loop] li, .body [data-loop] span { display: inline-flex; align-items: center; padding-right: 40px; gap: 12px; font-size: 1.125rem; color: var(--ink); }
+.body [data-loop] li::before { content:''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.body [data-loop] [aria-hidden] { pointer-events: none; }
+.body [data-tools] + [aria-hidden] { margin-top: var(--space); border-bottom: var(--rule); }
+.body [data-loop] span { white-space: nowrap; }
+.body [data-loop] span:has(svg) { color: var(--accent); font-weight: 600; }
+.body [data-loop] span:not(:has(svg))::before { content:''; width: 5px; height: 5px; border-radius: 50%; background: var(--line); }

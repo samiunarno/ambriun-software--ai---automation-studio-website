@@ -8,9 +8,10 @@ import {
 import { SERVICES } from '@/content/studioServices';
 import { published } from '@/content/insights';
 import { work } from '@/content/work';
-import { publishedCases } from '@/content/proof';
+import { publishedCases, publishedProof } from '@/content/proof';
 import { studio as copy, WHY_CARDS, PROCESS_STEPS, ENGAGEMENT_MODELS, HOMEPAGE_FAQS } from '@/content/studio';
 import { preview, ERP_FLOW } from '@/content/studioDemos';
+import { CaseGallery } from './CaseGallery';
 import { ErpFlow } from './ErpFlow';
 import { BookLink } from './BookLink';
 import { Assistant, Industries, Overview, Inventory, Payroll } from './StudioDemos';
@@ -48,7 +49,7 @@ function Services() {
         {SERVICES.filter(item => ['erp-software','ai-chatbots'].includes(item.slug)).map(item => {
           const erp = item.slug === 'erp-software';
           return (
-            <Link href={'/services/' + item.slug} key={item.slug} className={erp ? s.darkFeature : s.lightFeature}>
+            <Link data-service href={'/services/' + item.slug} key={item.slug} className={erp ? s.darkFeature : s.lightFeature}>
               <div className={s.line}>
                 <small>{erp ? copy.services.erp : copy.services.chat}</small>
                 <ArrowUpRight size={22} aria-hidden />
@@ -74,7 +75,7 @@ function Services() {
         {SERVICES.filter(item => !['erp-software','ai-chatbots'].includes(item.slug)).map(item => {
           const Icon = icons[item.slug as keyof typeof icons] ?? Blocks;
           return (
-            <Link href={'/services/' + item.slug} key={item.slug}>
+            <Link data-service href={'/services/' + item.slug} key={item.slug}>
               <Icon strokeWidth={1.5} size={25} aria-hidden />
               <h3>{item.title}</h3>
               <p>{item.bentoDescription}</p>
@@ -111,6 +112,9 @@ function Product({ product, children }: { product: typeof copy.erp | typeof copy
   );
 }
 
+const logos = publishedProof.filter(item => item.kind === 'clientLogo');
+const statistics = publishedProof.filter(item => item.kind === 'statistic');
+const quotes = publishedProof.filter(item => item.kind === 'testimonial');
 const benefitIcons = [Zap, ShoppingBag, ContactRound, Languages];
 const toolIcons = [Laptop, Braces, Cloud];
 
@@ -120,6 +124,7 @@ function Expertise() {
       <section className={`section ${s.soft}`} id="why">
         <div className="wrap">
           <Heading {...copy.why} />
+          {statistics.map(item => <p data-count key={item.id}>{item.text}</p>)}
           <ol className={s.reasons}>
             {WHY_CARDS.map(({num,title,detail}) => (
               <li key={num} data-enter={Number(num)-1}>
@@ -137,6 +142,7 @@ function Expertise() {
           {PROCESS_STEPS.map(({step,title,detail}) => (
             <li key={step} data-enter>
               <span aria-hidden>{step}</span>
+              {step !== PROCESS_STEPS.at(-1)?.step && <i aria-hidden />}
               <div><h3>{title}</h3><p>{detail}</p></div>
             </li>
           ))}
@@ -146,15 +152,15 @@ function Expertise() {
         <div className={`wrap ${s.aside}`}>
           <Heading {...copy.work} />
           <div>
-            <h3>{publishedCases[0]?.client ?? work.empty}</h3>
-            <p>{publishedCases[0]?.result ?? work.detail}</p>
+            {publishedCases.length > 0 ? <CaseGallery cases={publishedCases} /> :
+              <><h3>{work.empty}</h3><p>{work.detail}</p></>}
             <More href="/work">{copy.work.action}</More>
           </div>
         </div>
       </section>
       <section className="section wrap" id="technology">
         <Heading {...copy.tech} />
-        <div className={s.tools}>
+        <div className={s.tools} data-tools>
           {copy.tools.map(([group,...terms], index) => {
             const Icon = toolIcons[index];
             return (
@@ -180,6 +186,9 @@ const faqSchema = {
 export function StudioSections() {
   return (
     <div className={s.body}>
+      {logos.length > 0 && <div className="wrap" data-logos>
+        {logos.map(item => <span key={item.id}>{item.text}</span>)}
+      </div>}
       <Services />
       <section className={`section ${s.soft}`} id="ai">
         <div className={`wrap ${s.split}`}>
@@ -209,6 +218,10 @@ export function StudioSections() {
       <Product product={copy.erp}><Inventory /></Product>
       <Product product={copy.hrm}><Payroll /></Product>
       <Expertise />
+      {quotes.length > 0 && <div className="wrap section">
+        {quotes.map(item => <figure data-enter key={item.id}><blockquote>{item.text}</blockquote>
+          {item.attribution && <figcaption>{item.attribution}</figcaption>}</figure>)}
+      </div>}
       <section className={`section ${s.soft}`} id="engagement">
         <div className="wrap">
           <Heading {...copy.engagement} />
